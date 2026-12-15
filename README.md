@@ -1,6 +1,6 @@
 # Studio Lavan — website
 
-The studio site for **www.lavan.studio**. It is a draft and is not published yet.
+The studio site, live at **https://lavan.studio** (GitHub Pages, from the `main` branch). Every push to `main` updates the live site within a minute or two.
 
 A plain static site: HTML, one stylesheet, one script, no frameworks and nothing to install.
 
@@ -38,9 +38,9 @@ The build script uses `sips` to read image sizes and make thumbnails, so it runs
 
 If you both edit the same file at the same time, git will ask you to merge. Pull often and keep each commit small.
 
-## Before it goes live
+## Still to settle
 
 - The studio text, the About text and the process steps are drafts.
 - Credits must stay: Dekel Hevroni drew the key art and lettering for both jazz festivals; festival photos by Mark Mazin and Sagi.
 - Asaro's photos are the café's own, and their staff appear in them: ask the café before publishing.
-- Publishing will use GitHub Pages, with a `www` CNAME record added at Porkbun.
+- Hosting: GitHub Pages. DNS is at Porkbun: four A records for `@` and a `www` CNAME to `lior88844.github.io`. The `CNAME` file in this folder holds the domain; don't delete it.

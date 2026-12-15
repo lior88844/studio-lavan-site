@@ -1,0 +1,4 @@
+# GitHub Pages: publish the site files only, not the notes or the build script.
+exclude:
+  - README.md
+  - _build
