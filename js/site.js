@@ -18,6 +18,32 @@
     tick(); setInterval(tick, 15000);
   }
 
+  /* tab icon: the L draws itself (upright, then foot), holds, and starts again. Same geometry as favicon.svg,
+     scaled to 64px. Without script, or with reduced motion, the still favicon.svg stays. */
+  if (!reduce) {
+    const c = Object.assign(document.createElement('canvas'), { width: 64, height: 64 });
+    const g = c.getContext('2d');
+    if (g && c.toDataURL) {
+      document.querySelectorAll('link[rel~="icon"]').forEach((l) => l.remove());
+      const icon = document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'icon', type: 'image/png' }));
+      let f = 0;
+      const frame = () => {
+        const k = f++ % 40; // 40 frames x 80ms: 1s to draw, 2.2s to hold
+        g.clearRect(0, 0, 64, 64);
+        g.fillStyle = '#111';
+        g.beginPath();
+        if (g.roundRect) g.roundRect(0, 0, 64, 64, 14); else g.rect(0, 0, 64, 64);
+        g.fill();
+        g.fillStyle = '#fff';
+        g.fillRect(20, 15, 9, Math.round(34 * Math.min(k / 8, 1)));
+        if (k >= 8) g.fillRect(20, 40, Math.round(23 * Math.min((k - 8) / 5, 1)), 9);
+        icon.href = c.toDataURL('image/png');
+      };
+      frame();
+      setInterval(frame, 80);
+    }
+  }
+
   const marks = document.querySelector('.marks');
   const setMarks = (w, h, x = 0, y = 0) => {
     if (!marks) return;
