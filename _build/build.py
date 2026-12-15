@@ -301,13 +301,114 @@ PROJECTS = [
             ("Client", "Asaro Bakery & Café, Cambridge, Massachusetts"),
         ],
     },
+    {
+        "slug": "karov-iii",
+        "num": "04",
+        "name": "Karov III",
+        "short": "Karov III",
+        "category": "Culture, Film",
+        "services": "Signage",
+        "meta": ["Culture, Film", "Wayfinding signs, A3", "Teder, Beit Romano, Tel Aviv"],
+        "description": "Signs for a free retrospective of Israeli cinema at Beit Romano: each room, what is on, and which way.",
+        "reel": [
+            ("assets/img/karov-iii/signs-overview.jpg", "Signs", "Five pink A3 signs side by side, each headed Karov III in Hebrew."),
+            ("assets/img/karov-iii/sign-matmon-left.jpg", "Matmon", "A pink A3 sign for the Matmon room: three film times and an arrow pointing left."),
+        ],
+        "stream": [
+            ("img", "wide", "", "assets/img/karov-iii/signs-overview.jpg", "Five pink A3 signs side by side: three for the Matmon room and two for the Pop-Up Room, with arrows pointing left, right or nowhere.",
+             "The idea", "Name the room, then point",
+             ["Karov III was a free retrospective of Israeli cinema at Beit Romano, 9 Jaffa Road, Tel Aviv, with Teder. Every room got an A3 sign in the event's pink.",
+              "The room's name is the biggest thing on the sign. Under it, what is on and when. At the bottom, one arrow."]),
+            ("facts", "wide", "", [("5", "A3 signs, made for print"), ("2", "rooms: Matmon and the Pop-Up Room"),
+                                   ("3", "films on the Matmon schedule, from 14:00 to 23:00"), ("2", "colours: pink and dark grey")], "",
+             "In numbers", "What we made", ["One sign for each room and each direction."]),
+            ("row", "wide", "", [
+                ("assets/img/karov-iii/sign-matmon-left.jpg", "Arrow left", "The Matmon sign with an arrow pointing left."),
+                ("assets/img/karov-iii/sign-matmon-none.jpg", "No arrow", "The Matmon sign without an arrow."),
+                ("assets/img/karov-iii/sign-matmon-right.jpg", "Arrow right", "The Matmon sign with an arrow pointing right."),
+             ], "", "Matmon", "The screening room",
+             ["Three films in a day, from 1976 to 2016, each with its time, title, director and year. The same sign in three versions, so the arrow always points the right way."]),
+            ("row", "wide", "", [
+                ("assets/img/karov-iii/sign-popup-room-left.jpg", "Arrow left", "The Pop-Up Room sign with an arrow pointing left."),
+                ("assets/img/karov-iii/sign-popup-room-right.jpg", "Arrow right", "The Pop-Up Room sign with an arrow pointing right."),
+             ], "", "Pop-Up Room", "An exhibition next door",
+             ["Somsom, an exhibition about poster collecting and original culture. Its sign carries the exhibition's name where the other carries a schedule."]),
+            ("palette", "wide", "", "", "", "Colour", "One pink, one dark grey",
+             ["Choose a colour and the page takes it. Its code is copied for you."]),
+        ],
+        "palette": [
+            ("Karov pink", "#F07EA2", "#363835", 88, "The whole sheet, edge to edge."),
+            ("Dark grey", "#363835", "#F07EA2", 12, "Type, rules and arrows."),
+        ],
+        "fonts_css": "",
+        "faces": [],
+        "credits": [
+            ("Signs", "Studio Lavan"),
+            ("Client", "Teder"),
+        ],
+    },
+    {
+        "slug": "gig-posters",
+        "num": "05",
+        "name": "Gig Posters",
+        "short": "Gig posters",
+        "category": "Music, Print",
+        "services": "Posters, Social",
+        "meta": ["Music, Print", "Gig posters, feed and story sizes", "For jazz nights at Cafe Ornithology"],
+        "description": "Two gig posters for jazz nights at Cafe Ornithology: navy for a quartet, an ink bird for a quintet.",
+        "reel": [
+            ("assets/img/gig-posters/posters-side-by-side.jpg", "Two posters", "Two gig posters side by side: a navy poster for a quartet and a grey poster with an ink bird for a quintet."),
+            ("assets/img/gig-posters/poster-ornithology-quartet.jpg", "Quartet", "A navy gig poster for the Itai Eliezri & Omri Bar Giora Quartet at Cafe Ornithology."),
+            ("assets/img/gig-posters/poster-roni-eytan-blue.jpg", "Quintet", "The Roni Eytan Quintet poster on blue, with an ink bird."),
+        ],
+        "stream": [
+            ("img", "wide", "", "assets/img/gig-posters/posters-side-by-side.jpg", "Two gig posters side by side: a navy poster for the Itai Eliezri & Omri Bar Giora Quartet, and a grey poster with an ink bird for the Roni Eytan Quintet.",
+             "The idea", "One night, one poster",
+             ["Two jazz nights at Cafe Ornithology, each with its own poster: the band's name first, then who plays and when.",
+              "Each was made as a feed post and as a story."]),
+            ("facts", "wide", "", [("2", "nights at Cafe Ornithology"), ("2", "sizes for each: feed post and story"),
+                                   ("4", "colourways for the quintet"), ("4", "layouts tried for the quartet")], "",
+             "In numbers", "What we made", ["Two posters, each in two sizes."]),
+            ("row", "wide", "", [
+                ("assets/img/gig-posters/poster-ornithology-quartet.jpg", "Feed", "A navy poster: the quartet's name, the line-up and the date, with the players in faint line behind the type."),
+                ("assets/img/gig-posters/poster-ornithology-quartet-story.jpg", "Story", "The same poster in a tall story format."),
+             ], "", "Poster", "Itai Eliezri & Omri Bar Giora Quartet",
+             ["Monday October 6th, 7:30 to 10:30 pm, with Matt Wilson on drums and Neta Raanan on tenor saxophone. Navy, with the players in faint line behind the type."]),
+            ("range", "wide", "", [
+                ("assets/img/gig-posters/quartet-layout-v1.jpg", "Version 1", "An early layout: the names in two lines, the word Quartet set at an angle in the corner."),
+                ("assets/img/gig-posters/quartet-layout-v2.jpg", "Version 2", "A second layout of the same poster."),
+                ("assets/img/gig-posters/quartet-layout-v3.jpg", "Version 3", "A third layout of the same poster."),
+                ("assets/img/gig-posters/quartet-layout-v4.jpg", "Version 4", "A fourth layout, with Quartet running up the left edge."),
+             ], "", "Decision", "Four layouts on the way",
+             ["The same words in four arrangements before the final: where the word Quartet sits, and how big the names can go."]),
+            ("range", "wide", "", [
+                ("assets/img/gig-posters/poster-roni-eytan-grey.jpg", "Grey", "The Roni Eytan Quintet poster on grey: an ink bird, the line-up and the date."),
+                ("assets/img/gig-posters/poster-roni-eytan-blue.jpg", "Blue", "The same poster on blue."),
+                ("assets/img/gig-posters/poster-roni-eytan-yellow.jpg", "Yellow", "The same poster on yellow."),
+                ("assets/img/gig-posters/poster-roni-eytan-green.jpg", "Green", "The same poster on green."),
+             ], "", "Poster", "Roni Eytan Quintet",
+             ["Ornithology, 30 July, 6:30 to 8:30. An ink bird, the five names, and four grounds to choose from: grey, blue, yellow and green."]),
+            ("type", "wide", "", "", "", "Type", "Poppins",
+             ["Poppins in Light and Regular, for the quintet's poster: the band's name in two weights, the rest in Light."]),
+        ],
+        "palette": [],
+        "fonts_css": "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap",
+        "faces": [
+            ("Poppins", "'Poppins', sans-serif", 400, "Roni Eytan Quintet", False, "Aa Bb Cc Dd Ee Ff Gg 0123456789 &", "Light and Regular"),
+        ],
+        "credits": [
+            ("Posters", "Studio Lavan"),
+            ("For", "Itai Eliezri & Omri Bar Giora Quartet, Roni Eytan Quintet"),
+            ("Venue", "Cafe Ornithology"),
+        ],
+    },
 ]
 
 BLURB = "Studio Lavan is Lior and Arnon. Lavan is Hebrew for white: every project starts on a white page, and the colour comes from the work."
 
 ABOUT = [
     "Studio Lavan is a two-person design studio, Lior and Arnon. Lavan, <span class=\"he\" lang=\"he\">לבן</span>, is Hebrew for white: every project starts on a white page, and the colour comes from the work.",
-    "We make identities, websites and motion for festivals, venues and cafés, and we build what we design. One idea, carried to every size it has to live at: a billboard, a balcony screen, a phone.",
+    "We make identities, websites and motion for festivals, venues, cafés and musicians, and we build what we design. One idea, carried to every size it has to live at: a billboard, a balcony screen, a phone.",
     "We stay small on purpose. The people who draw the work are the people you talk to.",
 ]
 MAKE = ["Identities", "Websites", "Motion", "Posters and print", "Signage and wayfinding", "Social"]
@@ -467,13 +568,15 @@ def case(i):
     root = "../../"
     ln = lambda k, html, cls="": f'<span class="ln{cls}" style="--n:{k}"><span>{html}</span></span>'
     meta = "".join(ln(k + 1, t) for k, t in enumerate(p["meta"]))
-    meta += ln(len(p["meta"]) + 1, f'<a href="{p["site"][1]}" rel="noopener" data-umami-event="Live website" data-umami-event-project="{p["short"]}">{p["site"][0]}</a>')
-    k = len(p["meta"]) + 2
+    k = len(p["meta"]) + 1
+    if p.get("site"):
+        meta += ln(k, f'<a href="{p["site"][1]}" rel="noopener" data-umami-event="Live website" data-umami-event-project="{p["short"]}">{p["site"][0]}</a>')
+        k += 1
     if p.get("archive"):
         meta += ln(k, f'<a href="{root}{p["archive"][1]}" data-umami-event="Archived website" data-umami-event-project="{p["short"]}">{p["archive"][0]}</a>')
         k += 1
-    meta += ln(k, p["credit"], " gap")
-    site_name, site_url = p["site"]
+    if p.get("credit"):
+        meta += ln(k, p["credit"], " gap")
     items = ""
     for kind, sz, side, src, alt, label, title, paras in p["stream"]:
         cls = f"s-item s-{sz}" + (" s-right" if side else "") + ("" if items else " is-on is-seen")
