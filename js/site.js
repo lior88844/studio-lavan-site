@@ -7,6 +7,8 @@
   const body = document.body;
   const isPhone = () => innerWidth <= 760;
   const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  /* visitor counts (Umami, cookie-free): a named action, sent only when the counter is on the page */
+  const track = (name, data) => { try { if (window.umami) window.umami.track(name, data); } catch (err) { /* never block the site */ } };
 
   /* studio clock */
   const clocks = document.querySelectorAll('[data-clock]');
@@ -57,6 +59,8 @@
     if (leaving) return;
     leaving = true;
     if (carrier && carrier.querySelector('img')) { carrier.classList.add('is-going'); body.classList.add('has-going'); }
+    const m = href.match(/\/work\/([^/]+)\//);
+    if (m) track('Open project', { project: m[1], from: body.classList.contains('home') ? 'home' : body.classList.contains('case') ? 'next project' : 'about' });
     body.classList.add('is-leaving');
     setTimeout(() => { location.href = href; }, reduce ? 0 : 360);
   };
@@ -233,7 +237,7 @@
       const keep = Math.max(0, active);
       measure(); pos = target = C[keep]; active = -1; render(); setActive(keep);
     };
-    viewBtns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.view)));
+    viewBtns.forEach((b) => b.addEventListener('click', () => { setMode(b.dataset.view); track('View', { mode: b.textContent }); }));
     addEventListener('resize', () => { const keep = Math.max(0, active); measure(); pos = target = C[keep]; render(); setMarks(W[keep], H[keep]); setList(keep, false); });
 
     /* ---- start ---- */
@@ -403,6 +407,7 @@
       b.addEventListener('focus', () => readout(b));
       b.addEventListener('click', () => {
         bands.forEach((x) => x.classList.toggle('is-on', x === b));
+        track('Colour', { project: location.pathname.split('/')[2] || '', colour: b.dataset.name });
         body.style.setProperty('--flood', b.dataset.hex);
         body.style.setProperty('--flood-ink', b.dataset.ink);
         readout(b);

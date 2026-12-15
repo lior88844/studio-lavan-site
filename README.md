@@ -42,4 +42,5 @@ If you both edit the same file at the same time, git will ask you to merge. Pull
 
 - Credits must stay: Dekel Hevroni drew the key art and lettering for both jazz festivals; festival photos by Mark Mazin and Sagi.
 - Asaro's photos are the café's own.
+- Visitor counts: Umami, cookie-free, so the site needs no consent banner. Put the Website ID in `UMAMI_ID` at the top of `_build/build.py` and rebuild; leave it empty to switch counting off. Clicks on Contact, project links, view modes and colours are counted as named events.
 - Hosting: GitHub Pages. DNS is at Porkbun: four A records for `@` and a `www` CNAME to `lior88844.github.io`. The `CNAME` file in this folder holds the domain; don't delete it.

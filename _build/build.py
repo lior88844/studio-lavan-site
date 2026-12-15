@@ -10,6 +10,9 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
 EMAIL = "hello@lavan.studio"
+# Visitor counts with Umami (cookie-free, so no consent banner). Paste the Website ID from cloud.umami.is;
+# leave it empty to turn analytics off. Only visits to lavan.studio are counted, never localhost.
+UMAMI_ID = ""
 YEAR = "2026"
 FONTS = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Heebo:wght@400;500&display=swap"
 
@@ -251,6 +254,8 @@ MAKE = ["Identities", "Websites", "Motion", "Posters and print", "Signage and wa
 # ---------------------------------------------------------------------------------------------
 def head(root, title, description, body_class, extra_css=""):
     extra = f'\n<link href="{extra_css}" rel="stylesheet">' if extra_css else ""
+    analytics = (f'\n<script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}" data-domains="lavan.studio,www.lavan.studio"></script>'
+                 if UMAMI_ID else "")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -267,7 +272,7 @@ def head(root, title, description, body_class, extra_css=""):
 <link href="{FONTS}" rel="stylesheet">{extra}
 <link rel="stylesheet" href="{root}css/site.css">
 <script>(function(d){{d.classList.add('js');try{{if(!sessionStorage.getItem('lavan.seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('first')}}catch(e){{}}addEventListener('pagereveal',function(e){{if(e.viewTransition)d.classList.add('vt')}})}})(document.documentElement)</script>
-<script src="{root}js/site.js" defer></script>
+<script src="{root}js/site.js" defer></script>{analytics}
 </head>
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
@@ -287,7 +292,7 @@ def chrome(root, current):
     return f"""<nav class="chrome" aria-label="Main">
   <span>{work}, {about}</span>
   <span class="clock" data-clock aria-label="Studio time"></span>
-  <a href="mailto:{EMAIL}">Contact</a>
+  <a href="mailto:{EMAIL}" data-umami-event="Contact email">Contact</a>
 </nav>
 """
 
@@ -295,7 +300,7 @@ def chrome(root, current):
 def blurb():
     return f"""<div class="blurb">
   <p>{BLURB}</p>
-  <p>Contact:<br><a class="u" href="mailto:{EMAIL}">{EMAIL}</a></p>
+  <p>Contact:<br><a class="u" href="mailto:{EMAIL}" data-umami-event="Contact email">{EMAIL}</a></p>
 </div>
 """
 
@@ -357,6 +362,8 @@ def about():
     root = "../"
     copy = "".join(f'<p style="--n:{k}">{t}</p>' for k, t in enumerate(ABOUT))
     make = "".join(f"<li>{m}</li>" for m in MAKE)
+    privacy = ('<p class="mute privacy">This site counts visits without cookies and stores nothing that identifies you.</p>'
+               if UMAMI_ID else "")
     plates = ""
     for p in PROJECTS:
         src, piece, alt = p["reel"][0]
@@ -371,7 +378,8 @@ def about():
   <div class="about-cols" style="--n:3">
     <h2>What we make</h2>
     <ul>{make}</ul>
-    <p>Contact:<br><a class="u" href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <p>Contact:<br><a class="u" href="mailto:{EMAIL}" data-umami-event="Contact email">{EMAIL}</a></p>
+    {privacy}
   </div>
   <div class="about-plates" style="--n:4">{plates}</div>
   <p class="legal">© {YEAR} Studio Lavan</p>
@@ -395,7 +403,7 @@ def case(i):
     root = "../../"
     ln = lambda k, html, cls="": f'<span class="ln{cls}" style="--n:{k}"><span>{html}</span></span>'
     meta = "".join(ln(k + 1, t) for k, t in enumerate(p["meta"]))
-    meta += ln(len(p["meta"]) + 1, f'<a href="{p["site"][1]}" rel="noopener">{p["site"][0]}</a>')
+    meta += ln(len(p["meta"]) + 1, f'<a href="{p["site"][1]}" rel="noopener" data-umami-event="Live website" data-umami-event-project="{p["short"]}">{p["site"][0]}</a>')
     meta += ln(len(p["meta"]) + 2, p["credit"], " gap")
     site_name, site_url = p["site"]
     items = ""
