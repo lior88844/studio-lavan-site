@@ -38,15 +38,34 @@ def img(root, rel, alt, lazy=True):
     return f'<img src="{root}{rel}" width="{w}" height="{h}" alt="{alt}" decoding="async" {load}>'
 
 
+def video(root, rel, label):
+    """A silent loop: muted, inline, with a poster frame of the same name. site.js plays it only while it is in view."""
+    poster = rel.rsplit(".", 1)[0] + ".jpg"
+    w, h = size(poster)
+    return (f'<video src="{root}{rel}" poster="{root}{poster}" width="{w}" height="{h}" muted loop playsinline autoplay preload="metadata" '
+            f'aria-label="{esc(label)}"></video>')
+
+
 def esc(s):
     return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
 
 
 # ---------------------------------------------------------------------------------------------
 # CONTENT
+# Each project page runs in the same order: the work out in the world, then what the studio did
+# (the first caption), the facts, the full range, motion, the system, the decisions, more of the
+# work in use, and who did what.
+#
 # stream item: (kind, size, side, src, alt, label, title, [paragraphs])
-#   kind: img | frame (a website, shown in a black frame) | palette | type | next
+#   kind: img    one picture
+#         frame  a website, shown in a black frame
+#         video  a silent loop in a black frame; src is the .mp4, with a .jpg poster of the same name
+#         range  a contact sheet of pieces shown whole; src is [(src, tag, alt), ...]
+#         row    pictures side by side, e.g. options; src is [(src, tag, alt), ...]
+#         facts  big numbers; src is [(number, what it counts), ...]
+#         palette | type  the colour and type of the system, from "palette" and "faces"
 #   size: wide | mid | narrow ; side: "" or "right"
+# Facts and captions are real: dates, sizes and counts from the projects themselves. Nothing invented.
 # ---------------------------------------------------------------------------------------------
 PROJECTS = [
     {
@@ -61,43 +80,58 @@ PROJECTS = [
         "site": ("Live website", "https://tlvjazzfest26.com"),
         "description": "Three free days of jazz at Beit Romano and HaMesila Park, 19 to 21 November 2026. One drawing, carried to every size the city needed.",
         "reel": [
+            ("assets/img/tlv/stage-night-mark-mazin.jpg", "On stage", "A piano trio playing at night in front of the festival backdrop."),
             ("assets/img/tlv/main-poster.jpg", "Main poster", "The festival's main poster: hand-lettered title, a bass player and a drummer on brown, dates in yellow."),
-            ("assets/img/tlv/key-art.jpg", "Key art", "The key art in its wide format, with the yellow date strip."),
-            ("assets/img/tlv/street-box.jpg", "Street box", "A tall street box wrapped in the festival poster, on a pavement."),
+            ("assets/img/tlv/street-box-night-dekel.jpg", "Street box", "A four-sided street box wrapped in the festival poster, at night, with towers behind."),
             ("assets/img/tlv/sign-main.jpg", "Main stage sign", "A brown and yellow sign reading Main Stage in Hebrew and English."),
             ("assets/img/tlv/map.jpg", "Festival map", "The festival map, drawn in the festival colours."),
         ],
         "stream": [
-            ("img", "wide", "", "assets/img/tlv/key-art.jpg", "The festival's key art: hand-lettered Hebrew title, a drummer and a trumpet player on Dekel's brown, with a yellow date strip.",
-             "The brief", "Dekel Hevroni drew the festival. We made that one drawing work everywhere, from a 4-metre billboard to a screen 192 pixels tall.",
-             ["Three free days of jazz at Beit Romano and HaMesila Park, 19 to 21 November 2026. The festival had to be seen across the city weeks before it opened, then read easily on the night, at the gate and between stages.",
-              "We built a system around the key art: the logotype split into separate words so it could stack or run in one line, a yellow strip that only ever carries dates, and rules for how the characters behave when a format is very wide or very small."]),
-            ("img", "narrow", "", "assets/img/tlv/lineup-poster.jpg", "The line-up poster: the festival lettering at the top and the full programme in Hebrew below.",
-             "Process", "One drawing, many sizes",
-             ["The line-up poster went through several weight trials before the Hebrew and English sat evenly beside the illustration. Every other format was cut from the same parts."]),
-            ("img", "wide", "", "assets/img/tlv/process-balcony-storyboard.jpg", "A storyboard sheet with four long, thin frames of the balcony screen animation.",
-             "Process", "Screens that are mostly width",
-             ["The municipal balcony screen is 2688 by 192 pixels. We storyboarded the animation frame by frame and took it through several rounds before it ran."]),
-            ("img", "mid", "right", "assets/img/tlv/process-badges.jpg", "A sheet of staff badge designs in several colour options.",
-             "Process", "Options, side by side",
-             ["Applied pieces were shown as a set of options, so each decision was about the festival rather than about taste. These are the staff badges for production, security and artists."]),
-            ("img", "narrow", "", "assets/img/tlv/street-box.jpg", "A tall street box wrapped in the festival poster, standing on a pavement.",
-             "Process", "Out on the street",
-             ["Then it left the screen: four-sided street boxes, a festival map, wayfinding, and backdrops behind the musicians."]),
+            ("img", "wide", "", "assets/img/tlv/stage-night-mark-mazin.jpg", "A piano trio playing at night in front of the festival backdrop: the hand-lettered title and the drawn musicians on brown.",
+             "The idea", "Dekel Hevroni drew one poster. Our part was everything after it.",
+             ["Three free days of jazz at Beit Romano and HaMesila Park, 19 to 21 November 2026, for Teder FM and the Tel Aviv-Yafo Municipality. It had to be seen across the city for weeks, then read easily on the night, between six stages.",
+              "We took the key art apart, the musicians, the stars and the brush logotype, and rebuilt every format from those pieces instead of cropping. Photo: Mark Mazin."]),
+            ("facts", "wide", "", [("3", "free days, 19 to 21 November 2026"), ("6", "stages, each with its own signs"),
+                                   ("2688 × 192", "pixels, the balcony screen: the thinnest format"), ("4 × 3 m", "the billboard: the largest")], "",
+             "In numbers", "Every size the city had", ["From a screen 192 pixels tall to a 4-metre billboard, each format got its own layout."]),
+            ("range", "wide", "", [
+                ("assets/img/tlv/main-poster.jpg", "Main poster", "The main poster: the hand-lettered title, a bass player and a drummer on brown, dates in yellow."),
+                ("assets/img/tlv/lineup-poster.jpg", "Line-up poster", "The line-up poster: the festival lettering at the top and the full programme in Hebrew below."),
+                ("assets/img/tlv/street-box.jpg", "Street box", "A tall street box wrapped in the festival poster, on a pavement by day."),
+                ("assets/img/tlv/stage-backdrop.jpg", "Stage backdrop", "A wide stage backdrop: the festival lettering held by the drawn musicians on brown."),
+                ("assets/img/tlv/sign-main.jpg", "Wayfinding", "A brown and yellow sign reading Main Stage in Hebrew and English with an arrow."),
+                ("assets/img/tlv/map.jpg", "Festival map", "A map of the festival area drawn in the festival colours."),
+             ], "", "The range", "One drawing, rebuilt for each format",
+             ["Posters in Hebrew and English, street boxes carrying the full schedule, signs, backdrops and a map, each laid out within the Teder FM and municipality guidelines."]),
+            ("video", "wide", "", "assets/video/tlv-city-hall-lobby.mp4", "The City Hall lobby animation: the festival title and dates build up, then the line-up slides in.",
+             "Motion", "City Hall lobby screen, 2018 × 960",
+             ["Animated versions for digital stations, balcony screens and lobby displays, built layer by layer from the original artwork."]),
+            ("video", "wide", "", "assets/video/tlv-balcony-screen.mp4", "The balcony screen animation, 2688 by 192 pixels: the title, then the dates, then the free-entry stamp.",
+             "Motion", "Balcony screen, 2688 × 192",
+             ["Eight seconds on a screen fourteen times wider than it is tall: first the title, then the dates and the venue, then the free-entry stamp."]),
+            ("frame", "wide", "", "assets/img/tlv/website.jpg", "The festival website homepage with the key art and the programme menu.",
+             "Website", "tlvjazzfest26.com", ["A mobile-first schedule site, where visitors star the shows they want to catch."]),
             ("palette", "wide", "", "", "", "Colour", "Dekel's brown is the ground, never black. Yellow is kept for dates: if it is yellow, it tells you when.",
              ["Choose a colour and the page takes it. Its code is copied for you."]),
             ("type", "wide", "", "", "", "Type", "Rubik, for Hebrew and Latin",
              ["Used across the website, social and signage. Also in the system: Blender, in Bold, Black and Light, for poster headlines. The logotype is Dekel Hevroni's hand lettering, not a font."]),
-            ("img", "mid", "", "assets/img/tlv/stage-backdrop.jpg", "A wide stage backdrop: the festival lettering held by the drawn musicians on brown.",
-             "In use", "Stage backdrop", ["The Juanita stage, with the municipality band above."]),
-            ("frame", "wide", "", "assets/img/tlv/website.jpg", "The festival website homepage with the key art and the programme menu.",
-             "In use", "tlvjazzfest26.com", ["The festival website, built around the key art."]),
-            ("img", "narrow", "right", "assets/img/tlv/sign-main.jpg", "A brown and yellow sign reading Main Stage in Hebrew and English with an arrow.",
-             "In use", "Wayfinding", ["The Main Stage sign, in Hebrew and English."]),
-            ("img", "mid", "", "assets/img/tlv/map.jpg", "A map of the festival area drawn in the festival colours.",
-             "In use", "Festival map", ["The festival area, drawn in the festival colours."]),
+            ("img", "wide", "", "assets/img/tlv/process-balcony-storyboard.jpg", "The storyboard sent for approval: four long, thin frames of the balcony animation, each with its timing.",
+             "Decision", "Approved as a storyboard, then animated",
+             ["The balcony animation went to the client as four frames with their timings. Only once those were approved was it animated."]),
+            ("img", "mid", "right", "assets/img/tlv/process-backdrop-options.jpg", "Five stage backdrop options on brown and deep red, each with the festival lettering and the dates.",
+             "Decision", "Backdrops, as options side by side",
+             ["Applied pieces were shown as a set of options, so each decision was about the festival rather than about taste. These are the stage backdrops."]),
+            ("row", "wide", "", [
+                ("assets/img/tlv/street-box-night-dekel.jpg", "8 November", "A four-sided street box wrapped in the festival poster, at night, with towers behind."),
+                ("assets/img/tlv/sign-jazz-kissa-dekel.jpg", "20 November", "A Jazz Kissa direction sign with an arrow, tied to a tree above people sitting at tables."),
+             ], "", "In the city", "Eleven days before, and on the second night",
+             ["A street box on 8 November, eleven days before opening, and a stage sign on the second night. Photos: Dekel Hevroni."]),
+            ("row", "wide", "", [
+                ("assets/img/tlv/sign-tree-mark-mazin.jpg", "Main stage", "A yellow and brown Main Stage sign with an arrow, fixed to a tree trunk."),
+                ("assets/img/tlv/schedule-board-mark-mazin.jpg", "Schedule board", "A tall schedule board listing every show, standing on site at night."),
+             ], "", "On site", "Finding your way", ["Signs for six stages, and schedule boards on site. Photos: Mark Mazin."]),
             ("img", "wide", "", "assets/img/tlv/crowd-mark-mazin.jpg", "A large crowd at night under trees and festival lights.",
-             "In use", "The second night", ["Photo: Mark Mazin."]),
+             "On site", "The second night", ["Photo: Mark Mazin."]),
         ],
         "palette": [
             ("Dekel's brown", "#2E170C", "#F4EEE4", 30, "The ground of everything, used instead of black."),
@@ -111,7 +145,12 @@ PROJECTS = [
         ],
         "fonts_css": "https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap",
         "faces": [("Rubik", "'Rubik', sans-serif", 700, "פסטיבל הג׳אז", True, "אבגדהוזחטיכלמנסעפצקרשת 0123456789", "Bold and Regular")],
-        "credits": "Key art, illustration and logotype: Dekel Hevroni. Festival photograph: Mark Mazin. Client: Teder FM and the Tel Aviv-Yafo Municipality.",
+        "credits": [
+            ("Visual system, adaptations, motion and website", "Studio Lavan"),
+            ("Key art, illustration and logotype", "Dekel Hevroni"),
+            ("Photographs", "Mark Mazin (festival), Dekel Hevroni (street)"),
+            ("Client", "Teder FM with the Tel Aviv-Yafo Municipality"),
+        ],
     },
     {
         "slug": "raanana-jazz",
@@ -125,42 +164,44 @@ PROJECTS = [
         "site": ("Live website", "https://www.raananajazzfestival.com"),
         "description": "Two Decembers of WORLD. JAZZ. MUSIC. at the Raanana Pais Music Center: a bilingual website, billboards, posters, stage screens and signs.",
         "reel": [
+            ("assets/img/raanana/stage-screen-sagi.jpg", "Stage screen", "Musicians on stage with the festival screen behind them."),
             ("assets/img/raanana/poster-keys.jpg", "Piano-keys poster", "WORLD. JAZZ. MUSIC. in white brush letters between piano keys on terracotta."),
             ("assets/img/raanana/billboard-sax.jpg", "Billboard", "A billboard with a drawn saxophonist beside the festival lettering."),
             ("assets/img/raanana/poster-painted.jpg", "Painted poster", "The painted-panel poster in terracotta, yellow and blue."),
             ("assets/img/raanana/venue-signs.jpg", "Venue signs", "Terracotta, yellow and blue direction signs with arrows."),
-            ("assets/img/raanana/stage-screen-sagi.jpg", "Stage screen", "Musicians on stage with the festival screen behind them."),
         ],
         "stream": [
-            ("img", "wide", "", "assets/img/raanana/poster-painted.jpg", "The 2026 painted-panel poster: WORLD. JAZZ. MUSIC. in white brush letters over panels of terracotta, yellow, blue and piano keys.",
-             "The brief", "Dekel's 2025 lettering gave the festival its voice. For 2026 we kept that voice and gave it new instruments to play.",
-             ["Three December days at the Raanana Pais Music Center, with Amit Friedman as artistic director. We built the bilingual website and carried the identity into billboards, posters, social posts, stage screens, flags and the signs that get people from the street to their seats."]),
-            ("img", "wide", "", "assets/img/raanana/process-direction-4.jpg", "A presentation slide of a homepage direction built from large type on terracotta.",
-             "Process", "Four directions for the homepage",
-             ["Before building the website we drew four directions: day by day, an artist on every slide, moving strips, and a typographic poster. This is the fourth."]),
-            ("img", "mid", "right", "assets/img/raanana/billboard-instruments.jpg", "A billboard collage of drawn instruments around the festival lettering.",
-             "Process", "Drawing the instruments",
-             ["For 2026 the drawn instruments became a family of parts, a bass, a cymbal, a horn and a keyboard, so each billboard could be assembled rather than redrawn."]),
-            ("img", "wide", "", "assets/img/raanana/process-flag-options.jpg", "Five tall terracotta stage flags side by side, each with a different drawn instrument.",
-             "Process", "Flags and screens, as options",
-             ["Stage flags and screens were shown as option sheets, five at a time."]),
-            ("img", "narrow", "", "assets/img/raanana/billboard-street-2025.jpg", "A roadside billboard with the World Jazz Music lettering against a blue sky.",
-             "Process", "On the road into town",
-             ["The billboards ran in the weeks before each edition, then the identity moved indoors, to the screens behind the stage."]),
+            ("img", "wide", "", "assets/img/raanana/stage-screen-sagi.jpg", "Musicians performing on a stage with the festival screen behind them.",
+             "The idea", "Dekel Hevroni drew the lettering. We built the festival around it, two years running.",
+             ["Three December days at the Raanana Pais Music Center, with Amit Friedman as artistic director. We built the bilingual website and carried the identity into billboards, posters, social posts, stage screens, flags and the signs that get people from the street to their seats.",
+              "For 2026 we kept that voice and gave it new instruments to play. Photo: Sagi."]),
+            ("facts", "wide", "", [("2", "editions, December 2025 and 2026"), ("3", "days each year at the Raanana Pais Music Center"),
+                                   ("2", "languages on the website, Hebrew and English"), ("400 × 300", "centimetres, the billboards")], "",
+             "In numbers", "Two Decembers", ["The same lettering, the same terracotta, two editions apart."]),
+            ("range", "wide", "", [
+                ("assets/img/raanana/poster-painted.jpg", "Painted poster, 2026", "The painted-panel poster: WORLD. JAZZ. MUSIC. in white brush letters over panels of terracotta, yellow, blue and piano keys."),
+                ("assets/img/raanana/poster-keys.jpg", "Piano-keys poster, 2026", "WORLD. JAZZ. MUSIC. in white brush letters between black-and-white piano keys on terracotta."),
+                ("assets/img/raanana/hero-2025.jpg", "Website, 2025", "The 2025 festival homepage: the World Jazz Music lettering with a drawn double bass and drum on terracotta."),
+                ("assets/img/raanana/billboard-sax.jpg", "Billboard, 2026", "A billboard with a drawn saxophonist beside the festival lettering on terracotta."),
+                ("assets/img/raanana/billboard-instruments.jpg", "Billboard, 2026", "A billboard collage of drawn instruments around the festival lettering."),
+                ("assets/img/raanana/venue-signs.jpg", "Wayfinding", "A set of terracotta, yellow and blue direction signs with arrows and pictograms."),
+             ], "", "The range", "Everything it became",
+             ["Posters, billboards assembled from drawn instruments, the website, and signs from the street to the seats."]),
             ("palette", "wide", "", "", "", "Colour", "Terracotta is the field. The brand has no black: every dark is a brown, and all text is set in it.",
              ["Choose a colour and the page takes it. Its code is copied for you."]),
             ("type", "wide", "", "", "", "Type", "Rubik, for Hebrew",
              ["Also in the system: Xenon Ruckus, a brush face, for Latin text and dates; Praxial Brush for the countdown numbers only; and Dekel Hevroni's hand lettering for the logo."]),
-            ("img", "wide", "", "assets/img/raanana/poster-keys.jpg", "WORLD. JAZZ. MUSIC. in white brush letters between black-and-white piano keys on terracotta.",
-             "In use", "Piano-keys poster, 2026", ["One of two posters for the 2026 edition."]),
-            ("img", "mid", "", "assets/img/raanana/billboard-sax.jpg", "A billboard with a drawn saxophonist beside the festival lettering on terracotta.",
-             "In use", "Billboard, 400 × 300 cm", ["Assembled from the drawn parts."]),
-            ("img", "narrow", "right", "assets/img/raanana/venue-signs.jpg", "A set of terracotta, yellow and blue direction signs with arrows and pictograms.",
-             "In use", "Wayfinding", ["Signs for the venue, from the street to the seats."]),
-            ("frame", "wide", "", "assets/img/raanana/hero-2025.jpg", "The 2025 festival homepage: the World Jazz Music lettering with a drawn double bass and drum on terracotta.",
-             "In use", "The 2025 website", ["Logo and illustration: Dekel Hevroni."]),
-            ("img", "wide", "", "assets/img/raanana/stage-screen-sagi.jpg", "Musicians performing on a stage with the festival screen behind them.",
-             "In use", "The stage screen, 2026", ["Photo: Sagi."]),
+            ("row", "wide", "", [
+                ("assets/img/raanana/process-direction-1.jpg", "Direction 1: day by day", "A homepage direction with a terracotta poster panel beside two pink day-by-day schedules."),
+                ("assets/img/raanana/process-direction-4.jpg", "Direction 4: typographic poster", "A homepage direction built from large type on terracotta and cream panels."),
+             ], "", "Decision", "Four directions for the homepage",
+             ["Before building the website we drew four: day by day, an artist on every slide, moving strips, and a typographic poster. These are the first and the fourth, side by side."]),
+            ("img", "wide", "", "assets/img/raanana/process-flag-options.jpg", "Five tall terracotta stage flags side by side, each with a different drawn instrument.",
+             "Decision", "Instruments as parts, not pictures",
+             ["For 2026 the drawn instruments became a family of parts, a bass, a cymbal, a horn and a keyboard, so each billboard and flag could be assembled rather than redrawn. The flags went out as options, five at a time."]),
+            ("img", "mid", "right", "assets/img/raanana/billboard-street-2025.jpg", "A roadside billboard with the World Jazz Music lettering against a blue sky.",
+             "In the city", "On the road into town",
+             ["The billboards ran in the weeks before each edition, then the identity moved indoors, to the screens behind the stage."]),
         ],
         "palette": [
             ("Terracotta", "#DB5230", "#FFFFFF", 36, "The main colour field."),
@@ -173,7 +214,13 @@ PROJECTS = [
         ],
         "fonts_css": "https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap",
         "faces": [("Rubik", "'Rubik', sans-serif", 700, "פסטיבל ג׳אז רעננה", True, "אבגדהוזחטיכלמנסעפצקרשת 0123456789", "Bold and Regular")],
-        "credits": "Logo, lettering and illustration (2025): Dekel Hevroni. Concert photograph: Sagi. Client: Raanana Pais Music Center.",
+        "credits": [
+            ("Website, billboards, posters, stage screens, flags and wayfinding", "Studio Lavan"),
+            ("Logo, lettering and illustration, 2025", "Dekel Hevroni"),
+            ("Artistic director", "Amit Friedman"),
+            ("Concert photograph", "Sagi"),
+            ("Client", "Raanana Pais Music Center"),
+        ],
     },
     {
         "slug": "asaro",
@@ -187,40 +234,44 @@ PROJECTS = [
         "site": ("Live preview", "https://lior88844.github.io/asaro-website/"),
         "description": "A family-run, small-batch bakery near Harvard Square, redesigned around the colour of its own paper.",
         "reel": [
-            ("assets/img/asaro/hero-flour.jpg", "Website", "A baker's hands dusting flour over rounds of dough."),
-            ("assets/img/asaro/website-desktop.jpg", "Homepage", "The Asaro homepage: the wordmark on kraft above a photograph."),
+            ("assets/img/asaro/website-screens.jpg", "Website", "The Asaro website on a laptop and a phone: the wordmark on kraft above the café's photograph."),
             ("assets/img/asaro/tees.jpg", "T-shirts", "T-shirts in white, black and tan with the wheat-A mark."),
             ("assets/img/asaro/sufganiyot-flyer.jpg", "Hanukkah flyer", "A cream flyer with a sugared doughnut and the word Sufganiyot."),
             ("assets/img/asaro/cappuccino.jpg", "Kraft and coffee", "A cappuccino on kraft paper printed with the Asaro name."),
+            ("assets/img/asaro/hero-flour.jpg", "In the kitchen", "A baker's hands dusting flour over rounds of dough."),
         ],
         "stream": [
-            ("img", "wide", "", "assets/img/asaro/hero-flour.jpg", "A baker's hands dusting flour over rounds of dough on a wooden bench.",
-             "The brief", "Keep everything that is theirs, the photos, the logo, the words, and give it a page as calm as their counter.",
+            ("img", "wide", "", "assets/img/asaro/website-screens.jpg", "The Asaro website on a laptop and a phone: the wordmark on kraft above the café's own photograph.",
+             "The idea", "Keep everything that is theirs, the photos, the logo, the words, and give it a page as calm as their counter.",
              ["Asaro already had what most cafés pay for: good photographs and a loyal neighbourhood. The redesign keeps the café's own photos, logo, colours and wording.",
               "We rebuilt the site as one quiet page with the menu, the story and hiring, then added a dark version and a seasonal page for pre-ordering sufganiyot, with a printed flyer to match."]),
-            ("img", "mid", "", "assets/img/asaro/flour-bw.jpg", "A black-and-white photograph of a hand sprinkling flour over a bowl.",
-             "Process", "Choosing the photographs",
-             ["We went through the café's photo library and kept the best twenty-four, then let the strongest of them set the pace of the page."]),
-            ("img", "mid", "right", "assets/img/asaro/cappuccino.jpg", "A cappuccino with latte art on kraft paper printed with the Asaro name.",
-             "Process", "A colour from their own paper",
-             ["The background is kraft, the colour of the café's own paper: one colour for about three quarters of the page, with black for words and buttons."]),
-            ("frame", "wide", "", "assets/img/asaro/website-desktop.jpg", "The Asaro homepage: the wordmark on kraft above a photograph of bakers.",
-             "Process", "One page, then the rest",
-             ["The homepage came first. The menu, hiring, the dark version and the order page all reuse its parts."]),
-            ("img", "narrow", "", "assets/img/asaro/tees.jpg", "Six T-shirt mockups in white, black and tan with the wheat-A mark.",
-             "Process", "Things to wear", ["A wheat-A mark for staff and regulars, printed in white, black and tan."]),
+            ("facts", "wide", "", [("24", "of the café's own photographs, chosen from its library"), ("2", "versions of the site, light and dark"),
+                                   ("1", "seasonal page for pre-ordering sufganiyot"), ("3", "T-shirt colours: white, black and tan")], "",
+             "In numbers", "What we made", ["A website, a brand guide, T-shirts, and a Hanukkah flyer with its own order page."]),
+            ("video", "wide", "", "assets/video/asaro-website.mp4", "The Asaro homepage loading: the wordmark settles on kraft, then the page scrolls onto the café's photograph.",
+             "Website", "The homepage, as it opens",
+             ["The wordmark settles on kraft, then the page opens onto the café's own photograph."]),
+            ("row", "wide", "", [
+                ("assets/img/asaro/tees.jpg", "T-shirts", "Six T-shirt mockups in white, black and tan with the wheat-A mark."),
+                ("assets/img/asaro/sufganiyot-flyer.jpg", "Hanukkah flyer", "A cream flyer with a photograph of a sugared doughnut and the word Sufganiyot."),
+             ], "", "Print", "Things to wear and to pin up",
+             ["A wheat-A mark for staff and regulars, printed in white, black and tan. And a flyer for the counter, with a page to order sufganiyot from."]),
             ("palette", "wide", "", "", "", "Colour", "Kraft covers about three quarters of everything. Black is for words and buttons; cream only appears on black.",
              ["Choose a colour and the page takes it. Its code is copied for you."]),
             ("type", "wide", "", "", "", "Type", "Cormorant Garamond and Jost",
              ["Cormorant Garamond Bold for display, the logo's own typeface. Jost in Light, Regular and Medium for text and labels."]),
+            ("img", "mid", "right", "assets/img/asaro/cappuccino.jpg", "A cappuccino with latte art on kraft paper printed with the Asaro name.",
+             "Decision", "A colour from their own paper",
+             ["The background is kraft, the colour of the café's own paper: one colour for about three quarters of the page, with black for words and buttons."]),
+            ("img", "mid", "", "assets/img/asaro/flour-bw.jpg", "A black-and-white photograph of a hand sprinkling flour over a bowl.",
+             "Decision", "Choosing the photographs",
+             ["We went through the café's photo library and kept the best twenty-four, then let the strongest of them set the pace of the page."]),
             ("img", "wide", "", "assets/img/asaro/bakers.jpg", "Two bakers at work at a steel counter in the Asaro kitchen.",
-             "In use", "In the kitchen", ["The café's own photograph, used large."]),
-            ("frame", "narrow", "right", "assets/img/asaro/website-phone.jpg", "The Asaro website on a phone: kraft background, the wordmark and a photograph.",
-             "In use", "On a phone", ["The same page, on a phone."]),
-            ("img", "narrow", "", "assets/img/asaro/sufganiyot-flyer.jpg", "A cream flyer with a photograph of a sugared doughnut and the word Sufganiyot.",
-             "In use", "Hanukkah pre-order flyer", ["Printed for the counter, with a page to order from."]),
+             "The café", "In the kitchen", ["The café's own photograph, used large."]),
             ("img", "mid", "right", "assets/img/asaro/sufganiyot-rack.jpg", "Rows of filled and glazed doughnuts on a cooling rack.",
-             "In use", "Sufganiyot", ["The week before Hanukkah."]),
+             "The café", "Sufganiyot", ["The week before Hanukkah."]),
+            ("img", "wide", "", "assets/img/asaro/hero-flour.jpg", "A baker's hands dusting flour over rounds of dough on a wooden bench.",
+             "The café", "Flour on the bench", ["The café's own photograph."]),
         ],
         "palette": [
             ("Kraft", "#C39769", "#111111", 56, "The one background, the colour of the café's paper."),
@@ -235,7 +286,11 @@ PROJECTS = [
             ("Cormorant Garamond", "'Cormorant Garamond', serif", 700, "Asaro Bakery", False, "Aa Bb Cc Dd Ee Ff Gg 0123456789 &", "Bold, for display"),
             ("Jost", "'Jost', sans-serif", 300, "Bread, pastry & coffee", False, "Aa Bb Cc Dd Ee Ff Gg 0123456789 &", "Light, Regular and Medium"),
         ],
-        "credits": "Photography: Asaro Bakery & Café. Client: Asaro Bakery & Café, Cambridge, Massachusetts.",
+        "credits": [
+            ("Website, brand guide, T-shirts, flyer and order page", "Studio Lavan"),
+            ("Photography", "Asaro Bakery & Café"),
+            ("Client", "Asaro Bakery & Café, Cambridge, Massachusetts"),
+        ],
     },
 ]
 
@@ -414,6 +469,19 @@ def case(i):
             items += f'\n    <figure class="{cls}">{c}{img(root, src, alt, lazy=items != "")}</figure>'
         elif kind == "frame":
             items += f'\n    <figure class="{cls}">{c}<div class="s-frame">{img(root, src, alt)}</div></figure>'
+        elif kind == "video":
+            items += f'\n    <figure class="{cls}">{c}<div class="s-frame">{video(root, src, alt)}</div></figure>'
+        elif kind == "facts":
+            cells = "".join(f'<li><span class="f-big">{big}</span><span>{what}</span></li>' for big, what in src)
+            items += f'\n    <div class="{cls}">{c}<ul class="s-facts">{cells}</ul></div>'
+        elif kind == "range":
+            cols = 3 if len(src) % 3 == 0 else 2
+            tiles = "".join(f'<figure><div class="r-tile">{img(root, s_, a_)}</div><figcaption>{t_}</figcaption></figure>' for s_, t_, a_ in src)
+            items += f'\n    <div class="{cls}">{c}<div class="s-range" style="--cols:{cols}">{tiles}</div></div>'
+        elif kind == "row":
+            stack = " stack" if all(size(s_)[0] > size(s_)[1] for s_, t_, a_ in src) else ""
+            cells = "".join(f'<figure>{img(root, s_, a_)}' + (f'<figcaption>{t_}</figcaption>' if t_ else "") + '</figure>' for s_, t_, a_ in src)
+            items += f'\n    <div class="{cls}">{c}<div class="s-row{stack}" style="--cols:{len(src)}">{cells}</div></div>'
         elif kind == "palette":
             bands = ""
             for name, hexv, ink, share, note in p["palette"]:
@@ -434,6 +502,7 @@ def case(i):
     items += (f'\n    <div class="s-item s-mid">{cap("Next project", nxt["name"], [nxt["description"]])}'
               f'<a class="s-next" href="../{nxt["slug"]}/"><img src="{root}{nt}" width="{ntw}" height="{nth}" alt="{esc(nxt["name"])}: {esc(nalt)}" loading="lazy" decoding="async">'
               f'<span class="n-row"><span>Next: {nxt["name"]}</span><span>{nxt["num"]}</span></span></a></div>')
+    credits = "".join(f"<div><dt>{role}</dt><dd>{who}</dd></div>" for role, who in p["credits"])
     first_cap = p["stream"][0]
     cw, ch = size(p["stream"][0][3])
     cover_r = ch / cw
@@ -448,7 +517,7 @@ def case(i):
   </aside>
   {marks()}
   <div class="stream" style="--cover-r:{cover_r:.4f}">{items}
-    <p class="s-credits">{p["credits"]}</p>
+    <dl class="s-credits" aria-label="Credits">{credits}</dl>
   </div>
 </main>
 </body>

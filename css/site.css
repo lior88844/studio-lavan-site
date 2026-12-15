@@ -234,9 +234,10 @@ html:not(.js) .grid-view { display: block; }
 .s-narrow { width: 58%; }
 .s-right { margin-left: auto; }
 .s-item img { width: 100%; }
-.s-item > img, .s-frame, .s-type-card, .bands, .s-next img { transition: filter 600ms ease, opacity 600ms ease; }
+.s-item > img, .s-frame, .s-type-card, .bands, .s-next img, .s-range, .s-row, .s-facts { transition: filter 600ms ease, opacity 600ms ease; }
 .js .stream .s-item:not(.is-on) > img, .js .stream .s-item:not(.is-on) .s-frame, .js .stream .s-item:not(.is-on) .s-type-card,
-.js .stream .s-item:not(.is-on) .bands, .js .stream .s-item:not(.is-on) .s-next img { filter: grayscale(1) contrast(0.92) brightness(1.04); opacity: 0.38; }
+.js .stream .s-item:not(.is-on) .bands, .js .stream .s-item:not(.is-on) .s-next img,
+.js .stream .s-item:not(.is-on) .s-range, .js .stream .s-item:not(.is-on) .s-row, .js .stream .s-item:not(.is-on) .s-facts { filter: grayscale(1) contrast(0.92) brightness(1.04); opacity: 0.38; }
 .s-frame { background: #000; padding: 8% 6%; }
 .s-cap { margin-bottom: 14px; max-width: 46ch; }
 .js .s-cap { display: none; }
@@ -258,7 +259,28 @@ html:not(.js) .grid-view { display: block; }
 .s-next { display: block; }
 .s-next:hover { text-decoration: none; }
 .s-next .n-row { display: flex; justify-content: space-between; padding-top: 0.6em; }
-.s-credits { color: var(--mute); max-width: 60ch; }
+/* a silent loop, inside the same black frame as a website */
+.s-item video { display: block; width: 100%; height: auto; background: #000; }
+
+/* facts: big numbers, real ones */
+.s-facts { container-type: inline-size; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+.s-facts li { display: flex; flex-direction: column; gap: 0.55em; }
+.s-facts li > span:last-child { max-width: 26ch; }
+.f-big { font-size: min(64px, 7.6cqi); line-height: 0.92; letter-spacing: -0.045em; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* the range: every piece shown whole, on one grey, like a contact sheet */
+.s-range { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 18px 10px; }
+.r-tile { aspect-ratio: 4 / 5; background: #f3f3f1; display: flex; align-items: center; justify-content: center; padding: 10%; }
+.s-item .r-tile img { width: 100%; height: 100%; object-fit: contain; }
+.s-range figcaption, .s-row figcaption { padding-top: 0.45em; color: var(--mute); }
+
+/* pictures side by side: options, or two moments */
+.s-row { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; align-items: start; }
+
+/* who did what */
+.s-credits { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0.75em 24px; max-width: 76ch; }
+.s-credits div { display: contents; }
+.s-credits dt { color: var(--mute); }
 
 /* ---------- phones ---------- */
 @media (max-width: 760px) {
@@ -294,7 +316,14 @@ html:not(.js) .grid-view { display: block; }
   .s-mid, .s-narrow { width: 100%; }
   .js .s-cap { display: block; }
   .js .stream .s-item:not(.is-on) > img, .js .stream .s-item:not(.is-on) .s-frame, .js .stream .s-item:not(.is-on) .s-type-card,
-  .js .stream .s-item:not(.is-on) .bands, .js .stream .s-item:not(.is-on) .s-next img { filter: none; opacity: 1; }
+  .js .stream .s-item:not(.is-on) .bands, .js .stream .s-item:not(.is-on) .s-next img,
+  .js .stream .s-item:not(.is-on) .s-range, .js .stream .s-item:not(.is-on) .s-row, .js .stream .s-item:not(.is-on) .s-facts { filter: none; opacity: 1; }
+  .s-range { --cols: 2 !important; }
+  .s-row.stack { grid-template-columns: 1fr; gap: 18px; }
+  .s-facts { gap: 28px 16px; }
+  .f-big { font-size: min(48px, 9.4cqi); }
+  .s-credits { grid-template-columns: 1fr; gap: 0.2em; }
+  .s-credits dd { margin-bottom: 0.8em; }
 }
 
 @media (prefers-reduced-motion: reduce) {

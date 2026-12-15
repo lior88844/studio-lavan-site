@@ -343,7 +343,7 @@
     const bands = [...stream.querySelectorAll('.band')];
     let cur = -1, shownCap = 0, ticking = false, marksOn = false;
     const pad = (n) => String(n).padStart(2, '0');
-    const shape = (el) => el.querySelector('.s-frame, .bands, .s-type-card, .s-next img, img') || el;
+    const shape = (el) => el.querySelector('.s-frame, .bands, .s-type-card, .s-next img, .s-range, .s-row, .s-facts, img') || el;
 
     const placeMarks = () => {
       if (!marks || !marksOn || cur < 0 || isPhone()) return;
@@ -396,6 +396,16 @@
       items.forEach((x) => { if (!x.classList.contains('is-seen')) io.observe(x); });
     } else items.forEach((x) => x.classList.add('is-seen'));
     items.forEach((x) => x.addEventListener('transitionend', (e) => { if (e.target === x && items[cur] === x) placeMarks(); }));
+
+    /* the loops play only while they are on screen; with reduced motion they wait, with controls, until asked */
+    const vids = [...stream.querySelectorAll('video')];
+    if (reduce) vids.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+    else if ('IntersectionObserver' in window) {
+      const vo = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (en.isIntersecting) en.target.play().catch(() => {}); else en.target.pause();
+      }), { threshold: 0.2 });
+      vids.forEach((v) => vo.observe(v));
+    }
     stream.addEventListener('transitionend', (e) => { if (e.target === stream) placeMarks(); });
 
     /* the marks start as a small square in the middle of the screen and travel to the first picture */
