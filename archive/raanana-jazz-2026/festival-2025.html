@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פסטיבל 2025 | פסטיבל הג׳אז רעננה</title>
+<meta name="robots" content="max-image-preview:large">
+<meta name="description" content="פסטיבל הג׳אז רעננה 2025 בתמונות: רגעים מההופעות, מהקהל ומהלובי, ולוח ההופעות של אותה שנה.">
+<meta property="og:title" content="פסטיבל 2025 | פסטיבל הג׳אז רעננה">
+<meta property="og:description" content="פסטיבל הג׳אז רעננה 2025 בתמונות: רגעים מההופעות, מהקהל ומהלובי, ולוח ההופעות של אותה שנה.">
+<meta property="og:image" content="https://raananajazzfestival.com/images/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://raananajazzfestival.com/festival-2025">
+<link rel="alternate" hreflang="he" href="https://raananajazzfestival.com/festival-2025">
+<link rel="alternate" hreflang="en" href="https://raananajazzfestival.com/en/festival-2025">
+<link rel="alternate" hreflang="x-default" href="https://raananajazzfestival.com/festival-2025">
+<link rel="icon" href="/archive/raanana-jazz-2026/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/archive/raanana-jazz-2026/images/favicon-512.png">
+<link rel="apple-touch-icon" href="/archive/raanana-jazz-2026/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/archive/raanana-jazz-2026/assets/fonts/xenon-ruckus.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/archive/raanana-jazz-2026/assets/site.css?v=rel12070953">
+<script>document.documentElement.classList.add('js')</script>
+
+</head>
+<body><div class="lavan-archive" dir="rtl" role="note" style="position:fixed;inset:auto 0 0 0;z-index:2147483000;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;padding:7px 14px;background:#111;color:#fff;font:13px/1.35 system-ui,-apple-system,Arial,sans-serif;text-align:center"><span>עותק בארכיון: אתר פסטיבל הג׳אז רעננה כפי שהיה ב־10 בדצמבר 2026, בימי הפסטיבל. עיצוב ופיתוח: סטודיו לבן.</span><a href="/work/raanana-jazz/" style="color:#fff;text-decoration:underline;text-underline-offset:2px">חזרה לפרויקט</a></div><div aria-hidden="true" style="height:44px"></div>
+<main id="main">
+<section class="page-hero grain">
+  <div class="eyebrow">מהדורות קודמות</div>
+  <h1>פסטיבל 2025</h1>
+  <p class="lead">18–20 בדצמבר 2025: שלושה ימים של ג׳אז ומוזיקת עולם במרכז פיס למוזיקה רעננה – כך זה נראה מהקהל, מהבמה ומהלובי.</p>
+  
+</section>
+
+<section class="wrap section" id="gallery" aria-labelledby="gal-h">
+  <h2 class="sec-h" id="gal-h">גלריה מהפסטיבל</h2>
+  <p>לחצו על תמונה כדי לראות אותה בגדול.</p>
+  <div id="gal2025"></div>
+</section>
+<section class="wrap section" aria-labelledby="lu25-h">
+  <h2 class="sec-h" id="lu25-h">מי הופיע ב־2025</h2>
+  <div class="schedule" id="lineup2025"></div>
+</section>
+<section class="cta-band">
+  <h2>להורדת התוכנייה של 2025</h2>
+  <p>כל ההופעות, השעות והבמות בעמוד אחד.</p>
+  <a href="/archive/raanana-jazz-2026/images/program-2025.png" download="raanana-jazz-program-2025.png" class="btn">להורדה ↓</a>
+</section>
+
+</main>
+
+<script src="/archive/raanana-jazz-2026/assets/data.js?v=rel12070953"></script>
+<script src="/archive/raanana-jazz-2026/assets/site.js?v=rel12070953"></script>
+<script>
+  document.getElementById('lineup2025').innerHTML = DAYS_2025.map(d => `
+    <div class="daycol">
+      <header><h3>${dayName(d)}</h3><span>${d.date}</span></header>
+      ${SHOWS_2025.filter(s => s.day === d.id).map(s => `
+        <div class="slot"><time>${s.time}</time><div><div class="t">${tr(s, 'title')}</div><div class="v">${tr(s, 'venue')}</div></div></div>`).join('')}
+    </div>`).join('');
+</script>
+<script src="/archive/raanana-jazz-2026/assets/gallery-2025.js?v=rel12070953"></script>
+<script>renderGallery(document.getElementById('gal2025'), window.GALLERY_2025, 'gallery-2025');</script>
+</body>
+</html>

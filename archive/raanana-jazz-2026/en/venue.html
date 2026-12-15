@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Venue | Raanana Jazz Festival</title>
+<meta name="robots" content="max-image-preview:large">
+<meta name="description" content="The five stages of the Raanana Jazz Festival at the Raanana Pais Music Center.">
+<meta property="og:title" content="The Venue | Raanana Jazz Festival">
+<meta property="og:description" content="The five stages of the Raanana Jazz Festival at the Raanana Pais Music Center.">
+<meta property="og:image" content="https://raananajazzfestival.com/images/og-share-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://raananajazzfestival.com/en/venue">
+<link rel="alternate" hreflang="he" href="https://raananajazzfestival.com/venue">
+<link rel="alternate" hreflang="en" href="https://raananajazzfestival.com/en/venue">
+<link rel="alternate" hreflang="x-default" href="https://raananajazzfestival.com/venue">
+<link rel="icon" href="/archive/raanana-jazz-2026/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/archive/raanana-jazz-2026/images/favicon-512.png">
+<link rel="apple-touch-icon" href="/archive/raanana-jazz-2026/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/archive/raanana-jazz-2026/assets/fonts/xenon-ruckus.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/archive/raanana-jazz-2026/assets/site.css?v=rel12070953">
+<script>document.documentElement.classList.add('js')</script>
+
+</head>
+<body><div class="lavan-archive" dir="ltr" role="note" style="position:fixed;inset:auto 0 0 0;z-index:2147483000;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;padding:7px 14px;background:#111;color:#fff;font:13px/1.35 system-ui,-apple-system,Arial,sans-serif;text-align:center"><span>Archived copy: the Raanana Jazz Festival website as it was on 10 December 2026, during the festival. Designed and built by Studio Lavan.</span><a href="/work/raanana-jazz/" style="color:#fff;text-decoration:underline;text-underline-offset:2px">Back to the project</a></div><div aria-hidden="true" style="height:44px"></div>
+<main id="main">
+<section class="page-hero grain">
+  <div class="eyebrow">Raanana Pais Music Center</div>
+  <h1>The Venue</h1>
+  <p class="lead">From the main hall to the Festival Plaza, the whole festival happens in one place – every show is just a few steps away.</p>
+  
+</section>
+
+<section class="section" id="map" aria-labelledby="map-h">
+  <div class="wrap">
+    <h2 class="sec-h" id="map-h">Venue map</h2>
+    <p>All the stages are in one building, with Jazz Corner right beside it. Tap a stage to see its floor and what’s on.</p>
+  </div>
+  <div class="vmap" data-render="venuemap"></div>
+</section>
+<section class="wrap section">
+  <h2 class="sec-h">The stages</h2>
+  <p>Each stage has its own character. Here is the line-up by stage:</p>
+  <div class="venues" id="venues"></div>
+</section>
+<section class="wrap section">
+  <h2 class="sec-h">Getting here</h2>
+  <p>The festival takes place at the <b>Raanana Pais Music Center</b>.</p>
+  <iframe class="map" loading="lazy" title="Map – Raanana Pais Music Center"
+    src="https://www.google.com/maps?q=%D7%9E%D7%A8%D7%9B%D7%96+%D7%94%D7%9E%D7%95%D7%96%D7%99%D7%A7%D7%94+%D7%A8%D7%A2%D7%A0%D7%A0%D7%94%2C+%D7%A2%D7%A6%D7%99%D7%95%D7%9F+48%2C+%D7%A8%D7%A2%D7%A0%D7%A0%D7%94&output=embed"></iframe>
+  <p style="margin-top:14px"><a class="g-text" target="_blank" rel="noopener"
+    href="https://www.google.com/maps/search/?api=1&query=%D7%9E%D7%A8%D7%9B%D7%96+%D7%94%D7%9E%D7%95%D7%96%D7%99%D7%A7%D7%94+%D7%A8%D7%A2%D7%A0%D7%A0%D7%94%2C+%D7%A2%D7%A6%D7%99%D7%95%D7%9F+48%2C+%D7%A8%D7%A2%D7%A0%D7%A0%D7%94">Open in Google Maps <i class="arr" aria-hidden="true">→</i></a></p>
+</section>
+
+</main>
+
+<script src="/archive/raanana-jazz-2026/assets/data.js?v=rel12070953"></script>
+<script src="/archive/raanana-jazz-2026/assets/site.js?v=rel12070953"></script>
+<script>
+  document.getElementById('venues').innerHTML = VENUES.map(v => `
+    <div class="venue-card">
+      <h3>${tr(v, 'name')}</h3>
+      <p>${tr(v, 'desc')}</p>
+      ${v.seats ? `<p class="vc-seats">${tr(v, 'floor')} · ${v.seats} ${L('מקומות ישיבה', 'seats')}</p>` : ''}
+      <ul>${SHOWS.filter(s => s.venue === v.name && !s.repeat).map(s =>
+        `<li><time>${s.every ? L('בכל לילה', 'Every night') : dayOf(s.day).date} · ${s.time}</time><button type="button" class="vc-show" data-show="${s.id}" aria-haspopup="dialog">${tr(s, 'title')}</button></li>`).join('')}</ul>
+    </div>`).join('');
+</script>
+</body>
+</html>

@@ -162,19 +162,20 @@ PROJECTS = [
         "meta": ["Festival, Music", "Website, Billboards, Posters, Stage screens, Wayfinding", "Raanana Pais Music Center, 2025 and 2026"],
         "credit": "Logo and illustration (2025): Dekel Hevroni",
         "site": ("Live website", "https://www.raananajazzfestival.com"),
+        "archive": ("The website during the festival (archive)", "archive/raanana-jazz-2026/"),
         "description": "Two Decembers of WORLD. JAZZ. MUSIC. at the Raanana Pais Music Center: a bilingual website, billboards, posters, stage screens and signs.",
         "reel": [
+            ("assets/img/raanana/facade-victor-list.jpg", "On the building", "The glass front of the Raanana Pais Music Center with a tall festival banner."),
             ("assets/img/raanana/stage-screen-sagi.jpg", "Stage screen", "Musicians on stage with the festival screen behind them."),
             ("assets/img/raanana/poster-keys.jpg", "Piano-keys poster", "WORLD. JAZZ. MUSIC. in white brush letters between piano keys on terracotta."),
             ("assets/img/raanana/billboard-sax.jpg", "Billboard", "A billboard with a drawn saxophonist beside the festival lettering."),
-            ("assets/img/raanana/poster-painted.jpg", "Painted poster", "The painted-panel poster in terracotta, yellow and blue."),
-            ("assets/img/raanana/venue-signs.jpg", "Venue signs", "Terracotta, yellow and blue direction signs with arrows."),
+            ("assets/img/raanana/sign-jazz-corner-victor-list.jpg", "Jazz Corner sign", "A violet sign for the Jazz Corner with a tent pictogram and an arrow."),
         ],
         "stream": [
-            ("img", "wide", "", "assets/img/raanana/stage-screen-sagi.jpg", "Musicians performing on a stage with the festival screen behind them.",
+            ("img", "wide", "", "assets/img/raanana/facade-victor-list.jpg", "The glass front of the Raanana Pais Music Center with a tall festival banner: WORLD. JAZZ. MUSIC., the dates, 10 to 12 December, and the headline artists.",
              "The idea", "Dekel Hevroni drew the lettering. We built the festival around it, two years running.",
              ["Three December days at the Raanana Pais Music Center, with Amit Friedman as artistic director. We built the bilingual website and carried the identity into billboards, posters, social posts, stage screens, flags and the signs that get people from the street to their seats.",
-              "For 2026 we kept that voice and gave it new instruments to play. Photo: Sagi."]),
+              "For 2026 we kept that voice and gave it new instruments to play. Photo: Victor List."]),
             ("facts", "wide", "", [("2", "editions, December 2025 and 2026"), ("3", "days each year at the Raanana Pais Music Center"),
                                    ("2", "languages on the website, Hebrew and English"), ("400 × 300", "centimetres, the billboards")], "",
              "In numbers", "Two Decembers", ["The same lettering, the same terracotta, two editions apart."]),
@@ -187,18 +188,26 @@ PROJECTS = [
                 ("assets/img/raanana/venue-signs.jpg", "Wayfinding", "A set of terracotta, yellow and blue direction signs with arrows and pictograms."),
              ], "", "The range", "Everything it became",
              ["Posters, billboards assembled from drawn instruments, the website, and signs from the street to the seats."]),
+            ("img", "mid", "right", "assets/img/raanana/stage-screen-sagi.jpg", "Musicians performing on a stage with the festival screen behind them.",
+             "On stage", "The screen behind the band",
+             ["In the halls, the lettering sat on the screen behind the musicians. Photo: Sagi."]),
             ("palette", "wide", "", "", "", "Colour", "Terracotta is the field. The brand has no black: every dark is a brown, and all text is set in it.",
              ["Choose a colour and the page takes it. Its code is copied for you."]),
             ("type", "wide", "", "", "", "Type", "Rubik, for Hebrew",
              ["Also in the system: Xenon Ruckus, a brush face, for Latin text and dates; Praxial Brush for the countdown numbers only; and Dekel Hevroni's hand lettering for the logo."]),
             ("row", "wide", "", [
-                ("assets/img/raanana/process-direction-1.jpg", "Direction 1: day by day", "A homepage direction with a terracotta poster panel beside two pink day-by-day schedules."),
-                ("assets/img/raanana/process-direction-4.jpg", "Direction 4: typographic poster", "A homepage direction built from large type on terracotta and cream panels."),
-             ], "", "Decision", "Four directions for the homepage",
-             ["Before building the website we drew four: day by day, an artist on every slide, moving strips, and a typographic poster. These are the first and the fourth, side by side."]),
+                ("assets/img/raanana/process-direction-1.jpg", "Direction 1: day by day", "A line-up carousel direction: a terracotta cover beside two day-by-day schedules in violet and pink."),
+                ("assets/img/raanana/process-direction-4.jpg", "Direction 4: typographic poster", "A line-up carousel direction: artists' names in large type on terracotta and cream slides."),
+             ], "", "Decision", "Four ways to post the line-up",
+             ["Before the line-up was announced we drew four carousels: day by day, an artist on every slide, moving strips, and a typographic poster. These are the first and the fourth, side by side."]),
             ("img", "wide", "", "assets/img/raanana/process-flag-options.jpg", "Five tall terracotta stage flags side by side, each with a different drawn instrument.",
              "Decision", "Instruments as parts, not pictures",
              ["For 2026 the drawn instruments became a family of parts, a bass, a cymbal, a horn and a keyboard, so each billboard and flag could be assembled rather than redrawn. The flags went out as options, five at a time."]),
+            ("row", "wide", "", [
+                ("assets/img/raanana/sign-yellow-victor-list.jpg", "", "A yellow direction sign with the festival's ring pictogram and a black arrow, on a slatted wall."),
+                ("assets/img/raanana/sign-jazz-corner-victor-list.jpg", "", "A violet sign for the Jazz Corner, with a white tent pictogram and an arrow, in front of the audience."),
+             ], "", "In the building", "From the street to the seats",
+             ["Signs in the festival colours, each with a pictogram and an arrow: a tent for the Jazz Corner. Photos: Victor List."]),
             ("img", "mid", "right", "assets/img/raanana/billboard-street-2025.jpg", "A roadside billboard with the World Jazz Music lettering against a blue sky.",
              "In the city", "On the road into town",
              ["The billboards ran in the weeks before each edition, then the identity moved indoors, to the screens behind the stage."]),
@@ -218,7 +227,7 @@ PROJECTS = [
             ("Website, billboards, posters, stage screens, flags and wayfinding", "Studio Lavan"),
             ("Logo, lettering and illustration, 2025", "Dekel Hevroni"),
             ("Artistic director", "Amit Friedman"),
-            ("Concert photograph", "Sagi"),
+            ("Photographs", "Victor List (building and signs), Sagi (stage)"),
             ("Client", "Raanana Pais Music Center"),
         ],
     },
@@ -459,7 +468,11 @@ def case(i):
     ln = lambda k, html, cls="": f'<span class="ln{cls}" style="--n:{k}"><span>{html}</span></span>'
     meta = "".join(ln(k + 1, t) for k, t in enumerate(p["meta"]))
     meta += ln(len(p["meta"]) + 1, f'<a href="{p["site"][1]}" rel="noopener" data-umami-event="Live website" data-umami-event-project="{p["short"]}">{p["site"][0]}</a>')
-    meta += ln(len(p["meta"]) + 2, p["credit"], " gap")
+    k = len(p["meta"]) + 2
+    if p.get("archive"):
+        meta += ln(k, f'<a href="{root}{p["archive"][1]}" data-umami-event="Archived website" data-umami-event-project="{p["short"]}">{p["archive"][0]}</a>')
+        k += 1
+    meta += ln(k, p["credit"], " gap")
     site_name, site_url = p["site"]
     items = ""
     for kind, sz, side, src, alt, label, title, paras in p["stream"]:

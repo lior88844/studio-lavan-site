@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility statement | Raanana Jazz Festival</title>
+<meta name="robots" content="max-image-preview:large">
+<meta name="description" content="Accessibility statement for the Raanana Jazz Festival website.">
+<meta property="og:title" content="Accessibility statement | Raanana Jazz Festival">
+<meta property="og:description" content="Accessibility statement for the Raanana Jazz Festival website.">
+<meta property="og:image" content="https://raananajazzfestival.com/images/og-share-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://raananajazzfestival.com/en/accessibility">
+<link rel="alternate" hreflang="he" href="https://raananajazzfestival.com/accessibility">
+<link rel="alternate" hreflang="en" href="https://raananajazzfestival.com/en/accessibility">
+<link rel="alternate" hreflang="x-default" href="https://raananajazzfestival.com/accessibility">
+<link rel="icon" href="/archive/raanana-jazz-2026/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/archive/raanana-jazz-2026/images/favicon-512.png">
+<link rel="apple-touch-icon" href="/archive/raanana-jazz-2026/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/archive/raanana-jazz-2026/assets/fonts/xenon-ruckus.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/archive/raanana-jazz-2026/assets/site.css?v=rel12070953">
+<script>document.documentElement.classList.add('js')</script>
+
+</head>
+<body><div class="lavan-archive" dir="ltr" role="note" style="position:fixed;inset:auto 0 0 0;z-index:2147483000;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;padding:7px 14px;background:#111;color:#fff;font:13px/1.35 system-ui,-apple-system,Arial,sans-serif;text-align:center"><span>Archived copy: the Raanana Jazz Festival website as it was on 10 December 2026, during the festival. Designed and built by Studio Lavan.</span><a href="/work/raanana-jazz/" style="color:#fff;text-decoration:underline;text-underline-offset:2px">Back to the project</a></div><div aria-hidden="true" style="height:44px"></div>
+<main id="main">
+<section class="page-hero grain">
+  <div class="eyebrow">Accessibility</div>
+  <h1>Accessibility statement</h1>
+  <p class="lead">We want everyone to be able to use the festival website and come to the shows.</p>
+  
+</section>
+
+<section class="narrow section prose">
+  <h2>Accessibility level</h2>
+  <p>The site follows Israeli Standard IS 5568, based on the WCAG 2.1 guidelines at level AA, and the Israeli accessibility regulations for services.</p>
+  <h2>What the site does</h2>
+  <ul>
+    <li>Full keyboard navigation with a clear focus outline and a "skip to content" link.</li>
+    <li>Colour contrast that meets the standard for text and buttons.</li>
+    <li>A correct heading structure and text descriptions for images.</li>
+    <li>Tap targets sized for touch screens.</li>
+    <li>The device setting "reduce motion" is respected – animations are reduced.</li>
+    <li>The site is available in Hebrew and English and works on phones.</li>
+  </ul>
+  <h2>The accessibility menu</h2>
+  <p>Every page has an accessibility tab on the side of the screen (the person icon). It opens a menu with these options:</p>
+  <ul>
+    <li><b>Stop all motion and video</b> – stops the background videos, the moving photo strips, the rotating spotlight and every animation.</li>
+    <li><b>Larger text</b> – in two steps (A+ and A++), across the whole site.</li>
+    <li><b>High contrast</b> – light (black text on white) or dark.</li>
+    <li><b>Black and white (monochrome)</b> – for people with colour blindness.</li>
+    <li><b>Underline all links</b>.</li>
+    <li><b>Strong keyboard focus</b> – a thick frame around the element selected with the keyboard.</li>
+  </ul>
+  <p>Your settings are saved in the browser and stay on as you move between pages and on later visits. "Reset all" returns the normal view. The menu itself works with the keyboard and screen readers, and is built into the site without an outside plugin.</p>
+  <h2>Accessibility at the festival</h2>
+  <p>For accessibility arrangements at the Raanana Pais Music Center (parking, hall access and accessible seating), contact us using the details below.</p>
+  <h2>Known limitations</h2>
+  <ul>
+    <li>Tickets are sold on the Raanana Municipality ticket site, which we do not control.</li>
+  </ul>
+  <h2>Found a problem?</h2>
+  <p id="a11yAsk">Tell us and we will fix it. Contact us:</p>
+  <p class="note" id="a11yContact"></p>
+  <p>Last updated: <span id="a11yDate"></span></p>
+</section>
+
+</main>
+
+<script src="/archive/raanana-jazz-2026/assets/data.js?v=rel12070953"></script>
+<script src="/archive/raanana-jazz-2026/assets/site.js?v=rel12070953"></script>
+<script>
+  const c = SITE.a11yContact || {};
+  const lines = [c.name, c.phone, c.email || SITE.email].filter(Boolean);
+  if (c.name) document.getElementById('a11yAsk').textContent = L('נשמח לשמוע ולתקן. פנו לרכז/ת הנגישות:', 'Tell us and we will fix it. Contact the accessibility coordinator:');
+  document.getElementById('a11yContact').innerHTML = lines.map(l => /@/.test(l) ? `<a href="mailto:${l}${l === SITE.email && SITE.emailCc ? `?cc=${SITE.emailCc}` : ''}">${l}</a>` : l).join('<br>');
+  document.getElementById('a11yDate').textContent = SITE.a11yUpdated;
+</script>
+</body>
+</html>
