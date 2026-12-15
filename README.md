@@ -38,9 +38,8 @@ The build script uses `sips` to read image sizes and make thumbnails, so it runs
 
 If you both edit the same file at the same time, git will ask you to merge. Pull often and keep each commit small.
 
-## Still to settle
+## Notes
 
-- The studio text, the About text and the process steps are drafts.
 - Credits must stay: Dekel Hevroni drew the key art and lettering for both jazz festivals; festival photos by Mark Mazin and Sagi.
-- Asaro's photos are the café's own, and their staff appear in them: ask the café before publishing.
+- Asaro's photos are the café's own.
 - Hosting: GitHub Pages. DNS is at Porkbun: four A records for `@` and a `www` CNAME to `lior88844.github.io`. The `CNAME` file in this folder holds the domain; don't delete it.
