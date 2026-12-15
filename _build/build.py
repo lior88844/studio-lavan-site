@@ -132,6 +132,9 @@ PROJECTS = [
              ], "", "On site", "Finding your way", ["Signs for six stages, and schedule boards on site. Photos: Mark Mazin."]),
             ("img", "wide", "", "assets/img/tlv/crowd-mark-mazin.jpg", "A large crowd at night under trees and festival lights.",
              "On site", "The second night", ["Photo: Mark Mazin."]),
+            ("quote", "mid", "", [
+                ("A real pleasure to work with. Really good communication, and someone you can trust to get everything right. I'd be glad to work together again.", "Tel Aviv-Jaffa Municipality"),
+             ], "", "Kind words", "From the city", []),
         ],
         "palette": [
             ("Dekel's brown", "#2E170C", "#F4EEE4", 30, "The ground of everything, used instead of black."),
@@ -211,6 +214,11 @@ PROJECTS = [
             ("img", "mid", "right", "assets/img/raanana/billboard-street-2025.jpg", "A roadside billboard with the World Jazz Music lettering against a blue sky.",
              "In the city", "On the road into town",
              ["The billboards ran in the weeks before each edition, then the identity moved indoors, to the screens behind the stage."]),
+            ("quote", "mid", "", [
+                ("There's no one like you. Such a pleasure to work with, and the results are perfect. Hats off.", "Amit Friedman, artistic director, Raanana Jazz Festival"),
+                ("The website is amazing, the best I've seen.", "Amit Friedman, on the festival website"),
+                ("A huge thank you! An absolute champion, in every respect. How lucky we are to have you with us.", "Limor, Raanana Municipality"),
+             ], "", "Kind words", "From the festival and the city", []),
         ],
         "palette": [
             ("Terracotta", "#DB5230", "#FFFFFF", 36, "The main colour field."),
@@ -598,6 +606,9 @@ def case(i):
             stack = " stack" if all(size(s_)[0] > size(s_)[1] for s_, t_, a_ in src) else ""
             cells = "".join(f'<figure>{img(root, s_, a_)}' + (f'<figcaption>{t_}</figcaption>' if t_ else "") + '</figure>' for s_, t_, a_ in src)
             items += f'\n    <div class="{cls}">{c}<div class="s-row{stack}" style="--cols:{len(src)}">{cells}</div></div>'
+        elif kind == "quote":
+            qs = "".join(f'<blockquote><p>&ldquo;{t}&rdquo;</p><footer>{who}</footer></blockquote>' for t, who in src)
+            items += f'\n    <div class="{cls}">{c}<div class="s-quotes">{qs}</div></div>'
         elif kind == "palette":
             bands = ""
             for name, hexv, ink, share, note in p["palette"]:

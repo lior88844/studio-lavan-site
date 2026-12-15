@@ -234,10 +234,10 @@ html:not(.js) .grid-view { display: block; }
 .s-narrow { width: 58%; }
 .s-right { margin-left: auto; }
 .s-item img { width: 100%; }
-.s-item > img, .s-frame, .s-type-card, .bands, .s-next img, .s-range, .s-row, .s-facts { transition: filter 600ms ease, opacity 600ms ease; }
+.s-item > img, .s-frame, .s-type-card, .bands, .s-next img, .s-range, .s-row, .s-facts, .s-quotes { transition: filter 600ms ease, opacity 600ms ease; }
 .js .stream .s-item:not(.is-on) > img, .js .stream .s-item:not(.is-on) .s-frame, .js .stream .s-item:not(.is-on) .s-type-card,
 .js .stream .s-item:not(.is-on) .bands, .js .stream .s-item:not(.is-on) .s-next img,
-.js .stream .s-item:not(.is-on) .s-range, .js .stream .s-item:not(.is-on) .s-row, .js .stream .s-item:not(.is-on) .s-facts { filter: grayscale(1) contrast(0.92) brightness(1.04); opacity: 0.38; }
+.js .stream .s-item:not(.is-on) .s-range, .js .stream .s-item:not(.is-on) .s-row, .js .stream .s-item:not(.is-on) .s-facts, .js .stream .s-item:not(.is-on) .s-quotes { filter: grayscale(1) contrast(0.92) brightness(1.04); opacity: 0.38; }
 .s-frame { background: #000; padding: 8% 6%; }
 .s-cap { margin-bottom: 14px; max-width: 46ch; }
 .js .s-cap { display: none; }
@@ -263,6 +263,11 @@ html:not(.js) .grid-view { display: block; }
 .s-item video { display: block; width: 100%; height: auto; background: #000; }
 
 /* facts: big numbers, real ones */
+/* kind words: the client's sentence at statement size, who said it in the house's small type */
+.s-quotes { container-type: inline-size; display: flex; flex-direction: column; gap: 48px; }
+.s-quotes blockquote { margin: 0; }
+.s-quotes p { font-size: min(32px, 4.6cqi); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500; padding-left: 0.42em; text-indent: -0.42em; max-width: 26.5ch; text-wrap: pretty; }
+.s-quotes footer { margin-top: 1em; }
 .s-facts { container-type: inline-size; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
 .s-facts li { display: flex; flex-direction: column; gap: 0.55em; }
 .s-facts li > span:last-child { max-width: 26ch; }
@@ -317,11 +322,13 @@ html:not(.js) .grid-view { display: block; }
   .js .s-cap { display: block; }
   .js .stream .s-item:not(.is-on) > img, .js .stream .s-item:not(.is-on) .s-frame, .js .stream .s-item:not(.is-on) .s-type-card,
   .js .stream .s-item:not(.is-on) .bands, .js .stream .s-item:not(.is-on) .s-next img,
-  .js .stream .s-item:not(.is-on) .s-range, .js .stream .s-item:not(.is-on) .s-row, .js .stream .s-item:not(.is-on) .s-facts { filter: none; opacity: 1; }
+  .js .stream .s-item:not(.is-on) .s-range, .js .stream .s-item:not(.is-on) .s-row, .js .stream .s-item:not(.is-on) .s-facts, .js .stream .s-item:not(.is-on) .s-quotes { filter: none; opacity: 1; }
   .s-range { --cols: 2 !important; }
   .s-row.stack { grid-template-columns: 1fr; gap: 18px; }
   .s-facts { gap: 28px 16px; }
   .f-big { font-size: min(48px, 9.4cqi); }
+  .s-quotes { gap: 36px; }
+  .s-quotes p { font-size: min(24px, 6.6cqi); }
   .s-credits { grid-template-columns: 1fr; gap: 0.2em; }
   .s-credits dd { margin-bottom: 0.8em; }
 }
