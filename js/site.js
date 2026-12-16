@@ -10,6 +10,36 @@
   /* visitor counts (Umami, cookie-free): a named action, sent only when the counter is on the page */
   const track = (name, data) => { try { if (window.umami) window.umami.track(name, data); } catch (err) { /* never block the site */ } };
 
+  /* glow test, linked from nowhere: ?glow puts an HDR white behind the page (on an HDR screen it reads brighter than the
+     screen's own white) and a thin black frame round the window. It stays on for the visit; ?glow=off ends it. */
+  const glowAsk = new URLSearchParams(location.search).get('glow');
+  let glow = glowAsk !== null && glowAsk !== 'off';
+  try {
+    if (glowAsk === 'off') sessionStorage.removeItem('lavan-glow');
+    else if (glow) sessionStorage.setItem('lavan-glow', '1');
+    glow = sessionStorage.getItem('lavan-glow') === '1';
+  } catch (err) { /* private mode: this page only */ }
+  if (glow && document.currentScript) {
+    const g = new URL('../assets/glow/', document.currentScript.src).href;
+    doc.classList.add('glow');
+    const layer = document.createElement('div');
+    layer.className = 'glow-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML = `<picture><source srcset="${g}white-pq.avif" type="image/avif"><img src="${g}white-pq.png" alt=""></picture>`
+      + '<video muted autoplay loop playsinline disablepictureinpicture disableremoteplayback>'
+      + `<source src="${g}white-pq-hevc.mp4" type='video/mp4; codecs="hvc1.2.4.L93.B0"'>`
+      + `<source src="${g}white-pq-av1.mp4" type='video/mp4; codecs="av01.0.04M.10.0.112.09.16.09.0"'></video>`;
+    body.prepend(layer);
+    const v = layer.querySelector('video');
+    v.muted = true;
+    const playing = v.play();
+    if (playing) playing.catch(() => {}); // no autoplay (low power mode): the still image underneath carries the glow
+    const frame = document.createElement('div');
+    frame.className = 'glow-frame';
+    frame.setAttribute('aria-hidden', 'true');
+    body.append(frame);
+  }
+
   /* studio clock */
   const clocks = document.querySelectorAll('[data-clock]');
   if (clocks.length) {
