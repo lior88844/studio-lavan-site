@@ -302,6 +302,10 @@ html:not(.js) .grid-view { display: block; }
   .home::before { top: 0; height: 62px; }
   .home::after { bottom: 0; height: calc(var(--m) * 3.4 + 4.4em); }
   .is-grid.home::before, .is-grid.home::after { display: none; }
+  .glow .home::before, .glow .home::after { background: var(--flood, transparent); }
+  .glow .home:not(.is-grid) .reel { --band: calc(var(--m) * 3.4 + 4.4em);
+    -webkit-mask: linear-gradient(transparent 62px, #000 62px, #000 calc(100% - var(--band)), transparent calc(100% - var(--band)));
+    mask: linear-gradient(transparent 62px, #000 62px, #000 calc(100% - var(--band)), transparent calc(100% - var(--band))); }
   .now a { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
   .grid-view { inset: 96px 0 calc(var(--m) * 4) 0; }
   .grid-view ol { grid-template-columns: repeat(2, minmax(0, 1fr)); width: auto; margin: 0 var(--m); gap: 28px 12px; }
@@ -333,12 +337,24 @@ html:not(.js) .grid-view { display: block; }
   .s-credits dd { margin-bottom: 0.8em; }
 }
 
-/* glow test, only with ?glow: an HDR white behind the page and a thin black frame round the window. On an HDR screen the
-   white reads brighter than the screen's own white; anywhere else it is plain white. */
-.glow-layer { position: fixed; left: 0; top: 0; z-index: -1; width: 100%; height: 100lvh; overflow: hidden; pointer-events: none; }
-.glow-layer img, .glow-layer video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* glow test, only with ?glow (switched on in the page head, so it is there from the first frame): an HDR white behind the
+   page that breathes on a six-second loop, from a lit white (never down to the screen's own white, which looks grey beside
+   it) up to the brightest white the screen can show, and a thin black frame round the window. Anywhere without HDR it is
+   plain white. The breath keeps its place from page to page (--glow-t, set in the head). */
+html.glow::before, .glow-layer { position: fixed; left: 0; top: 0; z-index: -1; width: 100%; height: 100lvh; pointer-events: none;
+  animation: glow-breathe 3s cubic-bezier(0.37, 0, 0.63, 1) var(--glow-t, 0s) infinite alternate; dynamic-range-limit: no-limit; }
+html.glow::before { content: ""; background: url(../assets/glow/white-pq.png) center / cover;
+  background-image: image-set(url(../assets/glow/white-pq.avif) type("image/avif"), url(../assets/glow/white-pq.png) type("image/png")); }
+html.glow-video::before { visibility: hidden; } /* the HDR video (site.js) has taken over, on the same breath */
+.glow-layer { overflow: hidden; }
+.glow-layer video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@keyframes glow-breathe { from { opacity: 0.4; } to { opacity: 1; } } /* 3s up, 3s down */
+html.glow::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; border: 1px solid var(--ink); pointer-events: none; }
 .glow body { background: var(--flood, transparent); }
-.glow-frame { position: fixed; inset: 0; z-index: 2147483000; border: 1px solid var(--ink); pointer-events: none; }
+.js.first.glow .home .loader.is-done { background: transparent; } /* the intro's white moment is the glow */
+/* page to page: the next page fades in over the last, instead of both dipping to plain white on the way */
+html.glow::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+html.glow::view-transition-new(root) { mix-blend-mode: normal; }
 /* inverted marks and header would turn bright on bright, so on the glow they are drawn plain black */
 .glow .marks, .glow .case .chrome, .glow .case .wordmark { mix-blend-mode: normal; }
 .glow .marks i { border-color: var(--ink); }
@@ -348,5 +364,6 @@ html:not(.js) .grid-view { display: block; }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   *, *::before, *::after { transition-duration: 1ms !important; transition-delay: 0ms !important; animation-duration: 1ms !important; }
+  html.glow::before, .glow-layer { animation: none !important; } /* the glow holds still, at full */
   .js .ln > span, .js .case .s-item:not(.is-seen), .js .case .stream { translate: none; opacity: 1; }
 }

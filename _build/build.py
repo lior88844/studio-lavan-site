@@ -444,7 +444,7 @@ def head(root, title, description, body_class, extra_css=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">{extra}
 <link rel="stylesheet" href="{root}css/site.css">
-<script>(function(d){{d.classList.add('js');try{{if(!sessionStorage.getItem('lavan.seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('first')}}catch(e){{}}addEventListener('pagereveal',function(e){{if(e.viewTransition)d.classList.add('vt')}})}})(document.documentElement)</script>
+<script>(function(d){{d.classList.add('js');try{{if(!sessionStorage.getItem('lavan.seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('first')}}catch(e){{}}var q=new URLSearchParams(location.search).get('glow'),g=q!==null&&q!=='off'?String(Date.now()):null;try{{var s=sessionStorage;if(q==='off')s.removeItem('lavan-glow');else if(g&&!s.getItem('lavan-glow'))s.setItem('lavan-glow',g);g=s.getItem('lavan-glow')}}catch(e){{}}if(g){{d.classList.add('glow');d.style.setProperty('--glow-t',-((Date.now()-g)%6000)/1000+'s')}}addEventListener('pagereveal',function(e){{if(e.viewTransition)d.classList.add('vt')}})}})(document.documentElement)</script>
 <script src="{root}js/site.js" defer></script>{analytics}
 </head>
 <body class="{body_class}">
