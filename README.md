@@ -28,7 +28,9 @@ The pages in `index.html`, `about/` and `work/` are **generated**. Edit `_build/
 python3 _build/build.py
 ```
 
-The build script uses `sips` to read image sizes and make thumbnails, so it runs on a Mac.
+The build script uses `sips` to read image sizes and make thumbnails on a Mac; on Windows it uses `ffprobe` and `ffmpeg` instead.
+
+Arnon's films live in `assets/film/` (web-sized MP4s with sound, played by hand), with their posters and stills in `assets/img/`. They are separate from the silent loops in `assets/video/`.
 
 ## Working together
 
