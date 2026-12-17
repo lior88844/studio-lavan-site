@@ -10,28 +10,6 @@
   /* visitor counts (Umami, cookie-free): a named action, sent only when the counter is on the page */
   const track = (name, data) => { try { if (window.umami) window.umami.track(name, data); } catch (err) { /* never block the site */ } };
 
-  /* glow test (?glow, switched on in the page head): the stylesheet draws the HDR white from the first frame. Here an HDR
-     video of the same white goes over it, for browsers that show HDR video but not HDR pictures, breathing on the same
-     six-second clock (the clock started when the glow was switched on, so the breath carries on from page to page). */
-  if (doc.classList.contains('glow') && document.currentScript) {
-    const g = new URL('../assets/glow/', document.currentScript.src).href;
-    let since = Date.now();
-    try { since = Number(sessionStorage.getItem('lavan-glow')) || since; } catch (err) { /* no storage: this page's clock */ }
-    const layer = document.createElement('div');
-    layer.className = 'glow-layer';
-    layer.setAttribute('aria-hidden', 'true');
-    layer.style.animationDelay = `${-((Date.now() - since) % 6000) / 1000}s`;
-    layer.innerHTML = '<video muted loop playsinline disablepictureinpicture disableremoteplayback>'
-      + `<source src="${g}white-pq-hevc.mp4" type='video/mp4; codecs="hvc1.2.4.L93.B0"'>`
-      + `<source src="${g}white-pq-av1.mp4" type='video/mp4; codecs="av01.0.04M.10.0.112.09.16.09.0"'></video>`;
-    body.prepend(layer);
-    const v = layer.querySelector('video');
-    v.muted = true;
-    v.addEventListener('playing', () => doc.classList.add('glow-video'), { once: true });
-    const playing = v.play();
-    if (playing) playing.catch(() => {}); // no autoplay (low power mode): the stylesheet's still white carries the glow
-  }
-
   /* studio clock */
   const clocks = document.querySelectorAll('[data-clock]');
   if (clocks.length) {

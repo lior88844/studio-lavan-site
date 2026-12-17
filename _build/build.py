@@ -453,7 +453,7 @@ def head(root, title, description, body_class, extra_css=""):
 
 
 def wordmark(root, small=False):
-    letters = "".join(f'<span style="--i:{i}">{ch}</span>' for i, ch in enumerate("LAVAN"))
+    letters = "".join(f'<span style="--i:{i}" data-l="{ch}">{ch}</span>' for i, ch in enumerate("LAVAN"))
     cls = "wordmark small" if small else "wordmark"
     return f'<a class="{cls}" href="{root or "./"}" aria-label="Studio Lavan, home"><span class="name" aria-hidden="true">{letters}</span><span class="he" lang="he" aria-hidden="true">לבן</span></a>\n'
 
