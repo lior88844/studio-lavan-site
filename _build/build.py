@@ -475,7 +475,7 @@ PROJECTS = [
         "short": "4M",
         "category": "Capability Demonstration",
         "services": "Motion design, Video editing",
-        "meta": ["Capability Demonstration", "Arnon: motion design, UI animation, video editing", "Live-fire range clearance"],
+        "meta": ["Capability Demonstration", "Motion design, UI animation, video editing", "Live-fire range clearance"],
         "film": "4m.mp4",
         "description": "A capability demonstration for live-fire range clearance, showing how field robotics, thermal imaging, and mission software support a coordinated operation.",
         "reel": [
@@ -495,7 +495,7 @@ PROJECTS = [
              "Frames", "The scale of the problem", []),
         ],
         "credits": [
-            ("Motion design, UI animation and video editing", "Arnon Peretz Shaked"),
+            ("Motion design, UI animation and video editing", "Studio Lavan"),
             ("Client", "4M"),
         ],
     },
@@ -506,7 +506,7 @@ PROJECTS = [
         "short": "Office Lights",
         "category": "Architectural Teaser",
         "services": "Motion design, Editing",
-        "meta": ["Architectural Teaser", "Arnon: motion design, editing, compositing", "For an architecture studio’s new offices"],
+        "meta": ["Architectural Teaser", "Motion design, editing, compositing", "For an architecture studio’s new offices"],
         "film": "office-lights.mp4",
         "description": "A short client teaser created ahead of the reveal of an architecture studio’s new offices.",
         "reel": [
@@ -526,7 +526,7 @@ PROJECTS = [
              "Frames", "Lit", []),
         ],
         "credits": [
-            ("Motion design, editing and compositing", "Arnon Peretz Shaked"),
+            ("Motion design, editing and compositing", "Studio Lavan"),
             ("Client", "An architecture studio"),
         ],
     },
@@ -537,7 +537,7 @@ PROJECTS = [
         "short": "Peretz Schloss",
         "category": "Motion Identity",
         "services": "Motion identity, Logo animation",
-        "meta": ["Motion Identity", "Arnon: motion identity, logo animation, art direction", "Opening identity for an architecture studio"],
+        "meta": ["Motion Identity", "Motion identity, logo animation, art direction", "Opening identity for an architecture studio"],
         "film": "peretz-schloss.mp4",
         "description": "A minimalist opening identity for an architecture studio, designed to reflect its precise visual language and restrained approach to form.",
         "reel": [
@@ -557,7 +557,7 @@ PROJECTS = [
              "Frames", "Houses", []),
         ],
         "credits": [
-            ("Motion identity, logo animation and art direction", "Arnon Peretz Shaked"),
+            ("Motion identity, logo animation and art direction", "Studio Lavan"),
             ("Client", "Peretz Schloss"),
         ],
     },
@@ -568,7 +568,7 @@ PROJECTS = [
         "short": "Adir Capital",
         "category": "Capability Film",
         "services": "Video editing",
-        "meta": ["Capability Film", "Arnon: video editing", "For Adir Capital"],
+        "meta": ["Capability Film", "Video editing", "For Adir Capital"],
         "film": "adir-capital.mp4",
         "description": "A capability film for Adir Capital, combining operational footage and interface imagery to present a connected defence-technology ecosystem.",
         "reel": [
@@ -587,7 +587,7 @@ PROJECTS = [
              "Frames", "Field use", []),
         ],
         "credits": [
-            ("Video editing", "Arnon Peretz Shaked"),
+            ("Video editing", "Studio Lavan"),
             ("Client", "Adir Capital"),
         ],
     },
@@ -598,7 +598,7 @@ PROJECTS = [
         "short": "European Vacation",
         "category": "AI Environment Study",
         "services": "Generative AI, Art direction",
-        "meta": ["AI Environment Study", "Arnon: art direction, environment design, generative AI, compositing", "Independent case study"],
+        "meta": ["AI Environment Study", "Art direction, environment design, generative AI, compositing", "Independent case study"],
         "credit": "Independent case study exploring environment-led AI character integration.",
         "film": "european-vacation.mp4",
         "description": "An environment-led AI case study built around a playful European summer. The world was designed first; characters were then generated to match its colour, perspective, and graphic language.",
@@ -616,7 +616,7 @@ PROJECTS = [
              "Frames", "Getting there", []),
         ],
         "credits": [
-            ("Art direction, environment design, generative AI and compositing", "Arnon Peretz Shaked"),
+            ("Art direction, environment design, generative AI and compositing", "Studio Lavan"),
             ("Note", "Independent case study exploring environment-led AI character integration."),
         ],
     },
@@ -627,7 +627,7 @@ PROJECTS = [
         "short": "Motion Studies",
         "category": "Motion Studies",
         "services": "Motion design, Animation",
-        "meta": ["Motion Studies", "Arnon: motion design, animation", "Five short pieces in one film"],
+        "meta": ["Motion Studies", "Motion design, animation", "Five short pieces in one film"],
         "credit": "Independent studies. Casio: not affiliated with or commissioned by Casio.",
         "film": "motion-studies.mp4",
         "description": "Five short motion pieces in one film: Cereal & Milk, a bagel that turns out to be a beagle, Shape / Circle, a promo built from colour and shape, and a study of a classic Casio watch.",
@@ -655,7 +655,7 @@ PROJECTS = [
              ["Precise typography, quiet pacing, and transitions that reflect the functional design of the product. Independent motion study. Not affiliated with or commissioned by Casio."]),
         ],
         "credits": [
-            ("Motion design and animation", "Arnon Peretz Shaked"),
+            ("Motion design and animation", "Studio Lavan"),
             ("Note", "Independent motion studies. The Casio study is not affiliated with or commissioned by Casio."),
         ],
     },
