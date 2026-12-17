@@ -2,14 +2,17 @@
 
 Edit the CONTENT below, then run from the site folder:  python3 _build/build.py
 Folders starting with an underscore are not published by GitHub Pages.
-Image sizes are read with macOS `sips`; small copies for the reel are made into assets/img/thumb/.
+Image sizes are read with macOS `sips` (or ffprobe / ffmpeg where sips is missing, e.g. on Windows);
+small copies for the reel are made into assets/img/thumb/.
 """
+import shutil
 import subprocess
 from functools import lru_cache
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
 EMAIL = "hello@lavan.studio"
+SIPS = shutil.which("sips")
 # Visitor counts with Umami (cookie-free, so no consent banner). Paste the Website ID from cloud.umami.is;
 # leave it empty to turn analytics off. Only visits to lavan.studio are counted, never localhost.
 UMAMI_ID = ""
@@ -19,6 +22,11 @@ FONTS = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&famil
 
 @lru_cache(maxsize=None)
 def size(rel):
+    if not SIPS:
+        out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0",
+                              str(SITE / rel)], capture_output=True, text=True).stdout
+        w, h = out.strip().split(",")[:2]
+        return int(w), int(h)
     out = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(SITE / rel)], capture_output=True, text=True).stdout
     return int(out.split("pixelWidth:")[1].split()[0]), int(out.split("pixelHeight:")[1].split()[0])
 
@@ -28,8 +36,12 @@ def thumb(rel):
     out = SITE / "assets/img/thumb" / f"{src.parent.name}-{src.stem}.jpg"
     if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
         out.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "78", "-Z", "640", str(src), "--out", str(out)], capture_output=True)
-    return str(out.relative_to(SITE))
+        if SIPS:
+            subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "78", "-Z", "640", str(src), "--out", str(out)], capture_output=True)
+        else:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", "scale='if(gt(iw,ih),min(640,iw),-2)':'if(gt(iw,ih),-2,min(640,ih))'",
+                            "-q:v", "4", str(out)], capture_output=True)
+    return out.relative_to(SITE).as_posix()
 
 
 def img(root, rel, alt, lazy=True):
@@ -46,6 +58,18 @@ def video(root, rel, label):
             f'aria-label="{esc(label)}"></video>')
 
 
+def film(root, rel, poster, label):
+    """A whole film, with sound: controls, nothing loads until it is played. site.js pauses it when you scroll past."""
+    w, h = size(poster)
+    return (f'<video class="film" controls playsinline preload="none" poster="{root}{poster}" width="{w}" height="{h}" aria-label="{esc(label)}">'
+            f'<source src="{root}{rel}" type="video/mp4"></video>')
+
+
+def save(path, text):
+    """UTF-8 with Unix line ends on every system (Windows would otherwise use its own code page)."""
+    path.write_bytes(text.encode("utf-8"))
+
+
 def esc(s):
     return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -60,6 +84,7 @@ def esc(s):
 #   kind: img    one picture
 #         frame  a website, shown in a black frame
 #         video  a silent loop in a black frame; src is the .mp4, with a .jpg poster of the same name
+#         film   a whole film with sound and controls; src is its poster, the .mp4 is the project's "film" in assets/film/
 #         range  a contact sheet of pieces shown whole; src is [(src, tag, alt), ...]
 #         row    pictures side by side, e.g. options; src is [(src, tag, alt), ...]
 #         facts  big numbers; src is [(number, what it counts), ...]
@@ -410,6 +435,230 @@ PROJECTS = [
             ("Venue", "Cafe Ornithology"),
         ],
     },
+    # --- Films. Copy follows Arnon's PORTFOLIO_CONTENT_HANDOFF.md; keep roles and disclaimers as recorded there.
+    # The films live in assets/film/, so this site does not depend on any other site.
+    {
+        "slug": "posters-in-motion",
+        "num": "06",
+        "name": "Posters in Motion",
+        "short": "Posters in Motion",
+        "category": "Music, Culture",
+        "services": "Posters, Motion",
+        "meta": ["Music, Culture", "Poster design, Motion design, Animation", "Concert posters for musicians and live performances"],
+        "film": "posters-in-motion.mp4",
+        "description": "A series of concert posters for musicians and live performances, designed and then set in motion.",
+        "reel": [
+            ("assets/img/posters-in-motion/poster.jpg", "Ayrie", "A pink concert poster: AYRIE in tall black letters above a photograph of the singer."),
+            ("assets/img/posters-in-motion/roni-eytan.jpg", "Roni Eytan", "A black poster reading Roni Eytan, June Tour, with tour dates in teal."),
+            ("assets/img/posters-in-motion/alon-near-quartet.jpg", "Alon Near’s Quartet", "A grey poster for Alon Near's Quartet with a double bass player."),
+        ],
+        "stream": [
+            ("film", "narrow", "", "assets/img/posters-in-motion/poster.jpg", "Posters in Motion, the full film.",
+             "The film", "Concert posters for musicians and live performances, designed and then set in motion.", []),
+            ("img", "narrow", "right", "assets/img/posters-in-motion/roni-eytan.jpg", "A black poster reading Roni Eytan, June Tour, with a list of tour dates in teal.",
+             "Approach", "A rhythm for every artist",
+             ["Keep the character of each poster while finding a distinct rhythm, reveal, and motion language for every artist."]),
+            ("img", "narrow", "", "assets/img/posters-in-motion/alon-near-trio.jpg", "A black poster with a bass player in shadow and Alon Near Trio in yellow letters.",
+             "Frames", "Alon Near Trio", []),
+            ("img", "narrow", "right", "assets/img/posters-in-motion/alon-near-quartet.jpg", "A grey poster for Alon Near's Quartet: the line-up in script and a double bass player below.",
+             "Frames", "Alon Near’s Quartet", []),
+        ],
+        "credits": [
+            ("Poster design, motion design and animation", "Studio Lavan"),
+            ("For", "Ayrie, Roni Eytan, Alon Near"),
+        ],
+    },
+    {
+        "slug": "4m",
+        "num": "07",
+        "name": "4M",
+        "short": "4M",
+        "category": "Capability Demonstration",
+        "services": "Motion design, Video editing",
+        "meta": ["Capability Demonstration", "Arnon: motion design, UI animation, video editing", "Live-fire range clearance"],
+        "film": "4m.mp4",
+        "description": "A capability demonstration for live-fire range clearance, showing how field robotics, thermal imaging, and mission software support a coordinated operation.",
+        "reel": [
+            ("assets/img/4m/poster.jpg", "Field robotics", "A robotic vehicle sweeping a field with a row of detector arms."),
+            ("assets/img/4m/thermal-drone.jpg", "Thermal imaging", "A drone over a field, with a thermal heat map laid over the ground."),
+            ("assets/img/4m/autonomo.jpg", "Mission software", "Mission software dividing a map into red, yellow and green sectors."),
+        ],
+        "stream": [
+            ("film", "wide", "", "assets/img/4m/poster.jpg", "4M, the full film.",
+             "The film", "A capability demonstration for live-fire range clearance, showing how field robotics, thermal imaging, and mission software support a coordinated operation.", []),
+            ("img", "wide", "", "assets/img/4m/autonomo.jpg", "Mission software dividing a map into red, yellow and green sectors.",
+             "Approach", "The interface as part of the story",
+             ["Use the interface as part of the narrative, making the technology readable while the operation remains active and grounded."]),
+            ("img", "mid", "right", "assets/img/4m/thermal-drone.jpg", "A drone over a field, with a thermal heat map laid over the ground.",
+             "Frames", "Thermal imaging", []),
+            ("img", "wide", "", "assets/img/4m/morocco.jpg", "An aerial view of a desert canyon, with the caption Morocco.",
+             "Frames", "The scale of the problem", []),
+        ],
+        "credits": [
+            ("Motion design, UI animation and video editing", "Arnon Peretz Shaked"),
+            ("Client", "4M"),
+        ],
+    },
+    {
+        "slug": "office-lights",
+        "num": "08",
+        "name": "Office Lights — New Studio Teaser",
+        "short": "Office Lights",
+        "category": "Architectural Teaser",
+        "services": "Motion design, Editing",
+        "meta": ["Architectural Teaser", "Arnon: motion design, editing, compositing", "For an architecture studio’s new offices"],
+        "film": "office-lights.mp4",
+        "description": "A short client teaser created ahead of the reveal of an architecture studio’s new offices.",
+        "reel": [
+            ("assets/img/office-lights/poster.jpg", "Teaser", "An empty white office with a grid of square lights on the far wall, lit to form letters."),
+            ("assets/img/office-lights/first-lights.jpg", "First lights", "A few squares of the light grid glowing in the empty office."),
+            ("assets/img/office-lights/spelling.jpg", "The light grid", "The light grid in the empty office with a column of lit squares."),
+        ],
+        "stream": [
+            ("film", "narrow", "", "assets/img/office-lights/poster.jpg", "Office Lights, the full teaser.",
+             "The teaser", "A short client teaser created ahead of the reveal of an architecture studio’s new offices.", []),
+            ("img", "narrow", "right", "assets/img/office-lights/first-lights.jpg", "A few squares of the light grid glowing in the empty office.",
+             "Approach", "The architecture as the visual system",
+             ["Use a controlled lighting sequence to reveal the space without showing everything at once, turning the architecture itself into the visual system."]),
+            ("img", "narrow", "", "assets/img/office-lights/spelling.jpg", "The light grid with a column of lit squares forming a letter.",
+             "Frames", "The light grid", []),
+            ("img", "narrow", "right", "assets/img/office-lights/soon.jpg", "The light grid with most of its squares lit to form letters.",
+             "Frames", "Lit", []),
+        ],
+        "credits": [
+            ("Motion design, editing and compositing", "Arnon Peretz Shaked"),
+            ("Client", "An architecture studio"),
+        ],
+    },
+    {
+        "slug": "peretz-schloss",
+        "num": "09",
+        "name": "Peretz Schloss Identity",
+        "short": "Peretz Schloss",
+        "category": "Motion Identity",
+        "services": "Motion identity, Logo animation",
+        "meta": ["Motion Identity", "Arnon: motion identity, logo animation, art direction", "Opening identity for an architecture studio"],
+        "film": "peretz-schloss.mp4",
+        "description": "A minimalist opening identity for an architecture studio, designed to reflect its precise visual language and restrained approach to form.",
+        "reel": [
+            ("assets/img/peretz-schloss/poster.jpg", "Opening identity", "A white line drawing of an office building on black, under the studio's wordmark."),
+            ("assets/img/peretz-schloss/mark.jpg", "The mark", "The studio's square mark, drawn in white lines on black."),
+            ("assets/img/peretz-schloss/houses.jpg", "Houses", "A white house shape turning on black, with the word Houses."),
+        ],
+        "stream": [
+            ("film", "narrow", "", "assets/img/peretz-schloss/poster.jpg", "The Peretz Schloss opening identity, the full animation.",
+             "The film", "A minimalist opening identity for an architecture studio, designed to reflect its precise visual language and restrained approach to form.", []),
+            ("img", "narrow", "right", "assets/img/peretz-schloss/wordmark.jpg", "The square mark opening up, with the wordmark sliding between its lines.",
+             "Approach", "Architectural, calm and exact",
+             ["Use proportion, negative space, and measured timing to create an introduction that feels architectural, calm, and exact."]),
+            ("img", "narrow", "", "assets/img/peretz-schloss/mark.jpg", "The studio's square mark, drawn in white lines on black.",
+             "Frames", "The mark", []),
+            ("img", "narrow", "right", "assets/img/peretz-schloss/houses.jpg", "A white house shape turning on black, with the word Houses.",
+             "Frames", "Houses", []),
+        ],
+        "credits": [
+            ("Motion identity, logo animation and art direction", "Arnon Peretz Shaked"),
+            ("Client", "Peretz Schloss"),
+        ],
+    },
+    {
+        "slug": "adir-capital",
+        "num": "10",
+        "name": "Adir Capital",
+        "short": "Adir Capital",
+        "category": "Capability Film",
+        "services": "Video editing",
+        "meta": ["Capability Film", "Arnon: video editing", "For Adir Capital"],
+        "film": "adir-capital.mp4",
+        "description": "A capability film for Adir Capital, combining operational footage and interface imagery to present a connected defence-technology ecosystem.",
+        "reel": [
+            ("assets/img/adir-capital/poster.jpg", "Field systems", "A thermal-style view of a field camp and a vehicle, with interface rings."),
+            ("assets/img/adir-capital/forest.jpg", "Scale", "A small structure in a field at the edge of a forest, birds rising behind it."),
+        ],
+        "stream": [
+            ("film", "wide", "", "assets/img/adir-capital/poster.jpg", "Adir Capital, the full film.",
+             "The film", "A capability film for Adir Capital, combining operational footage and interface imagery to present a connected defence-technology ecosystem.", []),
+            ("img", "wide", "", "assets/img/adir-capital/forest.jpg", "A small structure in a field at the edge of a forest, birds rising behind it.",
+             "Approach", "Cinematic, and still clear",
+             ["Create a cinematic progression without losing technical clarity, allowing scale, systems, and field use to build one credible story."]),
+            ("img", "mid", "right", "assets/img/adir-capital/interface.jpg", "A surveillance interface with a grid of camera feeds beside a dim interior.",
+             "Frames", "Systems", []),
+            ("img", "wide", "", "assets/img/adir-capital/strike.jpg", "An explosion on the side of a tall apartment building.",
+             "Frames", "Field use", []),
+        ],
+        "credits": [
+            ("Video editing", "Arnon Peretz Shaked"),
+            ("Client", "Adir Capital"),
+        ],
+    },
+    {
+        "slug": "european-vacation",
+        "num": "11",
+        "name": "European Vacation",
+        "short": "European Vacation",
+        "category": "AI Environment Study",
+        "services": "Generative AI, Art direction",
+        "meta": ["AI Environment Study", "Arnon: art direction, environment design, generative AI, compositing", "Independent case study"],
+        "credit": "Independent case study exploring environment-led AI character integration.",
+        "film": "european-vacation.mp4",
+        "description": "An environment-led AI case study built around a playful European summer. The world was designed first; characters were then generated to match its colour, perspective, and graphic language.",
+        "reel": [
+            ("assets/img/european-vacation/poster.jpg", "The balcony", "An illustrated couple dancing in a doorway that opens onto a sea balcony."),
+            ("assets/img/european-vacation/street.jpg", "The street", "An illustrated street of pink and yellow houses leading down to the sea."),
+        ],
+        "stream": [
+            ("film", "narrow", "", "assets/img/european-vacation/poster.jpg", "European Vacation, the full film.",
+             "The film", "An environment-led AI case study built around a playful European summer. The world was designed first; characters were then generated to match its colour, perspective, and graphic language.", []),
+            ("img", "narrow", "right", "assets/img/european-vacation/street.jpg", "An illustrated street of pink and yellow houses leading down to the sea.",
+             "Approach", "The environment is the source of truth",
+             ["Treat the environment as the source of truth, then match character design, lighting, perspective, and movement so every figure integrates seamlessly into the world."]),
+            ("img", "narrow", "", "assets/img/european-vacation/airplane.jpg", "An illustrated plane flying between clouds on a turquoise sky.",
+             "Frames", "Getting there", []),
+        ],
+        "credits": [
+            ("Art direction, environment design, generative AI and compositing", "Arnon Peretz Shaked"),
+            ("Note", "Independent case study exploring environment-led AI character integration."),
+        ],
+    },
+    {
+        "slug": "motion-studies",
+        "num": "12",
+        "name": "Motion Studies",
+        "short": "Motion Studies",
+        "category": "Motion Studies",
+        "services": "Motion design, Animation",
+        "meta": ["Motion Studies", "Arnon: motion design, animation", "Five short pieces in one film"],
+        "credit": "Independent studies. Casio: not affiliated with or commissioned by Casio.",
+        "film": "motion-studies.mp4",
+        "description": "Five short motion pieces in one film: Cereal & Milk, a bagel that turns out to be a beagle, Shape / Circle, a promo built from colour and shape, and a study of a classic Casio watch.",
+        "reel": [
+            ("assets/img/motion-studies/poster.jpg", "Cereal & Milk", "A hand-drawn milk carton pouring into an overflowing bowl of cereal."),
+            ("assets/img/motion-studies/beagle.jpg", "Bagel", "A beagle curled up like a bagel, with a leaf of lettuce on top, on pink."),
+            ("assets/img/motion-studies/promo.jpg", "Promo", "Large overlapping circles in yellow, blue, purple and red."),
+            ("assets/img/motion-studies/casio.jpg", "Casio", "A silver Casio digital watch under the Casio logo, on pale grey."),
+        ],
+        "stream": [
+            ("film", "narrow", "", "assets/img/motion-studies/poster.jpg", "Motion Studies, five short pieces in one film.",
+             "The film", "Five short motion pieces in one film.", ["Cereal & Milk, a bagel, Shape / Circle, a promo and a study for Casio."]),
+            ("img", "narrow", "right", "assets/img/motion-studies/cereal.jpg", "Milk overflowing a bowl of cereal and running off the edge of a pink table.",
+             "Cereal & Milk", "A breakfast ritual as a looping visual gag",
+             ["Start with an ordinary action, then bend physics and timing until it becomes something strange, tactile, and satisfying."]),
+            ("img", "narrow", "", "assets/img/motion-studies/beagle.jpg", "A beagle curled up like a bagel, with a leaf of lettuce on top, on pink.",
+             "Bagel", "What makes the perfect bagel? A beagle.", []),
+            ("img", "narrow", "right", "assets/img/motion-studies/shape-circle.jpg", "Two soft blue circles joined by a stretching blue shape.",
+             "Shape / Circle", "One form, shifting",
+             ["Volume, softness, and transformation through a single shifting geometric form."]),
+            ("img", "narrow", "", "assets/img/motion-studies/promo.jpg", "Large overlapping circles in yellow, blue, purple and red.",
+             "Promo", "Colour and shape", []),
+            ("img", "narrow", "right", "assets/img/motion-studies/casio.jpg", "A silver Casio digital watch under the Casio logo, on pale grey.",
+             "Casio", "Restraint, like the watch",
+             ["Precise typography, quiet pacing, and transitions that reflect the functional design of the product. Independent motion study. Not affiliated with or commissioned by Casio."]),
+        ],
+        "credits": [
+            ("Motion design and animation", "Arnon Peretz Shaked"),
+            ("Note", "Independent motion studies. The Casio study is not affiliated with or commissioned by Casio."),
+        ],
+    },
 ]
 
 BLURB = "Studio Lavan is Lior and Arnon. Lavan is Hebrew for white: every project starts on a white page, and the colour comes from the work."
@@ -528,7 +777,7 @@ def home():
 </html>
 """
     html = head(root, "Studio Lavan", "Studio Lavan is Lior and Arnon: identities, websites and motion for festivals, venues and cafés.", "home") + body
-    (SITE / "index.html").write_text(html)
+    save(SITE / "index.html", html)
 
 
 def about():
@@ -562,7 +811,7 @@ def about():
 """
     out = SITE / "about" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(head(root, "About — Studio Lavan", ABOUT[0].split("<span")[0], "about") + body)
+    save(out, head(root, "About — Studio Lavan", ABOUT[0].split("<span")[0], "about") + body)
 
 
 def cap(label, title, paras):
@@ -595,6 +844,8 @@ def case(i):
             items += f'\n    <figure class="{cls}">{c}<div class="s-frame">{img(root, src, alt)}</div></figure>'
         elif kind == "video":
             items += f'\n    <figure class="{cls}">{c}<div class="s-frame">{video(root, src, alt)}</div></figure>'
+        elif kind == "film":
+            items += f'\n    <figure class="{cls}">{c}{film(root, "assets/film/" + p["film"], src, alt)}</figure>'
         elif kind == "facts":
             cells = "".join(f'<li><span class="f-big">{big}</span><span>{what}</span></li>' for big, what in src)
             items += f'\n    <div class="{cls}">{c}<ul class="s-facts">{cells}</ul></div>'
@@ -632,7 +883,7 @@ def case(i):
     credits = "".join(f"<div><dt>{role}</dt><dd>{who}</dd></div>" for role, who in p["credits"])
     first_cap = p["stream"][0]
     cw, ch = size(p["stream"][0][3])
-    cover_r = ch / cw
+    cover_r = ch / cw * {"wide": 1, "mid": 0.8, "narrow": 0.58}[p["stream"][0][1]]   # the cover's height, as a share of the stream's width
     body = f"""{wordmark(root, small=True)}{chrome(root, "")}
 <main id="main" class="case-main">
   <aside class="panel">
@@ -652,7 +903,7 @@ def case(i):
 """
     out = SITE / "work" / p["slug"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(head(root, f"{p['name']} — Studio Lavan", p["description"], "case", p["fonts_css"]) + body)
+    save(out, head(root, f"{p['name']} — Studio Lavan", p["description"], "case", p.get("fonts_css", "")) + body)
 
 
 home()

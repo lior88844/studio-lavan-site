@@ -187,8 +187,8 @@ html:not(.js) .grid-view { display: block; }
    and the picture you chose travels to where it sits on the next page */
 @view-transition { navigation: auto; }
 .wordmark { view-transition-name: wordmark; }
-.case .stream > .s-item:first-child > img, .is-going img { view-transition-name: cover; }
-.case.has-going .stream > .s-item:first-child > img { view-transition-name: none; }
+.case .stream > .s-item:first-child > img, .case .stream > .s-item:first-child > video.film, .is-going img { view-transition-name: cover; }
+.case.has-going .stream > .s-item:first-child > img, .case.has-going .stream > .s-item:first-child > video.film { view-transition-name: none; }
 ::view-transition-group(*) { animation-duration: 1000ms; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); }
 ::view-transition-old(cover), ::view-transition-new(cover) { width: 100%; height: 100%; object-fit: cover; }
 ::view-transition-old(root) { animation: 320ms cubic-bezier(0.4, 0, 1, 1) both lv-out; }
@@ -234,8 +234,8 @@ html:not(.js) .grid-view { display: block; }
 .s-narrow { width: 58%; }
 .s-right { margin-left: auto; }
 .s-item img { width: 100%; }
-.s-item > img, .s-frame, .s-type-card, .bands, .s-next img, .s-range, .s-row, .s-facts, .s-quotes { transition: filter 600ms ease, opacity 600ms ease; }
-.js .stream .s-item:not(.is-on) > img, .js .stream .s-item:not(.is-on) .s-frame, .js .stream .s-item:not(.is-on) .s-type-card,
+.s-item > img, .s-item > video.film, .s-frame, .s-type-card, .bands, .s-next img, .s-range, .s-row, .s-facts, .s-quotes { transition: filter 600ms ease, opacity 600ms ease; }
+.js .stream .s-item:not(.is-on) > img, .js .stream .s-item:not(.is-on) > video.film, .js .stream .s-item:not(.is-on) .s-frame, .js .stream .s-item:not(.is-on) .s-type-card,
 .js .stream .s-item:not(.is-on) .bands, .js .stream .s-item:not(.is-on) .s-next img,
 .js .stream .s-item:not(.is-on) .s-range, .js .stream .s-item:not(.is-on) .s-row, .js .stream .s-item:not(.is-on) .s-facts, .js .stream .s-item:not(.is-on) .s-quotes { filter: grayscale(1) contrast(0.92) brightness(1.04); opacity: 0.38; }
 .s-frame { background: #000; padding: 8% 6%; }
@@ -324,7 +324,7 @@ html:not(.js) .grid-view { display: block; }
   .stream { margin: 0; padding: 0 var(--m) 80px; gap: 56px; }
   .s-mid, .s-narrow { width: 100%; }
   .js .s-cap { display: block; }
-  .js .stream .s-item:not(.is-on) > img, .js .stream .s-item:not(.is-on) .s-frame, .js .stream .s-item:not(.is-on) .s-type-card,
+  .js .stream .s-item:not(.is-on) > img, .js .stream .s-item:not(.is-on) > video.film, .js .stream .s-item:not(.is-on) .s-frame, .js .stream .s-item:not(.is-on) .s-type-card,
   .js .stream .s-item:not(.is-on) .bands, .js .stream .s-item:not(.is-on) .s-next img,
   .js .stream .s-item:not(.is-on) .s-range, .js .stream .s-item:not(.is-on) .s-row, .js .stream .s-item:not(.is-on) .s-facts, .js .stream .s-item:not(.is-on) .s-quotes { filter: none; opacity: 1; }
   .s-range { --cols: 2 !important; }
