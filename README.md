@@ -11,7 +11,7 @@ cd studio-lavan-site
 python3 -m http.server 4173
 ```
 
-Then open http://localhost:4173. To see the first-visit loader again, open the page in a new private window.
+Then open http://localhost:4173.
 
 ## Where things are
 
@@ -19,10 +19,12 @@ Then open http://localhost:4173. To see the first-visit loader again, open the p
 | --- | --- |
 | All the words, projects, process steps, colours and fonts | `_build/build.py`, in the `CONTENT` section |
 | Layout, type and motion | `css/site.css` |
-| The reel, loader, page transitions and colour flood | `js/site.js` |
-| Pictures | `assets/img/<project>/` (reel thumbnails are made automatically in `assets/img/thumb/`) |
+| Page transitions, the project you are on growing, scrolling by dragging, Escape to go home, the project stream and colour flood | `js/site.js` |
+| The order of the work on the homepage | `HOME_ORDER` in `_build/build.py` |
+| The drawn people: homepage loop, Arnon typing on About, and Lior's paper plane on the homepage and Contact. Generated files, copied from `PeopleAnimation/web`; don't edit them here | `js/hero-animation.js`, `js/me-front.js`, `js/lior-plane.js` |
+| Pictures | `assets/img/<project>/` (smaller copies are made automatically in `assets/img/thumb/` and `assets/img/home/`) |
 
-The pages in `index.html`, `about/` and `work/` are **generated**. Edit `_build/build.py`, then rebuild:
+The pages in `index.html`, `about/`, `contact/` and `work/` are **generated**. Edit `_build/build.py`, then rebuild:
 
 ```bash
 python3 _build/build.py
@@ -30,7 +32,9 @@ python3 _build/build.py
 
 The build script uses `sips` to read image sizes and make thumbnails on a Mac; on Windows it uses `ffprobe` and `ffmpeg` instead.
 
-Arnon's films live in `assets/film/` (web-sized MP4s with sound, played by hand), with their posters and stills in `assets/img/`. They are separate from the silent loops in `assets/video/`.
+Arnon's films live in `assets/film/` (web-sized MP4s with sound, played by hand), with their posters and stills in `assets/img/`. They are separate from the silent loops in `assets/video/`. The homepage plays short silent cuts of them from `assets/video/home/`, one per film, with the same file name.
+
+On a computer set to reduce motion the site holds still, except for the drawn people. Add `?motion` to an address to see everything move in that tab.
 
 ## Working together
 
@@ -44,5 +48,5 @@ If you both edit the same file at the same time, git will ask you to merge. Pull
 
 - Credits must stay: Dekel Hevroni drew the key art and lettering for both jazz festivals; festival photos by Mark Mazin and Sagi.
 - Asaro's photos are the café's own.
-- Visitor counts: Umami, cookie-free, so the site needs no consent banner. Put the Website ID in `UMAMI_ID` at the top of `_build/build.py` and rebuild; leave it empty to switch counting off. Clicks on Contact, project links, view modes and colours are counted as named events.
+- Visitor counts: Umami, cookie-free, so the site needs no consent banner. Put the Website ID in `UMAMI_ID` at the top of `_build/build.py` and rebuild; leave it empty to switch counting off. Clicks on Contact, project links and colours are counted as named events.
 - Hosting: GitHub Pages. DNS is at Porkbun: four A records for `@` and a `www` CNAME to `lior88844.github.io`. The `CNAME` file in this folder holds the domain; don't delete it.

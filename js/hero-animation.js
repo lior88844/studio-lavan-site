@@ -1,4 +1,4 @@
-/* Studio hero animation: one seamless 27.5-second loop, drawn live as SVG at 12 frames per second. No dependencies.
+/* Studio animation "hero-animation": a seamless loop, drawn live as SVG at 12 frames per second. No dependencies.
    Usage: <div data-hero-animation></div> <script src="hero-animation.js" defer></script>   Generated from hero.html by tools/build-web.mjs */
 (() => {
 'use strict';
@@ -1123,31 +1123,33 @@ function drawWire(t) {
   if (t > WIR_DUR - 0.09) cam[1] = -192;
   return { g, cam };
 }
-const SEQ = [
+const planeG = (x, y, rot, s = 1) => `<g transform="translate(${f(x)},${f(y)}) rotate(${f(rot)}) scale(${s.toFixed(3)})"><path d="M36,0 L-26,-20 L-14,0 Z" ${W}/><path d="M36,0 L-14,0 L-20,18 Z" ${W}/><path d="M36,0 L-14,0 L-26,8 Z" ${B}/></g>`;
+const HERO = [
   { name: '1 · wireframe',    dur: WIR_DUR,   draw: t => drawWire(t) },
   { name: '2 · construction', dur: BLD_DUR,   draw: t => drawBuild(t) },
   { name: '3 · phone',        dur: PHONE_END, draw: t => drawPhone(t) },
   { name: '4 · responsive',   dur: RSP_DUR,   draw: t => drawResponsive(t) },
   { name: '5 · timeline',     dur: TL_DUR,    draw: t => drawTimeline(t) },
 ];
+const SEQ = HERO;
 T = SEQ.reduce((a, s) => a + s.dur, 0);
 function seqAt(t) { let a = 0; for (const s of SEQ) { if (t < a + s.dur) return [s, t - a]; a += s.dur; } return [SEQ[0], 0]; }
 const CAM = [35.5, 30, 729, 410];       // 16:9 view of the desk
 
-const STILL = SEQ.slice(0, 3).reduce((a, s) => a + s.dur, 0) + 0.8;      // the frame shown when someone has asked for less motion
+const STILL = SEQ[0].still ?? SEQ.slice(0, 3).reduce((a, s) => a + s.dur, 0) + 0.8;      // the frame shown when someone has asked for less motion
 let uid = 0;
 function mount(el) {
   if (el.heroAnimation) return el.heroAnimation;
   const id = 'hero' + (++uid), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', el.dataset.label || 'Two cartoon designers build a website, shape-shift on a phone, squeeze into a responsive page and edit each other on a video timeline');
-  svg.setAttribute('viewBox', '-200 -190 1180 663.7');
-  svg.style.cssText = 'display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fff;overflow:hidden';
+  svg.setAttribute('aria-label', el.dataset.label || SEQ[0].label || 'Two cartoon designers build a website, shape-shift on a phone, squeeze into a responsive page and edit each other on a video timeline');
+  const first = SEQ[0].draw(0).cam;
+  svg.style.cssText = 'display:block;width:100%;height:auto;aspect-ratio:' + first[2] + '/' + first[3] + ';background:#fff;overflow:hidden';
   el.replaceChildren(svg);
   const draw = n => {
     const t = n / FPS, [scene, local] = seqAt(t), r = scene.draw(local), cam = (r.cam || CAM).map(f);
     const area = 'filterUnits="userSpaceOnUse" x="' + cam[0] + '" y="' + cam[1] + '" width="' + cam[2] + '" height="' + cam[3] + '"';
-    let s = (FILTER('wob').replace('x="-10%" y="-10%" width="120%" height="120%"', area).replace(/seed="\d+"/, 'seed="' + (n % 5 + 1) + '"') + '<g filter="url(#wob)">' + (r.g ?? r) + '</g>');
+    let s = (FILTER('wob').replace('x="-10%" y="-10%" width="120%" height="120%"', area).replace(/seed="\d+"/, 'seed="' + ((r.calm ? Math.floor(n / 4) : n) % 5 + 1) + '"').replace('scale="3.2"', r.calm ? 'scale="1.6"' : 'scale="3.2"') + '<g filter="url(#wob)">' + (r.g ?? r) + '</g>');
     s = s.replace(/id="(\w+)"/g, 'id="' + id + '-$1"').replace(/url\(#(\w+)\)/g, 'url(#' + id + '-$1)');
     svg.setAttribute('viewBox', cam.join(' ')); svg.innerHTML = s;
   };

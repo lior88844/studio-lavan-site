@@ -32,17 +32,22 @@ def size(rel):
     return int(out.split("pixelWidth:")[1].split()[0]), int(out.split("pixelHeight:")[1].split()[0])
 
 
-def thumb(rel):
+def scaled(rel, folder, edge, quality):
+    """A smaller copy of a picture, made once and again only when the original changes. edge: its longest side, in pixels."""
     src = SITE / rel
-    out = SITE / "assets/img/thumb" / f"{src.parent.name}-{src.stem}.jpg"
+    out = SITE / "assets/img" / folder / f"{src.parent.name}-{src.stem}.jpg"
     if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
         out.parent.mkdir(parents=True, exist_ok=True)
         if SIPS:
-            subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "78", "-Z", "640", str(src), "--out", str(out)], capture_output=True)
+            subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "78", "-Z", str(edge), str(src), "--out", str(out)], capture_output=True)
         else:
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", "scale='if(gt(iw,ih),min(640,iw),-2)':'if(gt(iw,ih),-2,min(640,ih))'",
-                            "-q:v", "4", str(out)], capture_output=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", f"scale='if(gt(iw,ih),min({edge},iw),-2)':'if(gt(iw,ih),-2,min({edge},ih))'",
+                            "-q:v", str(quality), str(out)], capture_output=True)
     return out.relative_to(SITE).as_posix()
+
+
+def thumb(rel):
+    return scaled(rel, "thumb", 640, 4)
 
 
 def img(root, rel, alt, lazy=True):
@@ -391,7 +396,7 @@ PROJECTS = [
         "slug": "gig-posters",
         "num": "05",
         "name": "Gig Posters",
-        "short": "Gig posters",
+        "short": "Gig Posters",
         "category": "Music, Print",
         "services": "Posters, Social",
         "meta": ["Music, Print", "Gig posters, feed and story sizes", "For jazz nights at Cafe Ornithology"],
@@ -654,8 +659,6 @@ PROJECTS = [
     },
 ]
 
-BLURB = "Studio Lavan is Lior and Arnon. Lavan is Hebrew for white: every project starts on a white page, and the colour comes from the work."
-
 ABOUT = [
     "Studio Lavan is a two-person design studio, Lior and Arnon. Lavan, <span class=\"he\" lang=\"he\">לבן</span>, is Hebrew for white: every project starts on a white page, and the colour comes from the work.",
     "We make identities, websites and motion for festivals, venues, cafés and musicians, and we build what we design. One idea, carried to every size it has to live at: a billboard, a balcony screen, a phone.",
@@ -663,6 +666,13 @@ ABOUT = [
 ]
 MAKE = ["Identities", "Websites", "Motion", "Posters and print", "Signage and wayfinding", "Social"]
 
+
+# The homepage: the people on a white page, then the work.
+HOME_WHITE = "Every project starts on a white page."
+HOME_INTRO = "Studio Lavan is Lior and Arnon. We make identities, websites and motion for festivals, venues, cafés and musicians."
+# The work, in order. Each project's first picture stands in the middle under its name; its others stand small at its sides.
+HOME_ORDER = ["tel-aviv-jazz", "posters-in-motion", "raanana-jazz", "motion-graphics", "asaro", "european-vacation",
+              "gig-posters", "4m", "karov-iii", "office-lights", "adir-capital", "peretz-schloss"]
 
 # ---------------------------------------------------------------------------------------------
 # TEMPLATES
@@ -686,7 +696,7 @@ def head(root, title, description, body_class, extra_css=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">{extra}
 <link rel="stylesheet" href="{root}{asset('css/site.css')}">
-<script>(function(d){{d.classList.add('js');try{{if(!sessionStorage.getItem('lavan.seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('first')}}catch(e){{}}var q=new URLSearchParams(location.search).get('glow'),g=q!==null&&q!=='off'?String(Date.now()):null;try{{var s=sessionStorage;if(q==='off')s.removeItem('lavan-glow');else if(g&&!s.getItem('lavan-glow'))s.setItem('lavan-glow',g);g=s.getItem('lavan-glow')}}catch(e){{}}if(g){{d.classList.add('glow');d.style.setProperty('--glow-t',-((Date.now()-g)%6000)/1000+'s')}}addEventListener('pagereveal',function(e){{if(e.viewTransition)d.classList.add('vt')}})}})(document.documentElement)</script>
+<script>(function(d){{d.classList.add('js');var m=!matchMedia('(prefers-reduced-motion: reduce)').matches;try{{var w=new URLSearchParams(location.search).get('motion');if(w!==null)sessionStorage.setItem('lavan-motion',w==='off'?'off':'on');m=m||sessionStorage.getItem('lavan-motion')==='on'}}catch(e){{}}if(m)d.classList.add('moves');var q=new URLSearchParams(location.search).get('glow'),g=q!==null&&q!=='off'?String(Date.now()):null;try{{var s=sessionStorage;if(q==='off')s.removeItem('lavan-glow');else if(g&&!s.getItem('lavan-glow'))s.setItem('lavan-glow',g);g=s.getItem('lavan-glow')}}catch(e){{}}if(g){{d.classList.add('glow');d.style.setProperty('--glow-t',-((Date.now()-g)%6000)/1000+'s')}}addEventListener('pagereveal',function(e){{if(e.viewTransition)d.classList.add('vt')}})}})(document.documentElement)</script>
 <script src="{root}{asset('js/site.js')}" defer></script>{analytics}
 </head>
 <body class="{body_class}">
@@ -702,72 +712,74 @@ def wordmark(root, small=False):
 
 def chrome(root, current):
     on = ' class="is-current"'
-    work = f'<a href="{root or "./"}"{on if current == "work" else ""}>Work</a>'
     about = f'<a href="{root}about/"{on if current == "about" else ""}>About</a>'
+    contact = f'<a href="{root}contact/"{on if current == "contact" else ""}>Contact</a>'
     return f"""<nav class="chrome" aria-label="Main">
-  <span>{work}, {about}</span>
+  {about}
   <span class="clock" data-clock aria-label="Studio time"></span>
-  <a href="mailto:{EMAIL}" data-umami-event="Contact email">Contact</a>
+  {contact}
 </nav>
 """
 
 
-def blurb():
-    return f"""<div class="blurb">
-  <p>{BLURB}</p>
-  <p>Contact:<br><a class="u" href="mailto:{EMAIL}" data-umami-event="Contact email">{EMAIL}</a></p>
-</div>
-"""
+def mail():
+    """The studio's address, large, with a button that copies it for anyone whose computer has no mail program set up."""
+    return (f'<a class="mail" href="mailto:{EMAIL}" data-umami-event="Contact email">{EMAIL}</a>\n'
+            f'    <p><button class="copy u" type="button" data-copy="{EMAIL}">Copy address</button></p>')
 
 
 def marks():
     return '<div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>\n'
 
 
-def reel_items():
-    out = []
-    for p in PROJECTS:
-        for src, piece, alt in p["reel"]:
-            out.append((p, src, piece, alt))
-    return out
-
-
 def home():
     root = ""
-    items = reel_items()
-    reel = ""
-    for k, (p, src, piece, alt) in enumerate(items):
-        w, h = size(src)
-        t = thumb(src)
-        tw, th = size(t)
-        reel += (f'\n    <a class="reel-item" href="work/{p["slug"]}/" style="--k:{k}" data-ar="{w / h:.4f}" data-project="{p["name"]}" data-piece="{piece}" '
-                 f'data-cat="{p["category"]}" data-our="{p["services"]}" data-num="{p["num"]}">'
-                 f'<img src="{t}" width="{tw}" height="{th}" alt="{esc(p["name"])}: {esc(alt)}" draggable="false" decoding="async"></a>')
-    list_one = "".join(f'<li><button type="button" tabindex="-1">{p["short"]}, {piece}</button></li>' for p, src, piece, alt in items)
-    grid = ""
-    for p, src, piece, alt in items:
-        t = thumb(src)
-        tw, th = size(t)
-        grid += (f'\n      <li><a href="work/{p["slug"]}/"><img src="{t}" width="{tw}" height="{th}" alt="{esc(p["name"])}: {esc(alt)}" loading="lazy" decoding="async">'
-                 f'<span class="g-cap"><span>{p["short"]}, {piece}</span><span>{p["num"]}</span></span></a></li>')
-    first = items[0]
-    body = f"""{wordmark(root)}{chrome(root, "work")}{blurb()}
-<div class="loader" aria-hidden="true"><img class="ld-pic" alt=""><span class="ld-name">Studio Lavan</span><span class="ld-count">000</span></div>
+    by_slug = {p["slug"]: p for p in PROJECTS}
+    assert sorted(HOME_ORDER) == sorted(by_slug), "HOME_ORDER must hold every project once"
+
+    def pic(src, alt, lead, loop=None):
+        """One growing picture, never cropped. --w is its width in vw: wide pictures get more of it, so all cover a similar area."""
+        small = thumb(src)
+        big = scaled(src, "home", 1600, 3) if lead else small
+        (sw, _), (bw, bh) = size(small), size(big)
+        ar = bw / bh
+        w = min(38 * ar ** 0.5, 62) if lead else 14 * ar ** 0.5
+        phone = min(round(62 * ar ** 0.5 * 1.2), 92) if lead else round(w * 2.5)
+        moving = f'<video src="assets/video/home/{loop}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>' if loop else ""
+        srcset = f' srcset="{small} {sw}w, {big} {bw}w" sizes="(max-width: 760px) {phone}vw, {w:.0f}vw"' if lead else ""
+        return (f'<span class="w-pic" style="--ar:{ar:.4f};--w:{w:.1f}"><img src="{big}"{srcset} '
+                f'width="{bw}" height="{bh}" alt="{esc(alt)}" loading="lazy" decoding="async">{moving}</span>')
+
+    works = ""
+    for s in HOME_ORDER:
+        p = by_slug[s]
+        lead, *more = [(src, alt) for src, _, alt in p["reel"]]
+        sides = "".join(f'\n      <span class="w-side">{"".join(pic(*m, False) for m in more[i::2])}</span>' for i in (0, 1) if more[i::2])
+        works += (f'\n    <a class="w-item" id="{s}" href="work/{s}/">\n      <strong class="w-name">{esc(p["short"])}</strong>'
+                  f'\n      <span class="w-lead">{pic(*lead, True, p.get("film"))}<span class="w-cap">{esc(p["services"])}</span></span>{sides}\n    </a>')
+    body = f"""{wordmark(root)}{chrome(root, "home")}
 <main id="main">
-  <h1 class="sr-only">Studio Lavan: selected work</h1>
-  <div class="hero" data-hero-animation></div>
-  <script src="{asset('js/hero-animation.js')}" defer></script>
-  <div class="reel" aria-label="Selected work. Scroll, drag or use the arrow keys.">{reel}
-  </div>
-  {marks()}
-  <div class="list" aria-hidden="true"><ol>{list_one * 3}</ol></div>
-  <div class="row" aria-hidden="true"><span class="r-cat">{first[0]["category"]}</span><span class="r-our">{first[0]["services"]}</span><span class="r-num">{first[0]["num"]}</span></div>
-  <div class="now" aria-live="polite"><span class="n-name">{first[0]["name"]}</span><br><span class="n-piece">{first[2]}</span><br><a href="work/{first[0]["slug"]}/">Open project</a></div>
-  <section class="grid-view" aria-label="All work"><ol>{grid}
-    </ol></section>
+  <section class="people">
+    <div class="hero" data-hero-animation></div>
+    <script src="{asset('js/hero-animation.js')}" defer></script>
+    <div class="people-text">
+      <h1>{HOME_WHITE}</h1>
+      <p>{HOME_INTRO}</p>
+    </div>
+  </section>
+  <section class="work" id="work" aria-labelledby="work-title">
+    <h2 class="sr-only" id="work-title">Work</h2>{works}
+  </section>
 </main>
-<div class="views" role="group" aria-label="View"><button type="button" data-view="v" aria-pressed="true">Vertical</button><span class="h-only">, <button type="button" data-view="h" aria-pressed="false">Horizontal</button></span>, <button type="button" data-view="grid" aria-pressed="false">Grid</button></div>
-<p class="legal">© {YEAR} Studio Lavan</p>
+<footer class="contact">
+  <div data-scene="lior-plane"></div>
+  <script src="{asset('js/lior-plane.js')}" defer></script>
+  <div class="contact-text">
+    <p>{ABOUT[2]}</p>
+    {mail()}
+  </div>
+  <p class="legal">© {YEAR} Studio Lavan</p>
+</footer>
 </body>
 </html>
 """
@@ -781,24 +793,18 @@ def about():
     make = "".join(f"<li>{m}</li>" for m in MAKE)
     privacy = ('<p class="mute privacy">This site counts visits without cookies and stores nothing that identifies you.</p>'
                if UMAMI_ID else "")
-    plates = ""
-    for p in PROJECTS:
-        src, piece, alt = p["reel"][0]
-        t = thumb(src)
-        tw, th = size(t)
-        plates += (f'<a href="{root}work/{p["slug"]}/"><img src="{root}{t}" width="{tw}" height="{th}" alt="{esc(p["name"])}: {esc(alt)}" loading="lazy" decoding="async">'
-                   f'<span class="g-cap">{p["name"]}</span></a>')
     body = f"""{wordmark(root, small=True)}{chrome(root, "about")}
 <main id="main" class="about-page">
   <h1 class="sr-only">About Studio Lavan</h1>
+  <div data-scene="me-front"></div>
+  <script src="{root}{asset('js/me-front.js')}" defer></script>
   <div class="about-copy">{copy}</div>
   <div class="about-cols" style="--n:3">
     <h2>What we make</h2>
     <ul>{make}</ul>
-    <p>Contact:<br><a class="u" href="mailto:{EMAIL}" data-umami-event="Contact email">{EMAIL}</a></p>
+    <p><a class="u" href="{root}contact/">Contact</a></p>
     {privacy}
   </div>
-  <div class="about-plates" style="--n:4">{plates}</div>
   <p class="legal">© {YEAR} Studio Lavan</p>
 </main>
 </body>
@@ -807,6 +813,27 @@ def about():
     out = SITE / "about" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     save(out, head(root, "About — Studio Lavan", ABOUT[0].split("<span")[0], "about") + body)
+
+
+def contact():
+    root = "../"
+    body = f"""{wordmark(root, small=True)}{chrome(root, "contact")}
+<main id="main" class="contact">
+  <h1 class="sr-only">Contact Studio Lavan</h1>
+  <div data-scene="lior-plane"></div>
+  <script src="{root}{asset('js/lior-plane.js')}" defer></script>
+  <div class="contact-text">
+    <p>{ABOUT[2]}</p>
+    {mail()}
+  </div>
+  <p class="legal">© {YEAR} Studio Lavan</p>
+</main>
+</body>
+</html>
+"""
+    out = SITE / "contact" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    save(out, head(root, "Contact — Studio Lavan", f"Write to Lior and Arnon at {EMAIL}.", "contact-page") + body)
 
 
 def cap(label, title, paras):
@@ -880,7 +907,7 @@ def case(i):
     cw, ch = size(p["stream"][0][3])
     cover_r = ch / cw * {"wide": 1, "mid": 0.8, "narrow": 0.58}[p["stream"][0][1]]   # the cover's height, as a share of the stream's width
     body = f"""{wordmark(root, small=True)}{chrome(root, "")}
-<a class="p-back" href="{root}"><span aria-hidden="true">←</span> Back to home</a>
+<a class="p-back" href="{root}#{p["slug"]}"><span aria-hidden="true">←</span> Back to home</a>
 <main id="main" class="case-main">
   <aside class="panel">
     <h1 class="p-name">{ln(0, p["name"])}</h1>
@@ -921,7 +948,8 @@ def moved(old, new):
 
 home()
 about()
+contact()
 moved("motion-studies", "motion-graphics")
 for i in range(len(PROJECTS)):
     case(i)
-print("built:", ["index.html", "about/index.html"] + [f"work/{p['slug']}/index.html" for p in PROJECTS])
+print("built:", ["index.html", "about/index.html", "contact/index.html"] + [f"work/{p['slug']}/index.html" for p in PROJECTS])

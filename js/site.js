@@ -1,9 +1,10 @@
-/* Studio Lavan — behaviour. No libraries. Without this script the home page falls back to the grid,
-   and project pages read top to bottom with their captions. */
+/* Studio Lavan — behaviour. No libraries. Without this script the home page shows the work at
+   full size, and project pages read top to bottom with their captions. */
 (() => {
   const doc = document.documentElement;
   doc.classList.add('js');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* where the system asks for less motion the site holds still; add ?motion to an address to see it all move in this tab (?motion=off ends it) */
+  const reduce = !doc.classList.contains('moves');
   const body = document.body;
   const isPhone = () => innerWidth <= 760;
   const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
@@ -96,8 +97,7 @@
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return;
     e.preventDefault();
-    const carrier = a.closest('.now') ? document.querySelector('.reel-item.is-on') : a;
-    leave(url.href, carrier);
+    leave(url.href, a);
   });
   addEventListener('pageshow', (e) => {
     if (!e.persisted) return;
@@ -106,263 +106,110 @@
     document.querySelectorAll('.is-going').forEach((x) => x.classList.remove('is-going'));
   });
 
-  /* home: the drawn loop at the top always runs, also where the system asks for less motion (a studio decision).
-     It still rests while the tab is in the background. */
-  const hero = document.querySelector('.hero');
-  if (hero) document.addEventListener('DOMContentLoaded', () => { if (hero.heroAnimation) hero.heroAnimation.play(); });
+  /* the drawn people always move, also where the system asks for less motion (a studio decision).
+     They still rest while they are off screen or the tab is in the background. */
+  document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-hero-animation], [data-scene]').forEach((el) => {
+    if (el.heroAnimation) el.heroAnimation.play();
+  }));
 
-  /* ---------------- home: the reel ---------------- */
-  const reel = document.querySelector('.reel');
-  if (!reel) requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('is-ready')));
-  if (reel) {
-    const els = [...reel.querySelectorAll('.reel-item')];
-    const N = els.length;
-    const ar = els.map((e) => +e.dataset.ar || 1);
-    const imgs = els.map((e) => e.querySelector('img'));
-    const listOl = document.querySelector('.list ol');
-    const listBtns = listOl ? [...listOl.querySelectorAll('button')] : [];
-    const rCat = document.querySelector('.r-cat');
-    const rOur = document.querySelector('.r-our');
-    const rNum = document.querySelector('.r-num');
-    const nName = document.querySelector('.now .n-name');
-    const nPiece = document.querySelector('.now .n-piece');
-    const nLink = document.querySelector('.now a');
-    const viewBtns = [...document.querySelectorAll('.views button')];
-    let axis = 'y';
-    let W = [], H = [], C = [], L = 1, pos = 0, target = 0, active = -1, raf = 0, idle = 0, drag = null, suppress = false, spread = 26, soft = 46;
-
-    const wrap = (d) => ((((d + L / 2) % L) + L) % L) - L / 2;
-    const nearestTo = (t) => { let b = 0, bd = Infinity; C.forEach((c, i) => { const d = Math.abs(wrap(c - t)); if (d < bd) { bd = d; b = i; } }); return b; };
-
-    const measure = () => {
-      const f = isPhone() ? Math.min(innerWidth / 390, 1.25) * 0.98 : Math.max(0.74, Math.min(innerWidth / 1440, innerHeight / 900));
-      const A = 36000 * f * f, maxW = 220 * f, maxH = 236 * f, gap = 6 * f;
-      spread = 26 * f; soft = 46 * f;
-      els.forEach((el, i) => {
-        let w = Math.sqrt(A * ar[i]), h = w / ar[i];
-        if (w > maxW) { w = maxW; h = w / ar[i]; }
-        if (h > maxH) { h = maxH; w = h * ar[i]; }
-        W[i] = w; H[i] = h;
-        el.style.setProperty('--w', `${w.toFixed(1)}px`);
-        el.style.setProperty('--h', `${h.toFixed(1)}px`);
-      });
-      const along = axis === 'y' ? H : W;
-      let c = 0;
-      C = along.map((s) => { const mid = c + s / 2; c += s + gap; return mid; });
-      L = c;
-    };
-
-    const lineH = () => (listBtns[0] ? listBtns[0].getBoundingClientRect().height : 16);
-    let li = N;
-    const placeList = (idx, animate) => {
-      if (!listOl) return;
-      const box = listOl.parentElement.clientHeight;
-      if (!animate) listOl.classList.add('no-move');
-      listOl.style.setProperty('--ly', `${box / 2 - (idx + 0.5) * lineH()}px`);
-      if (!animate) { void listOl.offsetHeight; listOl.classList.remove('no-move'); }
-    };
-    if (listOl) listOl.addEventListener('transitionend', () => { if (li < N || li >= 2 * N) { li = N + (li % N); placeList(li, false); } });
-    const setList = (i, animate = true) => {
-      if (!listOl) return;
-      const c = [i, N + i, 2 * N + i];
-      li = c.reduce((a, b) => (Math.abs(b - li) < Math.abs(a - li) ? b : a));
-      listBtns.forEach((b, k) => b.classList.toggle('is-on', k % N === i));
-      placeList(li, animate);
-    };
-
-    let marksFollow = true;
-    const setActive = (i, quiet = false) => {
-      if (active >= 0) els[active].classList.remove('is-on');
-      active = i;
-      const el = els[i];
-      el.classList.add('is-on');
-      if (!quiet && marksFollow) setMarks(W[i], H[i]);
-      setList(i, !quiet);
-      swapText(rCat, el.dataset.cat);
-      swapText(rOur, el.dataset.our);
-      swapText(rNum, el.dataset.num);
-      swapText(nName, el.dataset.project);
-      swapText(nPiece, el.dataset.piece);
-      if (nLink) nLink.href = el.getAttribute('href');
-    };
-
-    const render = () => {
-      const half = (axis === 'y' ? innerHeight : innerWidth) / 2 + 260;
-      let b = 0, bd = Infinity;
-      els.forEach((el, i) => {
-        const d = wrap(C[i] - pos);
-        const s = d + spread * Math.tanh(d / soft);   /* the pictures around the frame step back to make room for the marks */
-        el.style.transform = axis === 'y' ? `translate3d(0, ${s.toFixed(2)}px, 0)` : `translate3d(${s.toFixed(2)}px, 0, 0)`;
-        el.style.visibility = Math.abs(d) > half ? 'hidden' : '';
-        if (Math.abs(d) < bd) { bd = Math.abs(d); b = i; }
-      });
-      if (b !== active) setActive(b);
-    };
-    let lerp = 0.1;
-    const frame = () => {
-      pos += (target - pos) * (reduce ? 1 : lerp);
-      if (Math.abs(target - pos) < 0.05) pos = target;
-      render();
-      raf = pos !== target || drag ? requestAnimationFrame(frame) : 0;
-      if (!raf) lerp = 0.1;
-    };
-    const start = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    const snap = () => { const i = nearestTo(target); target += wrap(C[i] - target); start(); };
-    const goTo = (i) => { target += wrap(C[i] - target); start(); };
-    const step = (k) => goTo((nearestTo(target) + k + N) % N);
-
-    const inGrid = () => body.classList.contains('is-grid');
-    addEventListener('wheel', (e) => {
-      if (inGrid()) return;
-      e.preventDefault();
-      if (leaving || !body.classList.contains('is-ready')) return;
-      const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      target += d * (e.deltaMode === 1 ? 30 : 1) * 0.8;
-      clearTimeout(idle); idle = setTimeout(snap, 160);
-      start();
-    }, { passive: false });
-
-    reel.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0 || leaving) return;
-      const p = axis === 'y' ? e.clientY : e.clientX;
-      drag = { last: p, time: performance.now(), v: 0, moved: 0 };
-      start();
-    });
-    addEventListener('pointermove', (e) => {
-      if (!drag) return;
-      const p = axis === 'y' ? e.clientY : e.clientX;
-      const dp = p - drag.last, now = performance.now();
-      drag.last = p; drag.moved += Math.abs(dp);
-      drag.v = -dp / Math.max(8, now - drag.time); drag.time = now;
-      target -= dp; pos = target;
-    });
-    const endDrag = () => {
-      if (!drag) return;
-      if (drag.moved > 6) { target += drag.v * 260; suppress = true; setTimeout(() => { suppress = false; }, 60); }
-      drag = null; snap();
-    };
-    addEventListener('pointerup', endDrag);
-    addEventListener('pointercancel', endDrag);
-
-    els.forEach((el, i) => {
-      el.addEventListener('click', (e) => { if (suppress) { e.preventDefault(); return; } if (i !== active) { e.preventDefault(); goTo(i); } });
-      el.addEventListener('focus', () => goTo(i));
-      el.addEventListener('dragstart', (e) => e.preventDefault());
-    });
-    listBtns.forEach((b, k) => b.addEventListener('click', () => goTo(k % N)));
-    addEventListener('keydown', (e) => {
-      if (inGrid() || leaving) return;
-      if (['ArrowDown', 'ArrowRight', 'PageDown', 'j'].includes(e.key)) { e.preventDefault(); step(1); }
-      else if (['ArrowUp', 'ArrowLeft', 'PageUp', 'k'].includes(e.key)) { e.preventDefault(); step(-1); }
-      else if (e.key === 'Enter' && document.activeElement === body) { leave(els[active].href, els[active]); }
-    });
-
-    const setMode = (m) => {
-      if (m === 'h' && isPhone()) m = 'v';
-      body.classList.toggle('is-h', m === 'h');
-      body.classList.toggle('is-grid', m === 'grid');
-      viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === m)));
-      try { sessionStorage.setItem('lavan.view', m); } catch (err) { /* private mode */ }
-      if (m === 'grid') return;
-      axis = m === 'h' ? 'x' : 'y';
-      const keep = Math.max(0, active);
-      measure(); pos = target = C[keep]; active = -1; render(); setActive(keep);
-    };
-    viewBtns.forEach((b) => b.addEventListener('click', () => { setMode(b.dataset.view); track('View', { mode: b.textContent }); }));
-    addEventListener('resize', () => { const keep = Math.max(0, active); measure(); pos = target = C[keep]; render(); setMarks(W[keep], H[keep]); setList(keep, false); });
-
-    /* ---- start ---- */
-    let saved = 'v';
-    try { saved = sessionStorage.getItem('lavan.view') || 'v'; } catch (err) { /* private mode */ }
-    measure(); pos = target = C[0];
-    if (saved !== 'v') setMode(saved);
-    render();
-    /* pictures arrive nearest-first */
-    els.map((e, i) => [Math.abs(wrap(C[i] - pos)), i]).sort((a, b) => a[0] - b[0]).forEach(([, i], r) => els[i].style.setProperty('--k', r));
-
-    const ready = () => body.classList.add('is-ready');
-    const loader = document.querySelector('.loader');
-    const withLoader = loader && doc.classList.contains('first') && !reduce && !inGrid() && getComputedStyle(loader).display !== 'none';
-
-    if (withLoader) {
-      /* first visit: a dark screen and a counter; the work flashes inside a small frame; at 100 the page turns white */
-      try { sessionStorage.setItem('lavan.seen', '1'); } catch (err) { /* private mode */ }
-      const pic = loader.querySelector('.ld-pic');
-      const count = loader.querySelector('.ld-count');
-      const name = loader.querySelector('.ld-name');
-      marksFollow = false;
-      marks.classList.add('is-quick');
-      requestAnimationFrame(() => { const s0 = isPhone() ? 44 : 56; setMarks(s0, s0); });
-      let done = 0;
-      imgs.forEach((im) => {
-        if (im.complete) done += 1;
-        else { const f = () => { done += 1; }; im.addEventListener('load', f, { once: true }); im.addEventListener('error', f, { once: true }); }
-      });
-      const MIN = 2300, t0 = performance.now();
-      let shown = 0, k = 0, lastFlash = 0, over = false;
-      const cap = setTimeout(() => { done = N; }, 6000);
-      const flash = () => {
-        for (let tries = 0; tries < N; tries += 1) {
-          const i = k % N; k += 1;
-          if (imgs[i].complete && imgs[i].naturalWidth) {
-            pic.src = imgs[i].currentSrc || imgs[i].src;
-            const side = 46 + 0.8 * shown;
-            const w = side * Math.sqrt(ar[i]), h = side / Math.sqrt(ar[i]);
-            pic.style.width = `${w}px`; pic.style.height = `${h}px`;
-            setMarks(w, h);
-            name.textContent = listBtns[i] ? listBtns[i].textContent : '';
-            return;
-          }
-        }
-      };
-      const finish = () => {
-        over = true; clearTimeout(cap);
-        count.textContent = '100';
-        const i = active;
-        pic.src = imgs[i].currentSrc || imgs[i].src;
-        marks.classList.remove('is-quick'); marks.classList.add('is-intro');
-        setTimeout(() => {
-          loader.classList.add('is-done');
-          pic.style.width = `${W[i]}px`; pic.style.height = `${H[i]}px`;
-          marksFollow = true; setMarks(W[i], H[i]);
-        }, 220);
-        setTimeout(() => { loader.classList.add('is-clear'); ready(); }, 950);
-        setTimeout(() => { loader.remove(); }, 1800);
-        setTimeout(() => marks.classList.remove('is-intro'), 1700);
-      };
-      const tick = (now) => {
-        if (over) return;
-        const goal = Math.max(0, Math.min(done / N, (now - t0) / MIN)) * 100;
-        shown += (goal - shown) * 0.14;
-        if (goal - shown < 0.5) shown = goal;
-        count.textContent = String(Math.floor(shown)).padStart(3, '0');
-        if (now - t0 > 380 && now - lastFlash > 150) { flash(); lastFlash = now; }
-        if (shown >= 100) finish(); else requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-      setTimeout(() => { if (!over) finish(); }, 7000);   /* never keep anyone waiting, even in a background tab */
-    } else {
-      /* later visits: the marks close in from the edges of the screen and the reel spins into place */
-      const m = parseFloat(getComputedStyle(doc).getPropertyValue('--mark-gap')) || 14;
-      if (!reduce) { marks.classList.add('is-intro'); setMarks(innerWidth - 4 * m, innerHeight - 4 * m); marksFollow = false; }
-      else setMarks(W[active], H[active]);
-      let went = false;
-      const go = () => {
-        if (went) return; went = true;
-        ready();
-        requestAnimationFrame(() => {
-          const keep = active;
-          setMarks(W[keep], H[keep]);
-          if (!reduce && !inGrid()) {
-            pos = C[keep] - (axis === 'y' ? innerHeight : innerWidth) * 0.8;
-            target = C[keep]; lerp = 0.075; start();
-          }
-          setTimeout(() => { marksFollow = true; setMarks(W[active], H[active]); marks.classList.remove('is-intro'); }, 1500);
-        });
-      };
-      Promise.all(imgs.slice(0, 6).map((im) => im.decode().catch(() => {}))).then(() => setTimeout(go, 120));
-      setTimeout(go, 1600);
+  /* hold the mouse button and move it to scroll, as with a finger; let go and the page glides to a stop */
+  let drag = null, glide = 0;
+  const stopGlide = () => { cancelAnimationFrame(glide); glide = 0; };
+  addEventListener('pointerdown', (e) => {
+    stopGlide();
+    drag = null;
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.clientX >= doc.clientWidth || e.target.closest('video[controls], input, textarea, select')) return;
+    drag = { id: e.pointerId, y0: e.clientY, from: scrollY, on: false, y: e.clientY, t: e.timeStamp, v: 0 };
+  });
+  addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!(e.buttons & 1)) { endDrag(e); return; }
+    if (!drag.on) {
+      if (Math.abs(e.clientY - drag.y0) < 6) return;
+      drag.on = true; drag.y0 = e.clientY; drag.from = scrollY;
+      doc.classList.add('is-dragging');
+      getSelection().removeAllRanges();
     }
+    const dt = e.timeStamp - drag.t;
+    if (dt > 0) { drag.v = drag.v * 0.6 + ((drag.y - e.clientY) / dt) * 0.4; drag.y = e.clientY; drag.t = e.timeStamp; }
+    scrollTo({ top: drag.from + drag.y0 - e.clientY, behavior: 'instant' });
+  });
+  const endDrag = (e) => {
+    const d = drag;
+    drag = null;
+    if (!d || !d.on) return;
+    doc.classList.remove('is-dragging');
+    /* the click that ends a drag is not a click on what lies under the pointer */
+    const eat = (c) => { c.preventDefault(); c.stopPropagation(); };
+    addEventListener('click', eat, { capture: true, once: true });
+    setTimeout(() => removeEventListener('click', eat, { capture: true }), 0);
+    let v = e.timeStamp - d.t > 80 ? 0 : d.v, y = scrollY, last = performance.now();
+    if (reduce || Math.abs(v) < 0.05) return;
+    const step = (now) => {
+      const dt = Math.min(Math.max(now - last, 0), 50);
+      last = now;
+      y += v * dt; v *= Math.exp(-dt / 325);
+      scrollTo({ top: y, behavior: 'instant' });
+      glide = Math.abs(v) > 0.02 ? requestAnimationFrame(step) : 0;
+    };
+    glide = requestAnimationFrame(step);
+  };
+  addEventListener('pointerup', endDrag);
+  addEventListener('pointercancel', endDrag);
+  addEventListener('wheel', stopGlide, { passive: true });
+  addEventListener('keydown', stopGlide);
+  document.addEventListener('dragstart', (e) => { if (e.target.closest && e.target.closest('a, img')) e.preventDefault(); });
+
+  /* Escape goes back to the homepage; from a project, to that project's place on it */
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || e.defaultPrevented || document.fullscreenElement || body.classList.contains('home')) return;
+    const home = document.querySelector('.p-back') || document.querySelector('.wordmark');
+    if (home) leave(home.href);
+  });
+
+  /* copy the address */
+  document.querySelectorAll('[data-copy]').forEach((b) => {
+    if (!navigator.clipboard) { b.hidden = true; return; }
+    const label = b.textContent;
+    b.setAttribute('aria-live', 'polite');
+    b.addEventListener('click', () => navigator.clipboard.writeText(b.dataset.copy).then(() => {
+      track('Copy email');
+      b.textContent = 'Copied';
+      setTimeout(() => { b.textContent = label; }, 1600);
+    }).catch(() => {}));
+  });
+
+  requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('is-ready')));
+
+  /* home: only the project you are on is large. It grows when it reaches the middle of the window and goes back to small
+     when you leave it; the growing itself is a CSS transition, so scrolling can't make it stutter. Its film, if it has one, plays meanwhile. */
+  const works = [...document.querySelectorAll('.w-item')];
+  if (works.length && !reduce) {
+    let on = null, waiting = false;
+    const setOn = (el) => {
+      if (el === on) return;
+      const was = on && on.querySelector('video'), now = el && el.querySelector('video');
+      if (on) on.classList.remove('is-on');
+      if (el) el.classList.add('is-on');
+      on = el;
+      if (was) was.pause();
+      if (now) now.play().catch(() => {});
+    };
+    const look = () => {
+      waiting = false;
+      const vh = innerHeight, mid = vh / 2;
+      const far = (el) => { const r = el.getBoundingClientRect(); return Math.max(r.top - mid, mid - r.bottom, 0); };
+      let best = null, bd = Infinity;
+      works.forEach((el) => { const d = far(el); if (d < bd) { bd = d; best = el; } });
+      if (on && best !== on && far(on) < bd + 24) best = on;   /* resting between two, it doesn't flicker */
+      setOn(bd < vh * 0.15 ? best : null);
+    };
+    const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(look); } };
+    works.forEach((el) => { const v = el.querySelector('video'); if (v) v.addEventListener('playing', () => v.classList.add('is-playing')); });
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    addEventListener('pageshow', ask);
+    ask();
   }
 
   /* ---------------- project page: the stream ---------------- */

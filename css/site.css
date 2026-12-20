@@ -1,6 +1,6 @@
 /* Studio Lavan — site styles.
-   After the Obys model: a white screen, a big grotesk wordmark, very small type, and the work in a reel.
-   Lavan (לבן) is Hebrew for white: everything waits in white until it reaches the frame, then it takes its colour.
+   A white screen, a grotesk wordmark, two drawn people, and the work in full colour.
+   Lavan (לבן) is Hebrew for white: everything waits in white until you reach it, then it takes its colour.
    The frame is a set of printer's crop marks, because the studio's work ends up printed: posters, billboards, signs. */
 
 :root {
@@ -35,6 +35,8 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
 :focus-visible { outline: 1.5px solid currentColor; outline-offset: 3px; }
+/* holding the mouse button and moving it scrolls the page, as a finger does on a phone */
+.is-dragging, .is-dragging * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
 ::selection { background: var(--ink); color: var(--paper); }
 .he { font-family: "Heebo", var(--font); }
 .u, .is-current { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
@@ -56,15 +58,11 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 
 .chrome { position: fixed; top: var(--m); left: var(--col-c); right: var(--m); z-index: 20; display: grid; grid-template-columns: 8.4vw 1fr auto; align-items: start; }
 .chrome .clock { font-variant-numeric: tabular-nums; }
-.blurb { position: fixed; z-index: 20; top: calc(var(--m) + 3.1em); left: var(--col-c); width: min(250px, 17.5vw); }
-.blurb p + p { margin-top: 1.1em; }
 .case .chrome { color: #fff; mix-blend-mode: difference; }
 .chrome a:not(.is-current) { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.06em) / 0 1px no-repeat; transition: background-size 450ms var(--ease); }
 .chrome a:not(.is-current):hover { text-decoration: none; background-size: 100% 1px; }
 
-.legal { position: fixed; right: var(--m); bottom: var(--m); z-index: 20; color: var(--mute); }
-.views { position: fixed; left: var(--m); bottom: var(--m); z-index: 20; }
-.views button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.legal { color: var(--mute); }
 
 /* crop marks: four corners around whatever is in the frame. Drawn white and inverted, so they read as black on
    white, white on black, and the opposite of any colour they cross. */
@@ -80,89 +78,80 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 .marks.is-intro { transition-duration: 1300ms; transition-timing-function: var(--ease-io); }
 .marks.is-quick { transition-duration: 220ms; }
 
-/* ---------- home: the reel ---------- */
-.home { overflow: hidden; height: 100svh; overscroll-behavior: none; }
-.reel { position: fixed; inset: 0; z-index: 5; touch-action: none; }
-.reel-item { position: absolute; left: 50%; top: 50%; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); will-change: transform; }
-.reel-item img { width: 100%; height: 100%; object-fit: cover; background: #f2f2f2; filter: grayscale(1) contrast(0.92) brightness(1.04); opacity: 0.38;
-  transition: filter 600ms ease, opacity 600ms ease; -webkit-user-drag: none; user-select: none; }
-.reel-item.is-on img, .reel-item:hover img, .reel-item:focus-visible img { filter: none; opacity: 1; }
-.reel-item:focus-visible { outline-offset: calc(var(--mark-gap) + var(--mark-w) + 4px); }
+/* ---------- home ----------
+   Two halves. First the people, drawn in black on white, with a screen to themselves. Then the work, in colour. */
+.home, .contact-page { --m: clamp(16px, 1.7vw, 28px); --fs: clamp(14px, 0.8rem + 0.16vw, 16px); --lh: 1.35; --gap: clamp(28px, 2.8vw, 44px); }
+/* the logo and the menu stay at the top on a strip of white, and the page passes under it.
+   (Project pages have no strip: there the menu inverts over the pictures instead.) */
+body.home { --logo: clamp(40px, 3.6vw, 56px); --bar: calc(var(--m) * 1.2 + var(--logo) * 0.88); }
+body.about, body.contact-page { --bar: calc(var(--m) * 2 + 22px); }
+:is(body.home, body.about, body.contact-page)::before { content: ""; position: fixed; z-index: 19; inset: 0 0 auto; height: var(--bar); background: var(--paper); pointer-events: none; }
+.home .wordmark .name { font-size: var(--logo); }
+.home h1 { font-size: clamp(34px, 4.3vw, 68px); font-weight: 500; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
 
-.list { position: fixed; z-index: 10; left: var(--m); top: 50%; height: calc(var(--fs) * var(--lh) * 15); width: 16%; overflow: hidden; transform: translateY(-50%); }
-.list ol { transform: translateY(var(--ly, 0px)); transition: transform 650ms var(--ease); }
-.list ol.no-move { transition: none; }
-.list li button { color: var(--mute); white-space: nowrap; transition: color 300ms ease; display: block; width: 100%; line-height: var(--lh); }
-.list li button.is-on { color: var(--ink); }
-.list li button:hover { color: var(--ink); text-decoration: none; }
+/* the drawing takes a little under half the height of the window, so the work already shows below it */
+.people { padding: calc(var(--m) * 2 + 44px) var(--m) 0; text-align: center; }
+.people .hero { width: min(100%, 46svh * 16 / 9); min-width: min(100%, 440px); margin: 0 auto; }
+.people-text { padding-top: clamp(20px, 3.4vh, 36px); }
+.people-text p { max-width: 34em; margin: 1.1em auto 0; text-wrap: balance; }
+/* the drawn scenes: width sets the size, and the shape is held so the page doesn't jump while they load */
+[data-hero-animation] { width: 100%; aspect-ratio: 16 / 9; }
+[data-scene="me-front"] { width: 150px; aspect-ratio: 260 / 220; }
+[data-scene="lior-plane"] { width: 200px; aspect-ratio: 350 / 506; }
+html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none; }
 
-.row { position: fixed; z-index: 10; left: 0; right: 0; top: 50%; height: 0; pointer-events: none; }
-.row > * { position: absolute; top: 0; transform: translateY(-50%); white-space: nowrap; transition: opacity 250ms ease; }
-.row .r-cat { left: var(--col-b); }
-.row .r-our { left: var(--col-c); }
-.row .r-num { right: var(--m); font-variant-numeric: tabular-nums; }
-.row .is-swapping { opacity: 0; }
+.work { padding: clamp(84px, 15vh, 170px) var(--m) 0; }
+/* each project: its name, its first picture in the middle, its others small at the sides.
+   site.js marks the one you are on (.is-on): only that one grows, and it goes back to small when you leave it */
+.w-item { scroll-margin-top: max(9vh, var(--bar) + 16px); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 var(--gap); }
+.w-item + .w-item { margin-top: clamp(110px, 20vh, 220px); }
+.w-item:hover { text-decoration: none; }
+.w-name { grid-column: 1 / -1; padding-bottom: clamp(20px, 3.6vh, 40px); text-align: center; font-size: clamp(42px, 6.6vw, 124px); font-weight: 500; line-height: 1; letter-spacing: -0.05em; text-wrap: balance; }
+.w-lead { grid-column: 2; grid-row: 2; }
+.w-side { grid-row: 2; grid-column: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: var(--gap); padding: 5vh 0 12vh; }
+.w-side + .w-side { grid-column: 3; align-items: flex-end; padding: 14vh 0 3vh; }
+.w-side .w-pic:nth-child(2) { margin-inline: auto; }
+.w-pic { display: block; position: relative; width: min(var(--w) * 1vw, 72svh * var(--ar)); }
+.w-side .w-pic { max-width: 100%; }
+.w-pic img { width: 100%; background: #f2f2f2; }
+.w-pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 500ms ease; }
+.w-pic video.is-playing { opacity: 1; }
+.is-going .w-pic video { opacity: 0; }
+.moves .w-pic { --from: scale(0.5); transform: var(--from); transform-origin: 50% 0; transition: transform 1200ms cubic-bezier(0.4, 0, 0.1, 1); will-change: transform;
+  animation: drift 11s ease-in-out infinite paused; }
+.moves .w-side .w-pic { --from: translate(3vw, 5vh) scale(0.35); --dx: 7px; --dy: 14px; transform-origin: 50% 50%; animation-duration: 9s; }
+.moves .w-side .w-pic:nth-child(2) { --dx: -6px; --dy: -12px; animation-duration: 12s; }
+.moves .w-side + .w-side .w-pic { --from: translate(-3vw, 5vh) scale(0.35); --dy: -14px; animation-duration: 10s; }
+.moves .w-side + .w-side .w-pic:nth-child(2) { --dy: 11px; animation-duration: 13s; }
+.moves .w-item.is-on .w-pic { transform: none; animation-play-state: running; }
+/* a slow, small wander while you are on the project; it pauses where it is when you leave, so it never jumps */
+@keyframes drift { 0%, 100% { translate: 0 0; } 25% { translate: var(--dx, 4px) var(--dy, 7px); } 50% { translate: 0 calc(var(--dy, 7px) * -0.4); } 75% { translate: calc(var(--dx, 4px) * -1) calc(var(--dy, 7px) * -1); } }
+.w-cap { display: block; padding-top: 0.85em; text-align: center; color: #6b6b6b; }
+/* the printer's crop marks close in on the picture you point at */
+.w-lead .w-pic::after { --l: linear-gradient(var(--ink), var(--ink)); --t: 4px; --a: 22px; content: ""; position: absolute; inset: -16px; opacity: 0; pointer-events: none;
+  background: var(--l) 0 0 / var(--a) var(--t), var(--l) 0 0 / var(--t) var(--a), var(--l) 100% 0 / var(--a) var(--t), var(--l) 100% 0 / var(--t) var(--a),
+    var(--l) 0 100% / var(--a) var(--t), var(--l) 0 100% / var(--t) var(--a), var(--l) 100% 100% / var(--a) var(--t), var(--l) 100% 100% / var(--t) var(--a);
+  background-repeat: no-repeat; transition: inset 450ms var(--ease), opacity 200ms ease; }
+.w-item:hover .w-lead .w-pic::after, .w-item:focus-visible .w-lead .w-pic::after { inset: -11px; opacity: 1; }
+.w-item:focus-visible { outline: none; }
 
-.now { display: none; }
+.contact { display: grid; grid-template-columns: 200px 1fr; gap: 0 var(--gap); align-items: end; padding: clamp(120px, 26vh, 260px) var(--m) var(--m); }
+.contact-text p { max-width: 34em; text-wrap: balance; margin-bottom: 1.2em; }
+.mail { font-size: clamp(27px, 6.4vw, 104px); font-weight: 500; line-height: 1; letter-spacing: -0.05em; text-decoration: underline; text-decoration-thickness: 0.045em; text-underline-offset: 0.12em; }
+.mail:hover { text-decoration-thickness: 0.09em; text-underline-offset: 0.12em; }
+.copy { margin-top: 1.4em; }
+.contact-page .contact { min-height: 100svh; align-content: end; }
+.contact .legal { grid-column: 1 / -1; padding-top: var(--gap); text-align: right; color: #6b6b6b; }
 
-/* horizontal: the reel runs across, the index drops to a baseline near the foot */
-.is-h .list { left: var(--col-c); top: 80%; width: 14%; height: calc(var(--fs) * var(--lh) * 9); }
-.is-h .row { top: 80%; }
-.is-h .row .r-cat { left: auto; right: var(--m); }
-.is-h .row .r-our { display: none; }
-.is-h .row .r-num { right: auto; left: 50.4%; }
+@media (max-width: 1000px) {   /* tablets: the menu takes the room it needs */
+  .home .chrome, .contact-page .chrome { left: auto; grid-template-columns: repeat(3, auto); gap: 0 24px; white-space: nowrap; }
+  .home h1 { font-size: clamp(38px, 5.6vw, 60px); }
+}
 
-/* grid: everything at once, still waiting in white until you point at it */
-.grid-view { display: none; position: fixed; inset: max(clamp(120px, 14vh, 150px), var(--hero-h) + 16px) 0 calc(var(--m) * 4) 0; overflow-y: auto; z-index: 5; }
-.grid-view ol { width: min(1100px, 82vw); margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 44px 26px; align-items: end; padding-bottom: 40px; }
-.grid-view a { display: block; }
-.grid-view img { width: auto; max-width: 100%; max-height: clamp(150px, 26vh, 250px); filter: grayscale(1) contrast(0.92) brightness(1.04); opacity: 0.4; transition: filter 500ms ease, opacity 500ms ease; }
-.grid-view a:hover img, .grid-view a:focus-visible img { filter: none; opacity: 1; }
-.grid-view a:hover { text-decoration: none; }
-.grid-view .g-cap { display: flex; justify-content: space-between; gap: 0.5rem; padding-top: 0.5rem; }
-.grid-view .g-cap span:last-child { color: var(--mute); }
-.is-grid .reel, .is-grid .marks, .is-grid .list, .is-grid .row, .is-grid .now { display: none; }
-.is-grid .grid-view { display: block; }
-html:not(.js) .reel, html:not(.js) .marks, html:not(.js) .list, html:not(.js) .row, html:not(.js) .views, html:not(.js) .now { display: none; }
-html:not(.js) .grid-view { display: block; }
-
-/* ---------- motion ----------
-   The loader: a dark screen, a counter, the work flashing inside a small frame. At 100 the screen turns white
-   (Lavan) and the reel arrives around the first picture. Everything after that rises into place from below. */
-.loader { display: none; }
-.js.first .home .loader { display: block; position: fixed; inset: 0; z-index: 14; background: #0b0b0b; color: #fff;
-  transition: background-color 700ms var(--ease-io); animation: ld-failsafe 400ms ease 9s forwards; }
-.loader .ld-count, .loader .ld-name { position: absolute; top: 50%; transform: translateY(-50%); transition: opacity 300ms ease; white-space: nowrap; }
-.loader .ld-count { right: var(--m); font-variant-numeric: tabular-nums; }
-.loader .ld-name { left: var(--m); color: #8c8c8c; }
-.loader .ld-pic { position: absolute; left: 50%; top: 50%; width: 0; height: 0; max-width: none; transform: translate(-50%, -50%); object-fit: cover; transition: width 220ms var(--ease), height 220ms var(--ease); }
-.js.first .home .loader.is-done { background: #fff; }
-.loader.is-done .ld-count, .loader.is-done .ld-name { opacity: 0; }
-.loader.is-done .ld-pic { transition-duration: 1300ms; transition-timing-function: var(--ease-io); }
-.js.first .home .loader.is-clear { background: transparent; transition: none; }
-.first .home .marks { --fw: 0px; --fh: 0px; }
-@keyframes ld-failsafe { to { opacity: 0; visibility: hidden; } }
-
-/* home: pictures arrive nearest-first; the name rises letter by letter; the index fades in last */
-.js .home .reel-item { transition: opacity 700ms ease, translate 1100ms var(--ease); transition-delay: calc(var(--k, 0) * 55ms); }
-.js .home:not(.is-ready) .reel-item { opacity: 0; }
-.js .home:not(.is-ready) .reel-item:not(.is-on) { translate: 0 56px; }
-.is-h.home:not(.is-ready) .reel-item:not(.is-on) { translate: 56px 0; }
+/* ---------- motion ---------- */
 .js .wordmark .name span { transform: translateY(105%); transition: transform 1000ms var(--ease); transition-delay: calc(var(--i, 0) * 60ms + 150ms); }
 .js .is-ready .wordmark .name span, .js.vt .wordmark .name span { transform: none; }
 .js.vt .wordmark .name span { transition: none; }
-.js .home .list, .js .home .row, .js .home .chrome, .js .home .blurb, .js .home .views, .js .home .legal, .js .home .now { opacity: 0; transition: opacity 800ms ease 700ms; }
-.js .home.is-ready .list, .js .home.is-ready .row, .js .home.is-ready .chrome, .js .home.is-ready .blurb, .js .home.is-ready .views, .js .home.is-ready .legal, .js .home.is-ready .now { opacity: 1; }
-
-/* the drawn loop, top centre. It fits between the top of the page and the picture in the marks (whose size site.js
-   sets from the window), and between the wordmark and the menu. The reel passes underneath it. */
-.home { --hero-h: min(36svh - 34px, 50svh - 127px, 46vw * 9 / 16); }
-.hero { position: fixed; z-index: 9; top: 0; left: 50%; transform: translateX(-50%);
-  height: var(--hero-h); aspect-ratio: 16 / 9; background: #fff; pointer-events: none; }
-html:not(.js) .hero { display: none; }
-.js .home .hero { opacity: 0; transition: opacity 800ms ease 500ms; }
-.js .home.is-ready .hero { opacity: 1; }
-.js .home.is-ready.is-leaving .hero { opacity: 0; transition: opacity 320ms ease; }
 
 /* lines rise out of a mask */
 .ln { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
@@ -183,22 +172,20 @@ html:not(.js) .hero { display: none; }
 .case .marks { --fw: 40px; --fh: 40px; }
 
 /* about */
-.js .about .about-copy p, .js .about .about-cols, .js .about .about-plates { opacity: 0; translate: 0 32px; transition: opacity 900ms ease, translate 1200ms var(--ease); transition-delay: calc(var(--n, 0) * 110ms + 200ms); }
-.js .about.is-ready .about-copy p, .js .about.is-ready .about-cols, .js .about.is-ready .about-plates { opacity: 1; translate: 0 0; }
+.js .about .about-copy p, .js .about .about-cols { opacity: 0; translate: 0 32px; transition: opacity 900ms ease, translate 1200ms var(--ease); transition-delay: calc(var(--n, 0) * 110ms + 200ms); }
+.js .about.is-ready .about-copy p, .js .about.is-ready .about-cols { opacity: 1; translate: 0 0; }
 
 /* leaving a page: everything but the wordmark and the chosen picture steps back, then the next page takes over */
-.js .home.is-ready.is-leaving .reel-item:not(.is-going), .js .home.is-ready.is-leaving .list, .js .home.is-ready.is-leaving .row,
-.js .home.is-ready.is-leaving .blurb, .js .home.is-ready.is-leaving .views, .js .home.is-ready.is-leaving .legal, .js .home.is-ready.is-leaving .now,
-.js .home.is-ready.is-leaving .grid-view li:not(:has(.is-going)) { opacity: 0; transition: opacity 320ms ease; }
-.home.is-leaving .marks { --mark-gap: 5px; }
+.home .hero, .home .people-text, .w-item, .w-item > *, .w-cap, .contact { transition: opacity 320ms ease; }
+.home.is-leaving :is(.hero, .people-text, .contact), .home.is-leaving .w-item:not(.is-going), .home.is-leaving :is(.w-name, .w-side, .w-cap) { opacity: 0; }
 .case.is-leaving .panel, .js .case.is-ready.is-leaving .p-back, .case.is-leaving .marks, .case.is-leaving .stream > :not(.is-going):not(:has(.is-going)),
-.about.is-leaving .about-page > :not(:has(.is-going)) { opacity: 0; transition: opacity 300ms ease; }
+.about.is-leaving .about-page > *, .contact-page.is-leaving .contact { opacity: 0; transition: opacity 300ms ease; }
 
 /* page to page (browsers with cross-document view transitions): the wordmark shrinks or grows into place,
    and the picture you chose travels to where it sits on the next page */
 @view-transition { navigation: auto; }
 .wordmark { view-transition-name: wordmark; }
-.case .stream > .s-item:first-child > img, .case .stream > .s-item:first-child > video.film, .is-going img { view-transition-name: cover; }
+.case .stream > .s-item:first-child > img, .case .stream > .s-item:first-child > video.film, .is-going:not(.w-item) img, .is-going .w-lead img { view-transition-name: cover; }
 .case.has-going .stream > .s-item:first-child > img, .case.has-going .stream > .s-item:first-child > video.film { view-transition-name: none; }
 ::view-transition-group(*) { animation-duration: 1000ms; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); }
 ::view-transition-old(cover), ::view-transition-new(cover) { width: 100%; height: 100%; object-fit: cover; }
@@ -209,18 +196,15 @@ html:not(.js) .hero { display: none; }
 
 /* ---------- about ---------- */
 .about-page { padding: 0 var(--m); min-height: 100svh; }
-.about-copy { padding-top: clamp(120px, 12vw, 180px); width: min(1040px, 66vw); font-size: clamp(22px, 1.1rem + 1.25vw, 40px); line-height: 1.1; letter-spacing: -0.03em; }
+.about-page > [data-scene] { margin-top: clamp(84px, 8vw, 120px); }
+.about-copy { padding-top: 28px; width: min(1040px, 66vw); font-size: clamp(22px, 1.1rem + 1.25vw, 40px); line-height: 1.1; letter-spacing: -0.03em; }
 .about-copy p + p { margin-top: 0.55em; }
 .about-copy .he { letter-spacing: 0; }
 .about-cols { display: grid; grid-template-columns: var(--col-b) calc(var(--col-c) - var(--col-b)) 1fr; margin-top: clamp(60px, 9vw, 130px); }
 .about-cols > div + div { margin-top: 0; }
 .about-cols h2 { color: var(--mute); }
 .about-cols .privacy { margin-top: 1.1em; max-width: 30ch; }
-.about-plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--m); margin-top: clamp(60px, 8vw, 120px); padding-bottom: calc(var(--m) * 4); align-items: end; }
-.about-plates img { width: 100%; filter: grayscale(1) contrast(0.92) brightness(1.04); opacity: 0.4; transition: filter 700ms ease, opacity 700ms ease; }
-.about-plates a:hover img, .about-plates a:focus-visible img { filter: none; opacity: 1; }
-.about-plates .g-cap { padding-top: 0.5rem; }
-.about-page .legal { position: static; padding-bottom: var(--m); text-align: right; }
+.about-page .legal { padding: clamp(60px, 8vw, 120px) 0 var(--m); text-align: right; }
 
 /* ---------- case study ---------- */
 .panel { position: fixed; left: 0; top: 0; bottom: 0; width: 50%; z-index: 12; }
@@ -305,27 +289,25 @@ html:not(.js) .hero { display: none; }
   .wordmark .name { font-size: 46px; }
   .chrome { left: auto; grid-template-columns: auto auto; gap: 0 14px; text-align: right; }
   .chrome .clock { display: none; }
-  .blurb, .legal, .list, .row .r-our, .row .r-cat, .views .h-only { display: none; }
-  .row { top: auto; bottom: calc(var(--m) * 3.4 + 2.5em); }
-  .row .r-num { transform: none; }
-  .now { display: block; position: fixed; z-index: 10; left: var(--m); right: 4em; bottom: calc(var(--m) * 3.4); }
-  .now .n-piece { color: var(--mute); }
-  .home::before, .home::after { content: ""; position: fixed; left: 0; right: 0; z-index: 9; background: var(--flood, #fff); pointer-events: none; }
-  .home::before { top: 0; height: 62px; }
-  .home::after { bottom: 0; height: calc(var(--m) * 3.4 + 4.4em); }
-  .is-grid.home::before, .is-grid.home::after { display: none; }
-  .now a { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-  .home { --hero-h: min(50svh - 205px, 92vw * 9 / 16); }
-  .hero { top: 62px; }
-  .grid-view { inset: calc(var(--hero-h) + 76px) 0 calc(var(--m) * 4) 0; }
-  .grid-view ol { grid-template-columns: repeat(2, minmax(0, 1fr)); width: auto; margin: 0 var(--m); gap: 28px 12px; }
-  .about-copy { width: auto; padding-top: 96px; }
+  .people { padding-top: 96px; }
+  .people .hero { width: 100vw; margin: 0 calc(var(--m) * -1); }
+  .home .chrome, .contact-page .chrome { grid-template-columns: auto auto; gap: 0 14px; }
+  .home h1 { font-size: clamp(38px, 11.4vw, 60px); }
+  .w-item { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 22px; }
+  .w-item + .w-item { margin-top: 120px; }
+  .w-name { width: 100%; padding: 0; font-size: 13vw; }
+  .w-lead { width: 100%; }
+  .w-lead .w-pic { width: min(var(--w) * 2vw, 100%, 64svh * var(--ar)); margin: 0 auto; }
+  .moves .w-lead .w-pic { --dx: 0px; }   /* it already fills the width */
+  .w-side { display: contents; }
+  .w-side .w-pic, .w-side .w-pic:nth-child(2) { width: calc(var(--w) * 2.5vw); margin: 0; }
+  .contact { grid-template-columns: 1fr; gap: 28px; }
+  .mail { font-size: 10.4vw; }
+  .about-copy { width: auto; }
   .about-cols { grid-template-columns: 1fr; row-gap: 1.5rem; }
-  .about-plates { grid-template-columns: 1fr 1fr; }
 
   .case .wordmark.small .name { font-size: 20px; }
   .case .wordmark { color: #fff; mix-blend-mode: difference; view-transition-name: none; }
-  .loader .ld-count, .loader .ld-name { top: auto; bottom: calc(var(--m) * 3.4); transform: none; }
   .panel { position: static; width: auto; padding: 104px var(--m) 32px; display: grid; gap: 1rem; }
   .panel .p-name, .panel .p-meta, .panel .p-chapter, .panel .p-count { position: static; transform: none; width: auto; left: auto; }
   .panel .p-name { font-size: 26px; letter-spacing: -0.03em; line-height: 1.05; }
@@ -372,7 +354,7 @@ html.glow::view-transition-new(wordmark) { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
-  *, *::before, *::after { transition-duration: 1ms !important; transition-delay: 0ms !important; animation-duration: 1ms !important; }
+  html:not(.moves) *, html:not(.moves) *::before, html:not(.moves) *::after { transition-duration: 1ms !important; transition-delay: 0ms !important; animation-duration: 1ms !important; }
   .glow .wordmark .name span::after { animation: none !important; } /* the logo's glow holds still, at full */
-  .js .ln > span, .js .case .s-item:not(.is-seen), .js .case .stream { translate: none; opacity: 1; }
+  .js:not(.moves) .ln > span, .js:not(.moves) .case .s-item:not(.is-seen), .js:not(.moves) .case .stream { translate: none; opacity: 1; }
 }
