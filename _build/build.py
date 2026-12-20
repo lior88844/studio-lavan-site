@@ -455,9 +455,7 @@ PROJECTS = [
         "film": "posters-in-motion.mp4",
         "description": "A series of concert posters for musicians and live performances, designed and then set in motion.",
         "reel": [
-            ("assets/img/posters-in-motion/poster.jpg", "Ayrie", "A pink concert poster: AYRIE in tall black letters above a photograph of the singer."),
-            ("assets/img/posters-in-motion/roni-eytan.jpg", "Roni Eytan", "A black poster reading Roni Eytan, June Tour, with tour dates in teal."),
-            ("assets/img/posters-in-motion/alon-near-quartet.jpg", "Alon Near’s Quartet", "A grey poster for Alon Near's Quartet with a double bass player."),
+            ("assets/img/posters-in-motion/poster.jpg", "Concert posters", "A pink concert poster: AYRIE in tall black letters above a photograph of the singer."),
         ],
         "stream": [
             ("film", "narrow", "", "assets/img/posters-in-motion/poster.jpg", "Posters in Motion, the full film.",
@@ -487,8 +485,6 @@ PROJECTS = [
         "description": "A capability demonstration for live-fire range clearance, showing how field robotics, thermal imaging, and mission software support a coordinated operation.",
         "reel": [
             ("assets/img/4m/poster.jpg", "Field robotics", "A robotic vehicle sweeping a field with a row of detector arms."),
-            ("assets/img/4m/thermal-drone.jpg", "Thermal imaging", "A drone over a field, with a thermal heat map laid over the ground."),
-            ("assets/img/4m/autonomo.jpg", "Mission software", "Mission software dividing a map into red, yellow and green sectors."),
         ],
         "stream": [
             ("film", "wide", "", "assets/img/4m/poster.jpg", "4M, the full film.",
@@ -518,8 +514,6 @@ PROJECTS = [
         "description": "A short client teaser created ahead of the reveal of an architecture studio’s new offices.",
         "reel": [
             ("assets/img/office-lights/poster.jpg", "Teaser", "An empty white office with a grid of square lights on the far wall, lit to form letters."),
-            ("assets/img/office-lights/first-lights.jpg", "First lights", "A few squares of the light grid glowing in the empty office."),
-            ("assets/img/office-lights/spelling.jpg", "The light grid", "The light grid in the empty office with a column of lit squares."),
         ],
         "stream": [
             ("film", "narrow", "", "assets/img/office-lights/poster.jpg", "Office Lights, the full teaser.",
@@ -549,8 +543,6 @@ PROJECTS = [
         "description": "A minimalist opening identity for an architecture studio, designed to reflect its precise visual language and restrained approach to form.",
         "reel": [
             ("assets/img/peretz-schloss/poster.jpg", "Opening identity", "A white line drawing of an office building on black, under the studio's wordmark."),
-            ("assets/img/peretz-schloss/mark.jpg", "The mark", "The studio's square mark, drawn in white lines on black."),
-            ("assets/img/peretz-schloss/houses.jpg", "Houses", "A white house shape turning on black, with the word Houses."),
         ],
         "stream": [
             ("film", "narrow", "", "assets/img/peretz-schloss/poster.jpg", "The Peretz Schloss opening identity, the full animation.",
@@ -579,8 +571,7 @@ PROJECTS = [
         "film": "adir-capital.mp4",
         "description": "A capability film for Adir Capital, combining operational footage and interface imagery to present a connected defence-technology ecosystem.",
         "reel": [
-            ("assets/img/adir-capital/poster.jpg", "Field systems", "A thermal-style view of a field camp and a vehicle, with interface rings."),
-            ("assets/img/adir-capital/forest.jpg", "Scale", "A small structure in a field at the edge of a forest, birds rising behind it."),
+            ("assets/img/adir-capital/poster.jpg", "The film", "A thermal-style view of a field camp and a vehicle, with interface rings."),
         ],
         "stream": [
             ("film", "wide", "", "assets/img/adir-capital/poster.jpg", "Adir Capital, the full film.",
@@ -610,8 +601,7 @@ PROJECTS = [
         "film": "european-vacation.mp4",
         "description": "An environment-led AI case study built around a playful European summer. The world was designed first; characters were then generated to match its colour, perspective, and graphic language.",
         "reel": [
-            ("assets/img/european-vacation/poster.jpg", "The balcony", "An illustrated couple dancing in a doorway that opens onto a sea balcony."),
-            ("assets/img/european-vacation/street.jpg", "The street", "An illustrated street of pink and yellow houses leading down to the sea."),
+            ("assets/img/european-vacation/poster.jpg", "The film", "An illustrated couple dancing in a doorway that opens onto a sea balcony."),
         ],
         "stream": [
             ("film", "narrow", "", "assets/img/european-vacation/poster.jpg", "European Vacation, the full film.",
