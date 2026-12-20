@@ -632,10 +632,7 @@ PROJECTS = [
         "film": "motion-studies.mp4",
         "description": "Five short motion pieces in one film: Cereal & Milk, a bagel that turns out to be a beagle, Shape / Circle, a promo built from colour and shape, and a study of a classic Casio watch.",
         "reel": [
-            ("assets/img/motion-studies/poster.jpg", "Cereal & Milk", "A hand-drawn milk carton pouring into an overflowing bowl of cereal."),
-            ("assets/img/motion-studies/beagle.jpg", "Bagel", "A beagle curled up like a bagel, with a leaf of lettuce on top, on pink."),
-            ("assets/img/motion-studies/promo.jpg", "Promo", "Large overlapping circles in yellow, blue, purple and red."),
-            ("assets/img/motion-studies/casio.jpg", "Casio", "A silver Casio digital watch under the Casio logo, on pale grey."),
+            ("assets/img/motion-studies/poster.jpg", "Five short pieces", "A hand-drawn milk carton pouring into an overflowing bowl of cereal."),
         ],
         "stream": [
             ("film", "narrow", "", "assets/img/motion-studies/poster.jpg", "Motion Studies, five short pieces in one film.",
