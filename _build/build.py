@@ -5,6 +5,7 @@ Folders starting with an underscore are not published by GitHub Pages.
 Image sizes are read with macOS `sips` (or ffprobe / ffmpeg where sips is missing, e.g. on Windows);
 small copies for the reel are made into assets/img/thumb/.
 """
+import hashlib
 import shutil
 import subprocess
 from functools import lru_cache
@@ -63,6 +64,12 @@ def film(root, rel, poster, label):
     w, h = size(poster)
     return (f'<video class="film" controls playsinline preload="none" poster="{root}{poster}" width="{w}" height="{h}" aria-label="{esc(label)}">'
             f'<source src="{root}{rel}" type="video/mp4"></video>')
+
+
+def asset(path):
+    """A css/js address that changes with the file, so a returning visitor never gets new pages with an old stylesheet."""
+    text = (SITE / path).read_bytes().replace(b"\r\n", b"\n")
+    return f"{path}?v={hashlib.md5(text).hexdigest()[:8]}"
 
 
 def save(path, text):
@@ -621,39 +628,38 @@ PROJECTS = [
         ],
     },
     {
-        "slug": "motion-studies",
+        "slug": "motion-graphics",
         "num": "12",
-        "name": "Motion Studies",
-        "short": "Motion Studies",
-        "category": "Motion Studies",
+        "name": "Motion Graphics",
+        "short": "Motion Graphics",
+        "category": "Motion Graphics",
         "services": "Motion design, Animation",
-        "meta": ["Motion Studies", "Motion design, animation", "Five short pieces in one film"],
-        "credit": "Independent studies. Casio: not affiliated with or commissioned by Casio.",
-        "film": "motion-studies.mp4",
-        "description": "Five short motion pieces in one film: Cereal & Milk, a bagel that turns out to be a beagle, Shape / Circle, a promo built from colour and shape, and a study of a classic Casio watch.",
+        "meta": ["Motion Graphics", "Motion design, animation", "Five short pieces in one film"],
+        "film": "motion-graphics.mp4",
+        "description": "Five short motion pieces in one film: Cereal & Milk, a bagel that turns out to be a beagle, Shape / Circle, a promo built from colour and shape, and a piece about a classic Casio watch.",
         "reel": [
-            ("assets/img/motion-studies/poster.jpg", "Five short pieces", "A hand-drawn milk carton pouring into an overflowing bowl of cereal."),
+            ("assets/img/motion-graphics/poster.jpg", "Five short pieces", "A hand-drawn milk carton pouring into an overflowing bowl of cereal."),
         ],
         "stream": [
-            ("film", "narrow", "", "assets/img/motion-studies/poster.jpg", "Motion Studies, five short pieces in one film.",
-             "The film", "Five short motion pieces in one film.", ["Cereal & Milk, a bagel, Shape / Circle, a promo and a study for Casio."]),
-            ("img", "narrow", "right", "assets/img/motion-studies/cereal.jpg", "Milk overflowing a bowl of cereal and running off the edge of a pink table.",
+            ("film", "narrow", "", "assets/img/motion-graphics/poster.jpg", "Motion Graphics, five short pieces in one film.",
+             "The film", "Five short motion pieces in one film.", ["Cereal & Milk, a bagel, Shape / Circle, a promo and a classic Casio watch."]),
+            ("img", "narrow", "right", "assets/img/motion-graphics/cereal.jpg", "Milk overflowing a bowl of cereal and running off the edge of a pink table.",
              "Cereal & Milk", "A breakfast ritual as a looping visual gag",
              ["Start with an ordinary action, then bend physics and timing until it becomes something strange, tactile, and satisfying."]),
-            ("img", "narrow", "", "assets/img/motion-studies/beagle.jpg", "A beagle curled up like a bagel, with a leaf of lettuce on top, on pink.",
+            ("img", "narrow", "", "assets/img/motion-graphics/beagle.jpg", "A beagle curled up like a bagel, with a leaf of lettuce on top, on pink.",
              "Bagel", "What makes the perfect bagel? A beagle.", []),
-            ("img", "narrow", "right", "assets/img/motion-studies/shape-circle.jpg", "Two soft blue circles joined by a stretching blue shape.",
+            ("img", "narrow", "right", "assets/img/motion-graphics/shape-circle.jpg", "Two soft blue circles joined by a stretching blue shape.",
              "Shape / Circle", "One form, shifting",
              ["Volume, softness, and transformation through a single shifting geometric form."]),
-            ("img", "narrow", "", "assets/img/motion-studies/promo.jpg", "Large overlapping circles in yellow, blue, purple and red.",
+            ("img", "narrow", "", "assets/img/motion-graphics/promo.jpg", "Large overlapping circles in yellow, blue, purple and red.",
              "Promo", "Colour and shape", []),
-            ("img", "narrow", "right", "assets/img/motion-studies/casio.jpg", "A silver Casio digital watch under the Casio logo, on pale grey.",
+            ("img", "narrow", "right", "assets/img/motion-graphics/casio.jpg", "A silver Casio digital watch under the Casio logo, on pale grey.",
              "Casio", "Restraint, like the watch",
-             ["Precise typography, quiet pacing, and transitions that reflect the functional design of the product. Independent motion study. Not affiliated with or commissioned by Casio."]),
+             ["Precise typography, quiet pacing, and transitions that reflect the functional design of the product."]),
         ],
         "credits": [
             ("Motion design and animation", "Studio Lavan"),
-            ("Note", "Independent motion studies. The Casio study is not affiliated with or commissioned by Casio."),
+            ("Note", "The Casio piece is not affiliated with or commissioned by Casio."),
         ],
     },
 ]
@@ -689,9 +695,9 @@ def head(root, title, description, body_class, extra_css=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">{extra}
-<link rel="stylesheet" href="{root}css/site.css">
+<link rel="stylesheet" href="{root}{asset('css/site.css')}">
 <script>(function(d){{d.classList.add('js');try{{if(!sessionStorage.getItem('lavan.seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('first')}}catch(e){{}}var q=new URLSearchParams(location.search).get('glow'),g=q!==null&&q!=='off'?String(Date.now()):null;try{{var s=sessionStorage;if(q==='off')s.removeItem('lavan-glow');else if(g&&!s.getItem('lavan-glow'))s.setItem('lavan-glow',g);g=s.getItem('lavan-glow')}}catch(e){{}}if(g){{d.classList.add('glow');d.style.setProperty('--glow-t',-((Date.now()-g)%6000)/1000+'s')}}addEventListener('pagereveal',function(e){{if(e.viewTransition)d.classList.add('vt')}})}})(document.documentElement)</script>
-<script src="{root}js/site.js" defer></script>{analytics}
+<script src="{root}{asset('js/site.js')}" defer></script>{analytics}
 </head>
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
@@ -759,6 +765,8 @@ def home():
 <div class="loader" aria-hidden="true"><img class="ld-pic" alt=""><span class="ld-name">Studio Lavan</span><span class="ld-count">000</span></div>
 <main id="main">
   <h1 class="sr-only">Studio Lavan: selected work</h1>
+  <div class="hero" data-hero-animation></div>
+  <script src="{asset('js/hero-animation.js')}" defer></script>
   <div class="reel" aria-label="Selected work. Scroll, drag or use the arrow keys.">{reel}
   </div>
   {marks()}
@@ -882,12 +890,12 @@ def case(i):
     cw, ch = size(p["stream"][0][3])
     cover_r = ch / cw * {"wide": 1, "mid": 0.8, "narrow": 0.58}[p["stream"][0][1]]   # the cover's height, as a share of the stream's width
     body = f"""{wordmark(root, small=True)}{chrome(root, "")}
+<a class="p-back" href="{root}"><span aria-hidden="true">←</span> Back to home</a>
 <main id="main" class="case-main">
   <aside class="panel">
     <h1 class="p-name">{ln(0, p["name"])}</h1>
     <div class="p-meta">{meta}</div>
     <div class="p-chapter" aria-live="polite">{cap(first_cap[5], first_cap[6], first_cap[7])[len('<div class="s-cap">'):-len('</div>')]}</div>
-    <a class="p-back" href="{root}">Back</a>
     <span class="p-count" aria-hidden="true"></span>
   </aside>
   {marks()}
@@ -903,8 +911,27 @@ def case(i):
     save(out, head(root, f"{p['name']} — Studio Lavan", p["description"], "case", p.get("fonts_css", "")) + body)
 
 
+def moved(old, new):
+    """An address that was live before: send its visitors to the new one."""
+    out = SITE / "work" / old / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    save(out, f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studio Lavan</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://lavan.studio/work/{new}/">
+<meta http-equiv="refresh" content="0; url=../{new}/">
+</head>
+<body><a href="../{new}/">This page has moved</a></body>
+</html>
+""")
+
+
 home()
 about()
+moved("motion-studies", "motion-graphics")
 for i in range(len(PROJECTS)):
     case(i)
 print("built:", ["index.html", "about/index.html"] + [f"work/{p['slug']}/index.html" for p in PROJECTS])

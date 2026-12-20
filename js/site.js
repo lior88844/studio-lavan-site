@@ -106,6 +106,11 @@
     document.querySelectorAll('.is-going').forEach((x) => x.classList.remove('is-going'));
   });
 
+  /* home: the drawn loop at the top always runs, also where the system asks for less motion (a studio decision).
+     It still rests while the tab is in the background. */
+  const hero = document.querySelector('.hero');
+  if (hero) document.addEventListener('DOMContentLoaded', () => { if (hero.heroAnimation) hero.heroAnimation.play(); });
+
   /* ---------------- home: the reel ---------------- */
   const reel = document.querySelector('.reel');
   if (!reel) requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('is-ready')));

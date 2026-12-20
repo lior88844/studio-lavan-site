@@ -113,7 +113,7 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 .is-h .row .r-num { right: auto; left: 50.4%; }
 
 /* grid: everything at once, still waiting in white until you point at it */
-.grid-view { display: none; position: fixed; inset: clamp(120px, 14vh, 150px) 0 calc(var(--m) * 4) 0; overflow-y: auto; z-index: 5; }
+.grid-view { display: none; position: fixed; inset: max(clamp(120px, 14vh, 150px), var(--hero-h) + 16px) 0 calc(var(--m) * 4) 0; overflow-y: auto; z-index: 5; }
 .grid-view ol { width: min(1100px, 82vw); margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 44px 26px; align-items: end; padding-bottom: 40px; }
 .grid-view a { display: block; }
 .grid-view img { width: auto; max-width: 100%; max-height: clamp(150px, 26vh, 250px); filter: grayscale(1) contrast(0.92) brightness(1.04); opacity: 0.4; transition: filter 500ms ease, opacity 500ms ease; }
@@ -154,6 +154,16 @@ html:not(.js) .grid-view { display: block; }
 .js .home .list, .js .home .row, .js .home .chrome, .js .home .blurb, .js .home .views, .js .home .legal, .js .home .now { opacity: 0; transition: opacity 800ms ease 700ms; }
 .js .home.is-ready .list, .js .home.is-ready .row, .js .home.is-ready .chrome, .js .home.is-ready .blurb, .js .home.is-ready .views, .js .home.is-ready .legal, .js .home.is-ready .now { opacity: 1; }
 
+/* the drawn loop, top centre. It fits between the top of the page and the picture in the marks (whose size site.js
+   sets from the window), and between the wordmark and the menu. The reel passes underneath it. */
+.home { --hero-h: min(36svh - 34px, 50svh - 127px, 46vw * 9 / 16); }
+.hero { position: fixed; z-index: 9; top: 0; left: 50%; transform: translateX(-50%);
+  height: var(--hero-h); aspect-ratio: 16 / 9; background: #fff; pointer-events: none; }
+html:not(.js) .hero { display: none; }
+.js .home .hero { opacity: 0; transition: opacity 800ms ease 500ms; }
+.js .home.is-ready .hero { opacity: 1; }
+.js .home.is-ready.is-leaving .hero { opacity: 0; transition: opacity 320ms ease; }
+
 /* lines rise out of a mask */
 .ln { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
 .ln > span { display: block; }
@@ -167,7 +177,8 @@ html:not(.js) .grid-view { display: block; }
 .js .case .s-item { transition: opacity 900ms ease, translate 1100ms var(--ease); }
 .js .case .s-item:not(.is-seen) { opacity: 0; translate: 0 70px; }
 .js .case .p-chapter { opacity: 0; translate: 0 1em; transition: opacity 700ms ease 750ms, translate 1000ms var(--ease) 750ms; }
-.js .case .p-back, .js .case .p-count { opacity: 0; transition: opacity 700ms ease 1000ms; }
+.js .case .p-back { opacity: 0; transition: opacity 500ms ease 200ms; }
+.js .case .p-count { opacity: 0; transition: opacity 700ms ease 1000ms; }
 .js .case.is-ready .p-chapter, .js .case.is-ready .p-back, .js .case.is-ready .p-count { opacity: 1; translate: 0 0; }
 .case .marks { --fw: 40px; --fh: 40px; }
 
@@ -180,7 +191,7 @@ html:not(.js) .grid-view { display: block; }
 .js .home.is-ready.is-leaving .blurb, .js .home.is-ready.is-leaving .views, .js .home.is-ready.is-leaving .legal, .js .home.is-ready.is-leaving .now,
 .js .home.is-ready.is-leaving .grid-view li:not(:has(.is-going)) { opacity: 0; transition: opacity 320ms ease; }
 .home.is-leaving .marks { --mark-gap: 5px; }
-.case.is-leaving .panel, .case.is-leaving .marks, .case.is-leaving .stream > :not(.is-going):not(:has(.is-going)),
+.case.is-leaving .panel, .js .case.is-ready.is-leaving .p-back, .case.is-leaving .marks, .case.is-leaving .stream > :not(.is-going):not(:has(.is-going)),
 .about.is-leaving .about-page > :not(:has(.is-going)) { opacity: 0; transition: opacity 300ms ease; }
 
 /* page to page (browsers with cross-document view transitions): the wordmark shrinks or grows into place,
@@ -222,8 +233,9 @@ html:not(.js) .grid-view { display: block; }
 .p-chapter strong, .s-cap strong { display: block; font-weight: 500; margin-bottom: 0.6em; }
 .p-chapter p + p, .s-cap p + p { margin-top: 0.6em; }
 .p-readout { margin-top: 1.1em; min-height: 2.5em; font-variant-numeric: tabular-nums; }
-.panel .p-back { position: absolute; left: var(--m); bottom: var(--m); color: var(--mute); text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-.panel .p-back:hover { color: inherit; }
+.p-back { position: fixed; left: var(--m); top: calc(var(--m) + 34px); z-index: 20; padding: 6px 0; font-size: 16px; font-weight: 500; line-height: 1.2;
+  color: #fff; mix-blend-mode: difference; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.p-back:hover { text-decoration-thickness: 2px; }
 .panel .p-count { position: absolute; left: calc(var(--col-b) * 2); bottom: var(--m); color: var(--mute); font-variant-numeric: tabular-nums; }
 
 /* the first picture opens centred in the screen, inside the marks */
@@ -303,7 +315,9 @@ html:not(.js) .grid-view { display: block; }
   .home::after { bottom: 0; height: calc(var(--m) * 3.4 + 4.4em); }
   .is-grid.home::before, .is-grid.home::after { display: none; }
   .now a { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-  .grid-view { inset: 96px 0 calc(var(--m) * 4) 0; }
+  .home { --hero-h: min(50svh - 205px, 92vw * 9 / 16); }
+  .hero { top: 62px; }
+  .grid-view { inset: calc(var(--hero-h) + 76px) 0 calc(var(--m) * 4) 0; }
   .grid-view ol { grid-template-columns: repeat(2, minmax(0, 1fr)); width: auto; margin: 0 var(--m); gap: 28px 12px; }
   .about-copy { width: auto; padding-top: 96px; }
   .about-cols { grid-template-columns: 1fr; row-gap: 1.5rem; }
@@ -312,10 +326,10 @@ html:not(.js) .grid-view { display: block; }
   .case .wordmark.small .name { font-size: 20px; }
   .case .wordmark { color: #fff; mix-blend-mode: difference; view-transition-name: none; }
   .loader .ld-count, .loader .ld-name { top: auto; bottom: calc(var(--m) * 3.4); transform: none; }
-  .panel { position: static; width: auto; padding: 84px var(--m) 32px; display: grid; gap: 1rem; }
-  .panel .p-name, .panel .p-meta, .panel .p-chapter, .panel .p-back, .panel .p-count { position: static; transform: none; width: auto; left: auto; }
+  .panel { position: static; width: auto; padding: 104px var(--m) 32px; display: grid; gap: 1rem; }
+  .panel .p-name, .panel .p-meta, .panel .p-chapter, .panel .p-count { position: static; transform: none; width: auto; left: auto; }
   .panel .p-name { font-size: 26px; letter-spacing: -0.03em; line-height: 1.05; }
-  .panel .p-chapter, .panel .p-count, .panel .p-back { display: none; }
+  .panel .p-chapter, .panel .p-count { display: none; }
   .case .marks { display: none; }
   .stream { margin: 0; padding: 0 var(--m) 80px; gap: 56px; }
   .s-mid, .s-narrow { width: 100%; }
