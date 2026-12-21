@@ -96,13 +96,19 @@ body.home { --logo: clamp(40px, 3.6vw, 56px); --bar: calc(var(--m) * 1.2 + var(-
 body.about, body.contact-page, body.case { --bar: calc(var(--m) * 2 + 22px); }
 :is(body.home, body.about, body.contact-page, body.case)::before { content: ""; position: fixed; z-index: 19; inset: 0 0 auto; height: var(--bar); background: var(--flood, var(--paper)); pointer-events: none; transition: background-color 700ms var(--ease-io); }
 .home .wordmark .name { font-size: var(--logo); }
-.home h1 { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(38px, 4.8vw, 76px); line-height: 1.06; text-wrap: balance; }
+.home h1 { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(44px, min(5.9vw, 10svh), 118px); line-height: 1.04; text-wrap: balance; }   /* the biggest words on the page */
 
 /* the drawing takes a little under half the height of the window, so the work already shows below it */
 .people { padding: calc(var(--m) * 2 + 44px) var(--m) 0; text-align: center; }
-.people .hero { width: min(100%, 46svh * 16 / 9); min-width: min(100%, 440px); margin: 0 auto; }
-.people-text { padding-top: clamp(20px, 3.4vh, 36px); }
-.people-text p { max-width: 34em; margin: 1.1em auto 0; text-wrap: balance; }
+.people .hero { width: min(100%, 50svh * 16 / 9); min-width: min(100%, 440px); margin: 0 auto; }
+.people-text { padding-top: clamp(14px, 2.4vh, 28px); }
+.people-text p { max-width: 40em; margin: 0.7em auto 0; font-size: clamp(17px, 0.8rem + 0.5vw, 23px); line-height: 1.4; text-wrap: balance; }
+/* the button Arnon carries in the film */
+.big-button { display: inline-block; margin-top: clamp(16px, 2.6vh, 28px); padding: 1.05em 1.9em; border-radius: 99px; background: var(--ink); color: var(--paper); font: 700 15px/1 Arial, Helvetica, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: scale 260ms var(--ease), rotate 260ms var(--ease); }
+.big-button:is(:hover, :focus-visible) { scale: 1.06; rotate: -2deg; }
+.big-button:active { scale: 0.96; rotate: 0deg; }
+#what-we-do { padding-top: clamp(48px, 7.5vh, 84px); }   /* its title shows at the bottom of the first screen */
+#work-title { scroll-margin-top: calc(var(--bar) + 68px); }   /* 44px of it is the rise */
 /* the drawn scenes: width sets the size, and the shape is held so the page doesn't jump while they load */
 [data-hero-animation] { width: 100%; aspect-ratio: 16 / 9; }
 [data-scene="desk"] { width: 274px; aspect-ratio: 474 / 246; }
@@ -147,7 +153,7 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
    What we do, who we worked with, the work in two columns, why us. Each part opens with a handwritten title. */
 .part, .with { padding-top: clamp(110px, 20vh, 220px); }
 .part { max-width: 1480px; margin: 0 auto; padding-inline: var(--m); }
-.part-title { text-align: center; font-family: var(--hand); font-weight: 400; font-size: clamp(44px, 6.2vw, 104px); line-height: 1.04; }
+.part-title { text-align: center; font-family: var(--hand); font-weight: 400; font-size: clamp(38px, 4.2vw, 76px); line-height: 1.04; }
 .part-text { max-width: 34em; margin: 1.2em auto 0; text-align: center; font-size: clamp(17px, 0.95rem + 0.5vw, 23px); line-height: 1.4; text-wrap: pretty; }
 .part [id], .part[id] { scroll-margin-top: calc(var(--bar) + 16px); }
 
@@ -226,7 +232,7 @@ a:is(:hover, :focus-visible) > .do-go .arrow { rotate: 45deg; }
 .contact .legal { grid-column: 1 / -1; padding-top: var(--gap); text-align: right; color: #6b6b6b; }
 
 @media (max-width: 1000px) {   /* tablets: the menu takes the room it needs */
-  .home h1 { font-size: clamp(38px, 5.6vw, 60px); }
+  .home h1 { font-size: clamp(44px, min(8vw, 10svh), 84px); }
 }
 
 /* ---------- motion ---------- */
@@ -392,7 +398,7 @@ html:not(.js) .person { display: none; }
   body:is(.home, .about, .contact-page, .case) { --bar: 80px; }
   .people { padding-top: 96px; }
   .people .hero { width: 100vw; margin: 0 calc(var(--m) * -1); }
-  .home h1 { font-size: clamp(38px, 11.4vw, 60px); }
+  .home h1 { font-size: clamp(42px, 13vw, 68px); }
   .w-item { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 22px; }
   .w-item + .w-item { margin-top: 120px; }
   .w-name { width: 100%; padding: 0; font-size: 13vw; }
@@ -401,7 +407,7 @@ html:not(.js) .person { display: none; }
   .moves .w-lead .w-pic { --dx: 0px; }   /* it already fills the width */
   .w-side { display: contents; }
   .w-side .w-pic, .w-side .w-pic:nth-child(2) { width: calc(var(--w) * 2.5vw); margin: 0; }
-  .part-title { font-size: clamp(36px, 11vw, 60px); padding-inline: 12px; }
+  .part-title { font-size: clamp(32px, 9.6vw, 52px); padding-inline: 12px; }
   .dos { grid-template-columns: 1fr; }
   .do-art { width: min(82%, 290px); }
   .with li { width: 50%; }

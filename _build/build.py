@@ -662,7 +662,7 @@ MAKE = ["Web design & development", "AI visual creative", "UX & UI", "Motion des
 
 # The homepage: the people on a white page, then the work.
 HOME_WHITE = "Every project starts on a white page."
-HOME_INTRO = "Studio Lavan is Lior and Arnon. We make websites, interfaces, AI visuals and motion for festivals, venues, cafés and musicians."
+HOME_INTRO = "We’re Lior and Arnon. We design and build websites, AI visuals and motion."
 # The work, in order. Each project's first picture stands in the middle under its name; its others stand small at its sides.
 HOME_ORDER = ["tel-aviv-jazz", "raanana-jazz", "motion-design", "asaro", "gig-posters",
               "4m", "musician-websites", "adir-capital", "peretz-schloss"]
@@ -815,10 +815,11 @@ def home():
     <div class="people-text">
       <h1>{HOME_WHITE}</h1>
       <p>{HOME_INTRO}</p>
+      <a class="big-button" href="#work-title" data-umami-event="See the work">See the work</a>
     </div>
   </section>
   <section class="part" id="what-we-do" aria-labelledby="do-title">
-    <h2 class="part-title rise" id="do-title">What we do</h2>
+    <h2 class="part-title" id="do-title">What we do</h2>
     <p class="part-text rise">{ABOUT[1]}</p>
     <ol class="dos">{services}
     </ol>

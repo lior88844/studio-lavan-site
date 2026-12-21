@@ -190,6 +190,12 @@
       const middle = new IntersectionObserver((es) => es.forEach((en) => light(en.target, en.isIntersecting)), { rootMargin: '-50% 0px -50% 0px' });
       boxes.forEach((box) => middle.observe(box));
     }
+    document.querySelector('.big-button').addEventListener('click', (e) => {   /* glide down to the work */
+      const to = document.getElementById('work-title');
+      e.preventDefault();
+      to.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      to.tabIndex = -1; to.focus({ preventScroll: true });
+    });
     if (!('IntersectionObserver' in window)) rise.forEach((el) => el.classList.add('is-seen'));
     else {
       const io = new IntersectionObserver((es) => es.forEach((en) => {
