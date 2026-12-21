@@ -486,86 +486,8 @@ PROJECTS = [
             ("For", "Amit Friedman, Alon Near and Gil Livni"),
         ],
     },
-    {
-        "slug": "apps",
-        "num": "06",
-        "name": "FairTips & Pact",
-        "short": "FairTips & Pact",
-        "category": "Product, Mobile",
-        "services": "App design, Interface design",
-        "meta": ["Product, Mobile", "App design, Interface, Front end", "Restaurant teams, and two people keeping each other going"],
-        "description": "Two phone apps we designed and built: FairTips splits a shift's tips by the hours each person worked, and Pact keeps two people going, one day at a time.",
-        "reel": [
-            ("assets/img/apps/apps-screens.jpg", "Four screens", "Four phone screens side by side: the FairTips start screen and its tip split, then Pact's Today and History."),
-            ("assets/img/apps/fairtips-split.jpg", "Tip distribution", "FairTips: $500 split between Dan, Ben and Leah by their hours, with a pie chart in sage and sand."),
-            ("assets/img/apps/pact-today.jpg", "Today", "Pact's Today screen: a toggle between the two partners, a mood to choose and five things to do."),
-        ],
-        "stream": [
-            ("img", "wide", "", "assets/img/apps/apps-screens.jpg", "Four phone screens side by side on warm grey: FairTips, Take Care Of Your Staff, and its tip distribution; Pact's Today and History.",
-             "The idea", "One question, asked every day",
-             ["Each app answers something people ask daily. FairTips: how much does everyone get tonight? Pact: did we both do what we said we would?",
-              "We designed the flow and the screens, then built them."]),
-            ("range", "wide", "", [
-                ("assets/img/apps/fairtips-start.jpg", "Start", "The FairTips start screen: the name and Take Care Of Your Staff above a smiling waitress in an apron, and a button, Enter New Shift."),
-                ("assets/img/apps/fairtips-total.jpg", "Shift's done", "Shift's done! How much did we make this time? One box for the total, and a next button."),
-                ("assets/img/apps/fairtips-split.jpg", "Tip distribution", "The total of $500 split by hours: Dan and Leah $205.88 each for seven hours, Ben $88.24 for three, with a pie chart."),
-             ], "", "FairTips", "Tips, split by the hour",
-             ["At the end of a shift a team wants to split the tips by the hours each person worked, not just evenly, and usually with everyone watching. So the app asks one thing at a time: how much came in, who worked and for how long. Then it shows each share, in money and as a chart.",
-              "Sand and sage, with a warm photograph on the first screen: Take Care Of Your Staff."]),
-            ("facts", "wide", "", [("$500", "in tips at the end of the shift"), ("17", "hours between three people"),
-                                   ("$205.88", "each, for seven hours"), ("$88.24", "for three hours")], "",
-             "FairTips", "One shift, worked out", ["The example in the screens above, shared by the hour."]),
-            ("range", "wide", "", [
-                ("assets/img/apps/fairtips-add-worker.jpg", "Add a worker", "Add Worker: a name, the hours worked, and the team so far, Dan, Ben and Leah."),
-                ("assets/img/apps/fairtips-new-shift.jpg", "New shift, on one screen", "New Shift on a single screen: $480 in tips, Maya eight hours and Omer four, a split bar in sage and orange, $320 and $160, and Save Shift."),
-             ], "", "FairTips", "From three screens to one",
-             ["In the first version each step has a screen of its own. The newer New Shift screen holds it all: the total, the team and the split. $480 between Maya, eight hours, and Omer, four, comes to $320 and $160."]),
-            ("range", "wide", "", [
-                ("assets/img/apps/pact-today.jpg", "Today", "Pact's Today screen: the date, a toggle between the two partners, How are you today? with Focused, Driven, Calm and Low energy, and five things to do."),
-                ("assets/img/apps/pact-history.jpg", "History", "History: average completion, 17%, and a list of recent days, each with its score out of five."),
-             ], "", "Pact", "Two people, one day at a time",
-             ["Pact is for two people who keep each other going. Each day you choose how you feel, set five things to do and tick them off; your partner's day is one tap away. History keeps the record.",
-              "Soft cream and blue, rounded cards, and a floating bar at the bottom for Today, History and Settings."]),
-        ],
-        "palette": [],
-        "fonts_css": "",
-        "faces": [],
-        "credits": [
-            ("Design and build", "Studio Lavan"),
-            ("Apps", "FairTips and Pact"),
-        ],
-    },
     # --- Films. Copy follows Arnon's PORTFOLIO_CONTENT_HANDOFF.md; keep roles and disclaimers as recorded there.
     # The films live in assets/film/, so this site does not depend on any other site.
-    {
-        "slug": "posters-in-motion",
-        "num": "07",
-        "name": "Posters in Motion",
-        "short": "Posters in Motion",
-        "category": "Music, Culture",
-        "services": "Posters, Motion",
-        "meta": ["Music, Culture", "Poster design, Motion design, Animation", "Concert posters for musicians and live performances"],
-        "film": "posters-in-motion.mp4",
-        "description": "A series of concert posters for musicians and live performances, designed and then set in motion.",
-        "reel": [
-            ("assets/img/posters-in-motion/poster.jpg", "Concert posters", "A pink concert poster: AYRIE in tall black letters above a photograph of the singer."),
-        ],
-        "stream": [
-            ("film", "narrow", "", "assets/img/posters-in-motion/poster.jpg", "Posters in Motion, the full film.",
-             "The film", "Concert posters for musicians and live performances, designed and then set in motion.", []),
-            ("img", "narrow", "right", "assets/img/posters-in-motion/roni-eytan.jpg", "A black poster reading Roni Eytan, June Tour, with a list of tour dates in teal.",
-             "Approach", "A rhythm for every artist",
-             ["Keep the character of each poster while finding a distinct rhythm, reveal, and motion language for every artist."]),
-            ("img", "narrow", "", "assets/img/posters-in-motion/alon-near-trio.jpg", "A black poster with a bass player in shadow and Alon Near Trio in yellow letters.",
-             "Frames", "Alon Near Trio", []),
-            ("img", "narrow", "right", "assets/img/posters-in-motion/alon-near-quartet.jpg", "A grey poster for Alon Near's Quartet: the line-up in script and a double bass player below.",
-             "Frames", "Alon Near’s Quartet", []),
-        ],
-        "credits": [
-            ("Poster design, motion design and animation", "Studio Lavan"),
-            ("For", "Ayrie, Roni Eytan, Alon Near"),
-        ],
-    },
     {
         "slug": "4m",
         "num": "08",
@@ -593,35 +515,6 @@ PROJECTS = [
         "credits": [
             ("Motion design, UI animation and video editing", "Studio Lavan"),
             ("Client", "4M"),
-        ],
-    },
-    {
-        "slug": "office-lights",
-        "num": "09",
-        "name": "Office Lights — New Studio Teaser",
-        "short": "Office Lights",
-        "category": "Architectural Teaser",
-        "services": "Motion design, Editing",
-        "meta": ["Architectural Teaser", "Motion design, editing, compositing", "For an architecture studio’s new offices"],
-        "film": "office-lights.mp4",
-        "description": "A short client teaser created ahead of the reveal of an architecture studio’s new offices.",
-        "reel": [
-            ("assets/img/office-lights/poster.jpg", "Teaser", "An empty white office with a grid of square lights on the far wall, lit to form letters."),
-        ],
-        "stream": [
-            ("film", "narrow", "", "assets/img/office-lights/poster.jpg", "Office Lights, the full teaser.",
-             "The teaser", "A short client teaser created ahead of the reveal of an architecture studio’s new offices.", []),
-            ("img", "narrow", "right", "assets/img/office-lights/first-lights.jpg", "A few squares of the light grid glowing in the empty office.",
-             "Approach", "The architecture as the visual system",
-             ["Use a controlled lighting sequence to reveal the space without showing everything at once, turning the architecture itself into the visual system."]),
-            ("img", "narrow", "", "assets/img/office-lights/spelling.jpg", "The light grid with a column of lit squares forming a letter.",
-             "Frames", "The light grid", []),
-            ("img", "narrow", "right", "assets/img/office-lights/soon.jpg", "The light grid with most of its squares lit to form letters.",
-             "Frames", "Lit", []),
-        ],
-        "credits": [
-            ("Motion design, editing and compositing", "Studio Lavan"),
-            ("Client", "An architecture studio"),
         ],
     },
     {
@@ -683,66 +576,55 @@ PROJECTS = [
         ],
     },
     {
-        "slug": "european-vacation",
-        "num": "12",
-        "name": "European Vacation",
-        "short": "European Vacation",
-        "category": "AI Environment Study",
-        "services": "Generative AI, Art direction",
-        "meta": ["AI Environment Study", "Art direction, environment design, generative AI, compositing", "Independent case study"],
-        "credit": "Independent case study exploring environment-led AI character integration.",
-        "film": "european-vacation.mp4",
-        "description": "An environment-led AI case study built around a playful European summer. The world was designed first; characters were then generated to match its colour, perspective, and graphic language.",
-        "reel": [
-            ("assets/img/european-vacation/poster.jpg", "The film", "An illustrated couple dancing in a doorway that opens onto a sea balcony."),
-        ],
-        "stream": [
-            ("film", "narrow", "", "assets/img/european-vacation/poster.jpg", "European Vacation, the full film.",
-             "The film", "An environment-led AI case study built around a playful European summer. The world was designed first; characters were then generated to match its colour, perspective, and graphic language.", []),
-            ("img", "narrow", "right", "assets/img/european-vacation/street.jpg", "An illustrated street of pink and yellow houses leading down to the sea.",
-             "Approach", "The environment is the source of truth",
-             ["Treat the environment as the source of truth, then match character design, lighting, perspective, and movement so every figure integrates seamlessly into the world."]),
-            ("img", "narrow", "", "assets/img/european-vacation/airplane.jpg", "An illustrated plane flying between clouds on a turquoise sky.",
-             "Frames", "Getting there", []),
-        ],
-        "credits": [
-            ("Art direction, environment design, generative AI and compositing", "Studio Lavan"),
-            ("Note", "Independent case study exploring environment-led AI character integration."),
-        ],
-    },
-    {
-        "slug": "motion-graphics",
-        "num": "13",
-        "name": "Motion Graphics",
-        "short": "Motion Graphics",
-        "category": "Motion Graphics",
-        "services": "Motion design, Animation",
-        "meta": ["Motion Graphics", "Motion design, animation", "Five short pieces in one film"],
+        "slug": "motion-design",
+        "num": "09",
+        "name": "Motion Design",
+        "short": "Motion Design",
+        "category": "Motion Design",
+        "services": "Motion design, Animation, Editing",
+        "meta": ["Motion Design", "Motion design, animation, editing, generative AI", "Four films: short pieces, concert posters, a teaser and an AI study"],
         "film": "motion-graphics.mp4",
-        "description": "Five short motion pieces in one film: Cereal & Milk, a bagel that turns out to be a beagle, Shape / Circle, a promo built from colour and shape, and a piece about a classic Casio watch.",
+        "description": "Our motion work in one place: five short pieces, concert posters set in motion, a teaser for an architecture studio's new offices, and an AI study of a European summer.",
         "reel": [
             ("assets/img/motion-graphics/poster.jpg", "Five short pieces", "A hand-drawn milk carton pouring into an overflowing bowl of cereal."),
         ],
         "stream": [
             ("film", "narrow", "", "assets/img/motion-graphics/poster.jpg", "Motion Graphics, five short pieces in one film.",
-             "The film", "Five short motion pieces in one film.", ["Cereal & Milk, a bagel, Shape / Circle, a promo and a classic Casio watch."]),
-            ("img", "narrow", "right", "assets/img/motion-graphics/cereal.jpg", "Milk overflowing a bowl of cereal and running off the edge of a pink table.",
-             "Cereal & Milk", "A breakfast ritual as a looping visual gag",
-             ["Start with an ordinary action, then bend physics and timing until it becomes something strange, tactile, and satisfying."]),
-            ("img", "narrow", "", "assets/img/motion-graphics/beagle.jpg", "A beagle curled up like a bagel, with a leaf of lettuce on top, on pink.",
-             "Bagel", "What makes the perfect bagel? A beagle.", []),
-            ("img", "narrow", "right", "assets/img/motion-graphics/shape-circle.jpg", "Two soft blue circles joined by a stretching blue shape.",
-             "Shape / Circle", "One form, shifting",
-             ["Volume, softness, and transformation through a single shifting geometric form."]),
-            ("img", "narrow", "", "assets/img/motion-graphics/promo.jpg", "Large overlapping circles in yellow, blue, purple and red.",
-             "Promo", "Colour and shape", []),
-            ("img", "narrow", "right", "assets/img/motion-graphics/casio.jpg", "A silver Casio digital watch under the Casio logo, on pale grey.",
-             "Casio", "Restraint, like the watch",
-             ["Precise typography, quiet pacing, and transitions that reflect the functional design of the product."]),
+             "The film", "Five short motion pieces in one film.", ["Five short pieces in one film: Cereal & Milk, a bagel, Shape / Circle, a promo and a classic Casio watch. Below it, three more films."]),
+            ("row", "wide", "", [
+                ("assets/img/motion-graphics/cereal.jpg", "Cereal & Milk", "Milk overflowing a bowl of cereal and running off the edge of a pink table."),
+                ("assets/img/motion-graphics/beagle.jpg", "Bagel", "A beagle curled up like a bagel, with a leaf of lettuce on top, on pink."),
+                ("assets/img/motion-graphics/shape-circle.jpg", "Shape / Circle", "Two soft blue circles joined by a stretching blue shape."),
+                ("assets/img/motion-graphics/promo.jpg", "Promo", "Large overlapping circles in yellow, blue, purple and red."),
+                ("assets/img/motion-graphics/casio.jpg", "Casio", "A silver Casio digital watch under the Casio logo, on pale grey."),
+             ], "", "Short pieces", "What makes the perfect bagel? A beagle.",
+             ["Start with something ordinary, then bend physics and timing until it becomes strange and satisfying."]),
+            ("film", "narrow", "", "assets/img/posters-in-motion/poster.jpg", "Posters in Motion, the full film.",
+             "Posters in Motion", "Posters in Motion", ["Concert posters for musicians and live performances, designed and then set in motion. Every artist gets a rhythm of their own."], "posters-in-motion.mp4"),
+            ("row", "wide", "", [
+                ("assets/img/posters-in-motion/roni-eytan.jpg", "Roni Eytan", "A black poster reading Roni Eytan, June Tour, with a list of tour dates in teal."),
+                ("assets/img/posters-in-motion/alon-near-trio.jpg", "Alon Near Trio", "A black poster with a bass player in shadow and Alon Near Trio in yellow letters."),
+                ("assets/img/posters-in-motion/alon-near-quartet.jpg", "Alon Near’s Quartet", "A grey poster for Alon Near's Quartet: the line-up in script and a double bass player below."),
+             ], "", "Frames", "", []),
+            ("film", "narrow", "", "assets/img/office-lights/poster.jpg", "Office Lights, the full teaser.",
+             "Office Lights", "Office Lights", ["A teaser ahead of the reveal of an architecture studio’s new offices. The lights come on one by one, so the space is hinted at and never fully shown."], "office-lights.mp4"),
+            ("row", "wide", "", [
+                ("assets/img/office-lights/first-lights.jpg", "First lights", "A few squares of the light grid glowing in the empty office."),
+                ("assets/img/office-lights/spelling.jpg", "Spelling", "The light grid with a column of lit squares forming a letter."),
+                ("assets/img/office-lights/soon.jpg", "Soon", "The light grid with most of its squares lit to form letters."),
+             ], "", "Frames", "", []),
+            ("film", "narrow", "", "assets/img/european-vacation/poster.jpg", "European Vacation, the full film.",
+             "European Vacation", "European Vacation", ["An independent AI study of a playful European summer. The world was designed first; the characters were then generated to match its colour, light and perspective."], "european-vacation.mp4"),
+            ("row", "wide", "", [
+                ("assets/img/european-vacation/street.jpg", "The street", "An illustrated street of pink and yellow houses leading down to the sea."),
+                ("assets/img/european-vacation/airplane.jpg", "Getting there", "An illustrated plane flying between clouds on a turquoise sky."),
+             ], "", "Frames", "", []),
         ],
         "credits": [
-            ("Motion design and animation", "Studio Lavan"),
-            ("Note", "The Casio piece is not affiliated with or commissioned by Casio."),
+            ("Motion design, animation, editing and art direction", "Studio Lavan"),
+            ("Posters in Motion, for", "Ayrie, Roni Eytan, Alon Near"),
+            ("Office Lights, for", "An architecture studio"),
+            ("Note", "European Vacation is an independent study. The Casio piece is not affiliated with or commissioned by Casio."),
         ],
     },
 ]
@@ -762,15 +644,12 @@ TALK = {
         3: ("L", "Four tries before the final."), 4: ("A", "Same bird, four colours."), 7: ("L", "A whole tour on one poster."), 10: ("A", "And a tall one for your phone.")},
     "musician-websites": {"open": ("Three players.", "Three voices."),
         1: ("A", "A saxophonist, so there's a saxophone in the logo."), 2: ("L", "This one is thin, black and white."), 3: ("A", "And this one is warm.")},
-    "apps": {"open": ("How much does everyone get tonight?", "Did we both do what we said we would?"),
-        1: ("A", "Tips, split by the hours you worked."), 3: ("L", "Three screens became one."), 4: ("L", "Pact is for two. One day at a time.")},
-    "posters-in-motion": {"open": ("First we design the poster.", "Then we make it move."), 1: ("L", "Every artist gets their own rhythm.")},
     "4m": {"open": ("Robotics, thermal imaging, software.", "One film to explain it."), 1: ("A", "The interface tells part of the story.")},
-    "office-lights": {"open": ("We couldn't show the offices yet.", "So we showed the lights."), 1: ("A", "The architecture does the work.")},
     "peretz-schloss": {"open": ("An opening for an architecture studio.", "Calm, exact, nothing extra."), 1: ("L", "The empty space counts too.")},
     "adir-capital": {"open": ("Field footage and interfaces.", "One connected story."), 1: ("L", "Cinematic, and you can still follow it.")},
-    "european-vacation": {"open": ("We designed the world first.", "Then the people moved in."), 1: ("L", "Same light, same colours, same perspective.")},
-    "motion-graphics": {"open": ("Five short pieces in one film.", "One of them is a beagle."), 1: ("A", "Breakfast, on a loop."), 5: ("L", "A quiet watch gets a quiet film.")},
+    "motion-design": {"open": ("Things that hold still make me nervous.", "So we made them move."),
+        2: ("L", "First we design the poster. Then we make it move."), 4: ("A", "We couldn't show the offices yet. So we showed the lights."),
+        6: ("L", "We designed the world first. Then the people moved in.")},
 }
 
 ABOUT = [
@@ -785,26 +664,26 @@ MAKE = ["Web design & development", "AI visual creative", "UX & UI", "Motion des
 HOME_WHITE = "Every project starts on a white page."
 HOME_INTRO = "Studio Lavan is Lior and Arnon. We make websites, interfaces, AI visuals and motion for festivals, venues, cafés and musicians."
 # The work, in order. Each project's first picture stands in the middle under its name; its others stand small at its sides.
-HOME_ORDER = ["tel-aviv-jazz", "posters-in-motion", "raanana-jazz", "motion-graphics", "asaro", "european-vacation",
-              "gig-posters", "4m", "musician-websites", "office-lights", "adir-capital", "apps", "peretz-schloss"]
+HOME_ORDER = ["tel-aviv-jazz", "raanana-jazz", "motion-design", "asaro", "gig-posters",
+              "4m", "musician-websites", "adir-capital", "peretz-schloss"]
 
 # The homepage's drawn boxes, one per project, are in _build/boxes.py.
 exec((SITE / "_build/boxes.py").read_text(encoding="utf-8"))
 
 # What we do: a line about each service in MAKE, the project it links to, and its drawing (black line on white, like the hero).
 SERVICES = [
-    ("Designed and built by the same two people, so what you approve is what goes live.", "tel-aviv-jazz",
+    ("Designed and built by the same two people, so what you approve is what goes live.", "raanana-jazz",
      '<rect x="20" y="16" width="300" height="200" rx="14"/><path d="M20 52H320"/><g class="ink"><circle cx="42" cy="34" r="4"/><circle cx="58" cy="34" r="4"/><circle cx="74" cy="34" r="4"/></g><rect x="98" y="26" width="200" height="16" rx="8"/>'
      '<path d="M44 76H164V150H44ZM44 76 164 150M164 76 44 150M190 84H292M190 106H292M190 128H250M44 176H124M44 194H100"/><g class="go"><path class="ink" d="M238 150 238 214 253 200 264 224 276 218 265 195 286 193Z"/></g>'),
-    ("Places, people and scenes that don't exist, directed and finished by hand.", "european-vacation",
+    ("Places, people and scenes that don't exist, directed and finished by hand.", "motion-design",
      '<rect x="40" y="36" width="230" height="176" rx="8"/><path d="M40 176 104 112 146 154 190 98 270 178"/><circle cx="106" cy="78" r="16"/>'
      '<g class="go"><path d="M330 196 236 102"/><path class="ink" d="M236 102 252 118"/><path stroke-width="13" d="M238 104 250 116"/></g>'
      '<path class="ink" d="M214 40Q218 60 238 64 218 68 214 88 210 68 190 64 210 60 214 40ZM292 44Q295 58 309 61 295 64 292 78 289 64 275 61 289 58 292 44ZM256 8Q258 18 268 20 258 22 256 32 254 22 244 20 254 18 256 8Z"/>'),
-    ("Screens for real moments, like splitting the tips at the end of a shift.", "apps",
+    ("Screens for real moments, like finding the next show from the middle of a crowd.", "tel-aviv-jazz",
      '<rect x="52" y="12" width="104" height="210" rx="18"/><path d="M90 26H118M68 50H140V96H68ZM68 50 140 96M140 50 68 96M68 116H140M68 134H124"/><rect x="68" y="178" width="72" height="24" rx="12"/>'
      '<path d="M172 116H196M188 107 198 116 188 125"/><rect x="214" y="12" width="104" height="210" rx="18"/><path d="M252 26H280"/><circle cx="266" cy="76" r="26"/><path d="M256 80Q266 90 276 80M257 69V71M275 69V71M230 122H302M230 140H286"/>'
      '<rect class="ink" x="230" y="178" width="72" height="24" rx="12"/><g class="go"><path class="face" d="M284 186 284 232 295 222 303 238 312 233 304 218 319 216Z"/></g>'),
-    ("Short films, posters that move and logos that open, from the first frame to the final cut.", "motion-graphics",
+    ("Short films, posters that move and logos that open, from the first frame to the final cut.", "motion-design",
      '<rect x="70" y="10" width="200" height="118" rx="12"/><path class="ink" d="M152 44 196 69 152 94Z"/><path d="M20 158H320M20 186H320M20 214H320"/>'
      '<rect class="face" x="44" y="148" width="120" height="20" rx="5"/><rect class="ink" x="176" y="148" width="86" height="20" rx="5"/><rect class="ink" x="70" y="204" width="150" height="20" rx="5"/>'
      '<path class="ink" d="M92 176 102 186 92 196 82 186ZM190 176 200 186 190 196 180 186ZM276 176 286 186 276 196 266 186Z"/><g class="go"><path d="M140 146V232"/><path class="ink" d="M130 134H150V146L140 154 130 146Z"/></g>'),
@@ -912,7 +791,7 @@ def home():
         tag, href = ("a", f' href="work/{slug}/"') if slug else ("div", "")
         clients += (f'<li><{tag} class="client"{href}><img src="{src}" width="{w}" height="{h}" style="--h:{high}px" alt="{esc(name)}" decoding="async"></{tag}></li>')
 
-    # the work in drawn boxes, three and then two, like "Why us"
+    # the work in drawn boxes, two and three to a row, like "Why us"
     assert sorted(BOXES) == sorted(by_slug), "_build/boxes.py must draw every project once"
     works = ""
     for s in HOME_ORDER:
@@ -1096,7 +975,7 @@ def case(i):
             chapters.append((n, item))
 
     items = ""
-    for n, (kind, sz, side, src, alt, label, title, paras) in chapters:
+    for n, (kind, sz, side, src, alt, label, title, paras, *more_film) in chapters:
         long = " is-long" if len(title) > 56 else ""
         c = (f'<h2 class="s-title{long}">{title}</h2>' if title else "") + (f'<div class="s-text">{"".join(f"<p>{t}</p>" for t in paras)}</div>' if paras else "")
         voice = talk(*says[n]) if n in says else ""
@@ -1108,10 +987,15 @@ def case(i):
             media = browser(inner, ar) if kind == "frame" or label == "Website" else f'<div class="s-pic" style="--ar:{ar:.4f}">{inner}</div>'
             if voice:
                 cls += " has-voice" + (" is-beside" if ar < 1.25 else " is-atop")
+        elif kind == "film":
+            ar = ratio(src)
+            media = f'<div class="s-pic" style="--ar:{ar:.4f}">{film(root, "assets/film/" + more_film[0], src, alt)}</div>'
+            if voice:
+                cls += " has-voice is-beside"
         elif kind == "row":
             total = sum(ratio(s_) for s_, _, _ in src)
             cells = "".join(f'<figure style="--ar:{ratio(s_):.4f}">{img(root, s_, a_)}' + (f'<figcaption>{t_}</figcaption>' if t_ else "") + '</figure>' for s_, t_, a_ in src)
-            media = f'<div class="s-row" style="--ar:{total:.4f};--n:{len(src)}">{cells}</div>'
+            media = f'<div class="s-row{" is-tall" if total / len(src) < 0.6 else ""}" style="--ar:{total:.4f};--n:{len(src)}">{cells}</div>'
             if voice:
                 cls += " has-voice is-atop"
         elif kind == "range":
@@ -1198,7 +1082,8 @@ def desk():
 
 
 def moved(old, new):
-    """An address that was live before: send its visitors to the new one."""
+    """An address that was live before: send its visitors to the new one, or to the homepage."""
+    to = f"../{new}/" if new else "../../"
     out = SITE / "work" / old / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     save(out, f"""<!DOCTYPE html>
@@ -1207,10 +1092,10 @@ def moved(old, new):
 <meta charset="utf-8">
 <title>Studio Lavan</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://lavan.studio/work/{new}/">
-<meta http-equiv="refresh" content="0; url=../{new}/">
+<link rel="canonical" href="https://lavan.studio/{f"work/{new}/" if new else ""}">
+<meta http-equiv="refresh" content="0; url={to}">
 </head>
-<body><a href="../{new}/">This page has moved</a></body>
+<body><a href="{to}">This page has moved</a></body>
 </html>
 """)
 
@@ -1219,7 +1104,9 @@ home()
 desk()
 about()
 contact()
-moved("motion-studies", "motion-graphics")
+for old in ("motion-studies", "motion-graphics", "posters-in-motion", "office-lights", "european-vacation"):
+    moved(old, "motion-design")
+moved("apps", "")      # taken down: to the homepage
 people()
 for i in range(len(PROJECTS)):
     case(i)
