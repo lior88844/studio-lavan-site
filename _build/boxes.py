@@ -38,3 +38,26 @@ BOXES = {
         GROUND + '<path class="w" d="M228 66V28H250V84Z"/><path class="w" d="M82 98H278V232H82Z"/><path class="w" d="M292 172H334V232H292Z"/><path class="a" d="M284 174 313 146 342 174Z"/>',
         '<rect x="94" y="110" width="172" height="99"/><path class="a" d="M58 98 180 16 302 98Z"/><circle class="w" cx="180" cy="64" r="13"/><path d="M180 51V77M167 64H193M303 232V196H323V232M82 220H278"/><path class="a" d="M42 206Q20 204 25 180 29 160 42 152 55 160 59 180 64 204 42 206Z"/><path d="M42 232V186"/>'),
 }
+
+# "Why us": (title, line, pictures, drawing behind them, drawing in front), drawn on the same field
+WHYS = [
+    ("2 people", "You talk to the people who draw it. No account managers.", [],
+        '<path d="M6 232H354"/>'
+        '<path class="ink" d="M10 232V196Q10 170 36 170H46Q72 170 72 196V232Z"/><path class="w" d="M84 232 92 184Q95 168 110 168H134Q149 168 152 184L160 232ZM112 168 122 182 132 168"/>'
+        '<path class="w" d="M284 232V198Q284 172 310 172H322Q348 172 348 198V232Z"/>',
+        '<image href="assets/img/clock/arnon.svg" x="7.7" y="101.9" width="66.7" height="68.1"/><image href="assets/img/clock/lior.svg" x="71.4" y="79.6" width="101.2" height="92.4"/>'
+        '<circle class="w" cx="316" cy="136" r="31"/><path d="M288 124Q296 100 318 102 340 104 345 124 330 122 320 112 308 124 288 124Z" class="ink"/><path d="M303 147Q312 158 324 148"/><g class="ink"><circle cx="304" cy="135" r="1.6"/><circle cx="321" cy="135" r="1.6"/></g>'
+        '<path class="string" d="M192 143Q229 188 262 143"/><path class="w" d="M170 131 191 133V153L170 156ZM284 131 263 133V153L284 156Z"/><path d="M150 186Q172 184 180 158M288 194Q274 186 274 158"/>'
+        '<path class="w" d="M212 34H300Q314 34 314 48V70Q314 84 300 84H296L304 98 280 84H212Q198 84 198 70V48Q198 34 212 34Z"/><text x="256" y="69">Hello?</text>'),
+    ("1 idea, every size", "The Tel Aviv festival looks like itself on a billboard, a balcony screen and a phone.",
+        [("video/tlv-balcony-screen.jpg", 20, 24, 320, 23, 0, 0, "", ""), ("img/tlv/key-art.jpg", 28, 82, 188, 106, 2, 0, "", ""), ("img/tlv/main-poster.jpg", 262, 98, 68, 118, 7, 0, "", "")],
+        '<path d="M6 232H354M12 8H348M30 8V20M75 8V20M120 8V20M165 8V20M210 8V20M255 8V20M300 8V20M330 8V20"/><path d="M62 192V232M182 192V232M62 232 182 196M182 232 62 196"/><rect class="w" x="21" y="75" width="202" height="120" rx="6"/><rect class="w" x="254" y="88" width="84" height="144" rx="14"/>',
+        '<rect x="20" y="24" width="320" height="23"/><rect x="28" y="82" width="188" height="106" rx="2"/><rect x="262" y="98" width="68" height="118" rx="7"/><path d="M288 224H304"/>'),
+    ("0 surprises", "We build what we design, so what you approve is what goes live.", [],
+        '',
+        '<g stroke-dasharray="7 7"><rect x="8" y="34" width="146" height="184" rx="10"/></g><path d="M9 58Q80 56 153 59M24 74 138 73 139 130 23 131ZM24 74 139 130M138 73 23 131M24 148Q60 146 104 149M25 162Q80 160 136 163M24 182Q50 180 76 182 78 192 76 200 50 202 25 200 22 190 24 182Z"/>'
+        '<path d="M168 116H190M168 130H190"/>'
+        '<rect class="w" x="206" y="34" width="146" height="184" rx="10"/><path class="ink" d="M206 58V44Q206 34 216 34H342Q352 34 352 44V58Z"/><g fill="#fff" stroke="none"><circle cx="219" cy="46" r="3.4"/><circle cx="230" cy="46" r="3.4"/><circle cx="241" cy="46" r="3.4"/></g>'
+        '<rect x="222" y="73" width="115" height="58"/><path class="ink" d="M223 130 252 98 272 118 294 88 336 130Z"/><circle class="ink" cx="244" cy="88" r="5"/><path stroke-width="6" d="M224 149H300"/><path d="M223 163H335"/><rect class="ink" x="222" y="181" width="54" height="20" rx="10"/>'
+        '<circle class="w tick" cx="338" cy="212" r="19"/><path class="tick" d="M329 212 336 220 348 204"/>'),
+]

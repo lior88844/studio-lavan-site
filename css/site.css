@@ -287,13 +287,20 @@ a:is(:hover, :focus-visible) > .do-go .arrow { rotate: 45deg; }
   .works li:first-child { grid-column: 1 / -1; }
 }
 
-/* why us: drawn boxes, three and then two */
-.whys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: clamp(44px, 7vh, 84px); }
-.whys li { grid-column: span 2; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(230px, 20vw, 310px); padding: clamp(20px, 2vw, 32px); border: 3px solid var(--pen); border-radius: 26px; }
-.whys li:nth-child(n+4) { grid-column: span 3; }
-.whys strong { font-family: var(--hand); font-weight: 400; font-size: clamp(38px, 4.4vw, 72px); line-height: 1.02; }
-.whys li > span:last-child { max-width: 24em; padding-top: 0.6em; font-size: clamp(16px, 0.9rem + 0.25vw, 19px); line-height: 1.4; text-wrap: pretty; }
-.why-faces { --face: 56px; display: flex; align-items: center; gap: 10px; margin-bottom: auto; }
+/* why us: three drawn boxes */
+.whys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: clamp(44px, 7vh, 84px); }
+.whys li { display: flex; flex-direction: column; padding: clamp(20px, 2vw, 32px); border: 3px solid var(--pen); border-radius: 26px; }
+.whys strong { font-family: var(--hand); font-weight: 400; font-size: clamp(32px, 3.4vw, 56px); line-height: 1.02; }
+.whys li > span:last-child { max-width: 24em; padding-top: 0.6em; font-size: clamp(16px, 0.9rem + 0.25vw, 19px); line-height: 1.4; text-wrap: balance; }
+.whys text { font: 32px var(--hand); text-anchor: middle; fill: var(--pen); stroke: none; }
+@media (hover: hover) {   /* a small answer to the pointer: the string swings, the posters get their colours, the tick lands */
+  .whys li:hover .k-pic { filter: none; }
+  .whys li:hover .string { animation: swing 420ms ease-in-out 2 alternate; transform-origin: 50% 143px; }
+  .whys li:hover .tick { animation: land 420ms var(--ease); transform-origin: 338px 212px; }
+}
+@keyframes swing { 50% { transform: scaleY(-0.5); } }
+@keyframes land { from { transform: scale(1.7) rotate(-14deg); } }
+@media (min-width: 761px) and (max-width: 1000px) { .whys { grid-template-columns: 1fr; } .whys li { display: grid; grid-template-columns: 300px 1fr; column-gap: 40px; align-content: center; } .whys .k-art { grid-row: 1 / 3; margin: 0; } .whys strong { align-self: end; } }
 .ask { font-family: var(--hand); font-weight: 400; font-size: clamp(38px, 4.8vw, 76px); line-height: 1.06; }
 .ask + p { margin-top: 0.8em; }
 
@@ -504,7 +511,6 @@ html:not(.js) .person { display: none; }
   .works { grid-template-columns: 1fr; }
   .works li:nth-child(n) { grid-column: auto; scroll-margin-top: calc(var(--bar) + 104px); }
   .whys { grid-template-columns: 1fr; }
-  .whys li, .whys li:nth-child(n+4) { grid-column: auto; min-height: 170px; }
   .contact { grid-template-columns: 1fr; gap: 28px; }
   .mail { font-size: 10.4vw; }
   .about-copy { width: auto; }
