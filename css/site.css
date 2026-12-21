@@ -54,7 +54,6 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 .wordmark:hover { text-decoration: none; }
 /* the logo: Lior's sketch as lines (_build/logo.py), a good deal thicker than the drawings, so it leads */
 .logo { display: block; flex: none; width: auto; height: calc(var(--logo, 34px) * 1.04); overflow: visible; fill: none; stroke: currentColor; stroke-width: 44; stroke-linecap: round; stroke-linejoin: round; }
-.logo path { stroke-dasharray: 1 2; }
 .small .logo { height: 50px; stroke-width: 48; }
 .wordmark.small { top: calc(var(--m) * 0.5); }
 html:not(.glow) .wordmark .name, .glow .logo { display: none; }
@@ -341,9 +340,6 @@ a:is(:hover, :focus-visible) > .do-go .arrow { rotate: 45deg; }
 }
 
 /* ---------- motion ---------- */
-.js .logo path { stroke-dashoffset: 1.05; opacity: 0; transition: stroke-dashoffset 230ms ease-in-out, opacity 1ms; transition-delay: calc(var(--i) * 95ms + 150ms); }
-.js .is-ready .logo path, .js.vt .logo path { stroke-dashoffset: 0; opacity: 1; }
-.js.vt .logo path { transition: none; }
 .js .wordmark .name span { transform: translateY(105%); transition: transform 1000ms var(--ease); transition-delay: calc(var(--i, 0) * 60ms + 150ms); }
 .js .is-ready .wordmark .name span, .js.vt .wordmark .name span { transform: none; }
 .js.vt .wordmark .name span { transition: none; }
@@ -602,7 +598,7 @@ html.glow::view-transition-new(wordmark) { animation: none; }
   @view-transition { navigation: none; }
   /* the menu and the drawn boxes keep moving (.drawn, see js/site.js); everything else stands still */
   html:not(.moves, .drawn) *, html:not(.moves, .drawn) *::before, html:not(.moves, .drawn) *::after,
-  html:not(.moves) :not(body > *, .pull-menu *, .m-btn, .m-btn *, .logo *, .wall *, .do, .do *, .k-item, .k-item *, .whys *, .become, .become *),
+  html:not(.moves) :not(body > *, .pull-menu *, .m-btn, .m-btn *, .wall *, .do, .do *, .k-item, .k-item *, .whys *, .become, .become *),
   html:not(.moves) *::before, html:not(.moves) *::after { transition-duration: 1ms !important; transition-delay: 0ms !important; animation-duration: 1ms !important; }
   .glow .wordmark .name span::after { animation: none !important; } /* the logo's glow holds still, at full */
   .now-bars i { animation: none !important; } /* the bars stand still */

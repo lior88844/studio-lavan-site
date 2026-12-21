@@ -48,13 +48,6 @@
     start();
   }
 
-  /* the logo is drawn again, stroke by stroke, when pointed at */
-  document.querySelectorAll('.wordmark').forEach((w) => w.addEventListener('mouseenter', () => {
-    const lines = [...w.querySelectorAll('.logo path')];
-    if (!drawn || !w.animate || !body.classList.contains('is-ready') || lines.some((l) => l.getAnimations().length)) return;
-    lines.forEach((l, i) => l.animate([{ strokeDashoffset: 1.05, opacity: 0 }, { opacity: 1, offset: 0.02 }, { strokeDashoffset: 0, opacity: 1 }], { duration: 230, delay: i * 85, fill: 'backwards', easing: 'ease-in-out' }));
-  }));
-
   /* leaving: everything but the wordmark and the chosen picture steps back, then the next page loads.
      Browsers with cross-document view transitions carry the wordmark and the picture across. */
   let leaving = false;

@@ -766,7 +766,7 @@ def head(root, title, description, body_class, extra_css=""):
 
 def wordmark(root, small=False):
     letters = "".join(f'<span style="--i:{i}" data-l="{ch}">{ch}</span>' for i, ch in enumerate("LAVAN"))
-    drawn = f'<svg class="logo" viewBox="{" ".join(map(str, LOGO_BOX))}" aria-hidden="true">' + "".join(f'<path style="--i:{i}" pathLength="1" d="{d}"/>' for i, d in enumerate(LOGO)) + "</svg>"
+    drawn = f'<svg class="logo" viewBox="{" ".join(map(str, LOGO_BOX))}" aria-hidden="true">' + "".join(f'<path d="{d}"/>' for d in LOGO) + "</svg>"
     cls = "wordmark small" if small else "wordmark"      # the typed letters stay only for the ?glow test
     return f'<a class="{cls}" href="{root or "./"}" aria-label="Studio Lavan, home">{drawn}<span class="name" aria-hidden="true">{letters}</span></a>\n'
 
