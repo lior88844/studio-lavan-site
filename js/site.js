@@ -11,6 +11,14 @@
   /* visitor counts (Umami, cookie-free): a named action, sent only when the counter is on the page */
   const track = (name, data) => { try { if (window.umami) window.umami.track(name, data); } catch (err) { /* never block the site */ } };
 
+  /* studio clock */
+  const clocks = document.querySelectorAll('[data-clock]');
+  if (clocks.length) {
+    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', hour: 'numeric', minute: '2-digit' });
+    const tick = () => clocks.forEach((c) => { c.textContent = `TLV ${fmt.format(new Date())}`; });
+    tick(); setInterval(tick, 15000);
+  }
+
   /* what we're listening to, top right: from our Spotify, through the small connector in _now-playing/.
      Something playing: "Listening to", with moving bars. Otherwise the last thing played. If the connector
      can't be reached, the line simply stays hidden. Checked again every 30 seconds while the page is open. */

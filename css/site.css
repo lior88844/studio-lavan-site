@@ -8,7 +8,7 @@
   --ink: #000000;
   --mute: #b4b4b4;
   --font: "Inter Tight", "Heebo", "Helvetica Neue", Arial, sans-serif;
-  --hand: "Schoolbell", "Gveret Levin", "Comic Sans MS", "Chalkboard SE", cursive;   /* a child's felt-tip, like the lines of the drawings: names and headlines only */
+  --hand: "Schoolbell", "Gveret Levin", "Comic Sans MS", "Chalkboard SE", cursive;   /* a child's felt-tip, like the lines of the drawings: the project pages only */
   --fs: clamp(12px, 0.68rem + 0.12vw, 13.5px);
   --lh: 1.24;
   --m: clamp(10px, 0.8vw, 14px);
@@ -54,7 +54,8 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 .wordmark.small .he { font-size: 11px; margin-top: 0.1em; }
 .wordmark:hover { text-decoration: none; }
 
-.chrome { position: fixed; top: var(--m); left: var(--col-c); right: var(--m); z-index: 20; display: grid; grid-template-columns: 1fr auto; align-items: start; }
+.chrome { position: fixed; top: var(--m); left: var(--col-c); right: var(--m); z-index: 20; display: grid; grid-template-columns: 8.4vw 1fr auto; align-items: start; }
+.chrome .clock { font-variant-numeric: tabular-nums; }
 .chrome a:not(.is-current) { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.06em) / 0 1px no-repeat; transition: background-size 450ms var(--ease); }
 .chrome a:not(.is-current):hover { text-decoration: none; background-size: 100% 1px; }
 
@@ -87,11 +88,11 @@ body.home { --logo: clamp(40px, 3.6vw, 56px); --bar: calc(var(--m) * 1.2 + var(-
 body.about, body.contact-page, body.case { --bar: calc(var(--m) * 2 + 22px); }
 :is(body.home, body.about, body.contact-page, body.case)::before { content: ""; position: fixed; z-index: 19; inset: 0 0 auto; height: var(--bar); background: var(--flood, var(--paper)); pointer-events: none; transition: background-color 700ms var(--ease-io); }
 .home .wordmark .name { font-size: var(--logo); }
-.home h1 { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(38px, 4.8vw, 76px); line-height: 1.06; text-wrap: balance; }
+.home h1 { font-size: clamp(34px, 4.3vw, 68px); font-weight: 500; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
 
-/* the drawing is as large as it can be with the headline and the line under it still on the first screen */
-.people { padding: var(--bar) var(--m) 0; text-align: center; }
-.people .hero { width: min(100%, max(320px, (100svh - var(--bar) - 210px) * 16 / 9)); margin: 0 auto; }
+/* the drawing takes a little under half the height of the window, so the work already shows below it */
+.people { padding: calc(var(--m) * 2 + 44px) var(--m) 0; text-align: center; }
+.people .hero { width: min(100%, 46svh * 16 / 9); min-width: min(100%, 440px); margin: 0 auto; }
 .people-text { padding-top: clamp(20px, 3.4vh, 36px); }
 .people-text p { max-width: 34em; margin: 1.1em auto 0; text-wrap: balance; }
 /* the drawn scenes: width sets the size, and the shape is held so the page doesn't jump while they load */
@@ -106,7 +107,7 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
 .w-item { scroll-margin-top: max(9vh, var(--bar) + 16px); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 var(--gap); }
 .w-item + .w-item { margin-top: clamp(110px, 20vh, 220px); }
 .w-item:hover { text-decoration: none; }
-.w-name { grid-column: 1 / -1; padding-bottom: clamp(20px, 3.6vh, 40px); text-align: center; font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(44px, 6.8vw, 126px); line-height: 1.04; text-wrap: balance; }
+.w-name { grid-column: 1 / -1; padding-bottom: clamp(20px, 3.6vh, 40px); text-align: center; font-size: clamp(42px, 6.6vw, 124px); font-weight: 500; line-height: 1; letter-spacing: -0.05em; text-wrap: balance; }
 .w-lead { grid-column: 2; grid-row: 2; }
 .w-side { grid-row: 2; grid-column: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: var(--gap); padding: 5vh 0 12vh; }
 .w-side + .w-side { grid-column: 3; align-items: flex-end; padding: 14vh 0 3vh; }
@@ -137,14 +138,14 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
 
 .contact { display: grid; grid-template-columns: 200px 1fr; gap: 0 var(--gap); align-items: end; padding: clamp(120px, 26vh, 260px) var(--m) var(--m); }
 .contact-text p { max-width: 34em; text-wrap: balance; margin-bottom: 1.2em; }
-.mail { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(27px, 6.4vw, 104px); line-height: 1.1; text-decoration: underline; text-decoration-thickness: 0.04em; text-underline-offset: 0.12em; }
+.mail { font-size: clamp(27px, 6.4vw, 104px); font-weight: 500; line-height: 1; letter-spacing: -0.05em; text-decoration: underline; text-decoration-thickness: 0.045em; text-underline-offset: 0.12em; }
 .mail:hover { text-decoration-thickness: 0.09em; text-underline-offset: 0.12em; }
 .copy { margin-top: 1.4em; }
 .contact-page .contact { min-height: 100svh; align-content: end; }
 .contact .legal { grid-column: 1 / -1; padding-top: var(--gap); text-align: right; color: #6b6b6b; }
 
 @media (max-width: 1000px) {   /* tablets: the menu takes the room it needs */
-  .home .chrome, .contact-page .chrome, .case .chrome { left: auto; grid-template-columns: repeat(2, auto); gap: 0 24px; white-space: nowrap; }
+  .home .chrome, .contact-page .chrome, .case .chrome { left: auto; grid-template-columns: repeat(3, auto); gap: 0 24px; white-space: nowrap; }
   .home h1 { font-size: clamp(38px, 5.6vw, 60px); }
 }
 
@@ -195,8 +196,6 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
 .about-page > [data-scene] { margin-top: clamp(84px, 8vw, 120px); }
 .about-copy { padding-top: 28px; width: min(1040px, 66vw); font-size: clamp(22px, 1.1rem + 1.25vw, 40px); line-height: 1.1; letter-spacing: -0.03em; }
 .about-copy p + p { margin-top: 0.55em; }
-.about-copy p:first-child { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: 1.16em; line-height: 1.2; }
-.about-copy p:first-child .he { font-family: "Gveret Levin", var(--hand); }
 .about-copy .he { letter-spacing: 0; }
 .about-cols { display: grid; grid-template-columns: var(--col-b) calc(var(--col-c) - var(--col-b)) 1fr; margin-top: clamp(60px, 9vw, 130px); }
 .about-cols > div + div { margin-top: 0; }
@@ -210,6 +209,7 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
 .case-main { padding: calc(var(--bar) + clamp(28px, 5vh, 60px)) var(--m) var(--m); }
 .p-back { position: fixed; left: calc(var(--m) + 116px); top: var(--m); z-index: 20; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 .p-back:hover { text-decoration-thickness: 2px; }
+.case .w-name { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(44px, 6.8vw, 126px); line-height: 1.04; }
 .p-open .w-lead .w-pic::after { content: none; }
 .p-open .w-pic video { position: static; height: auto; opacity: 1; background: #fff; }
 .p-open .w-pic img { background: none; }
@@ -301,7 +301,9 @@ html:not(.js) .person { display: none; }
   .wordmark .name { font-size: 46px; }
   .chrome { left: auto; grid-template-columns: auto auto; gap: 0 14px; text-align: right; }
   .chrome a.now { top: calc(100% + 5px); right: 0; max-width: 62vw; font-size: 12px; }
+  .chrome .clock { display: none; }
   .people { padding-top: 96px; }
+  .people .hero { width: 100vw; margin: 0 calc(var(--m) * -1); }
   .home .chrome, .contact-page .chrome, .case .chrome { grid-template-columns: auto auto; gap: 0 14px; }
   .home h1 { font-size: clamp(38px, 11.4vw, 60px); }
   .w-item { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 22px; }
@@ -319,7 +321,8 @@ html:not(.js) .person { display: none; }
 
   .p-back { position: absolute; top: calc(var(--bar) + 2px); left: var(--m); }
   .case-main { padding-top: calc(var(--bar) + 46px); }
-  .p-open .w-name { font-size: 15vw; }
+  .case .w-name { font-size: 13vw; }
+  .case .p-open .w-name { font-size: 15vw; }
   .duo { display: grid; grid-template-columns: 104px minmax(0, 1fr) 104px; gap: 12px 0; }   /* on a phone each has a row: Arnon, then Lior under him */
   .person { width: 104px; }
   .duo-say { display: contents; }
