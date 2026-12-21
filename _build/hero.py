@@ -46,6 +46,7 @@ PLAY = r"""  /* a visitor's turn: the phone scene, with their own list of swipes
     else if (play.idle > 9.6 && play.t > now[0] + 1.55 && (play.t - now[0] - 1.55) % 0.56 < 0.09) { play = null; at = PAGE_AT; last = -1; }
   };
   const become = name => {
+    const joins = !play;
     if (!play) {
       const [scene, local] = seqAt(at % T);
       if (scene !== SEQ[0]) return;                                                               // only while the film is in that scene
@@ -55,6 +56,7 @@ PLAY = r"""  /* a visitor's turn: the phone scene, with their own list of swipes
     if (play.list.length && lastOf(play.list)[0] > play.t) play.list.pop();
     const before = lastOf(play.list);
     if (!name) { const all = ['dog', 'bird', 'rocket', 'cursor', 'ball']; name = all[(all.indexOf(before ? before[1] : '') + 1) % all.length]; }
+    if (joins && before && before[1] === name) return;                                            // the film was just showing it: he stays, and the ten seconds start again
     if (before && before[1] === name) name = 'stand';                                             // the same one again: back to himself
     play.list.push([Math.max(play.t + 0.3, before ? before[0] + (before[1] === 'rocket' ? 2.2 : 0.4) : 0), name]);
     if (calm.matches && !asked) { play.list = [[0.1, name]]; play.t = 1; draw(0); tell(0); play = null; return; }
@@ -64,6 +66,7 @@ PLAY = r"""  /* a visitor's turn: the phone scene, with their own list of swipes
     const [scene, local] = seqAt(n / FPS);
     let now = scene.name.split('· ')[1];
     if (play) now = current(); else if (scene === SEQ[0]) { now = 'start'; SWIPES.forEach(s => { if (local >= s[0]) now = s[1]; }); }
+    if (play || scene === SEQ[0]) el.dispatchEvent(new CustomEvent('left', { detail: Math.max(0, play ? 10 - play.idle : SEQ[0].dur - local) }));      // seconds until the film goes on
     const key = now + (play ? '*' : ''); if (key === told) return; told = key;
     el.dispatchEvent(new CustomEvent('moment', { detail: { now, open: !!play || scene === SEQ[0] } }));
   };

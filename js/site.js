@@ -205,6 +205,12 @@
       if (by) first.animate([{ transform: `translateX(${by}px)` }, { transform: 'none' }], { duration: 420, easing: ease });
       end.animate([{ transform: `translate(${by}px, 0.35em) rotate(3deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: ease });
     });
+    const left = document.querySelector('.left'), secs = left.querySelector('b');
+    hero.addEventListener('left', (e) => {   /* the ten seconds, counted down */
+      const n = String(Math.min(10, Math.ceil(e.detail)));
+      left.style.setProperty('--left', Math.min(1, e.detail / 10).toFixed(3));
+      if (secs.textContent !== n) secs.textContent = n;
+    });
     picks.forEach((b) => b.addEventListener('click', () => hero.heroAnimation && hero.heroAnimation.become(b.dataset.become)));
     hero.addEventListener('click', () => hero.heroAnimation && hero.heroAnimation.become());   /* a tap on the drawing: the next one */
     document.querySelector('.big-button').addEventListener('click', (e) => {   /* glide down to the work */
