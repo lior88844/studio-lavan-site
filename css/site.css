@@ -254,29 +254,13 @@ a:is(:hover, :focus-visible) > .do-go .arrow { rotate: 45deg; }
 .is-going .k-pic video { opacity: 0; }
 
 /* clients: their logos in one ink, standing in even rows */
-/* who we worked with: a laundry line across the whole window. Without scripts it is a row to scroll; js/site.js makes it travel.
-   --k is the size of the washing, --lean how far the movement of the line swings it, the wind is the sway animation. */
-.line { --k: 1.3; --lean: 0deg; overflow-x: auto; overflow-y: hidden; margin-top: clamp(20px, 4vh, 48px); padding: 26px 0 34px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.line ul { display: flex; align-items: flex-start; width: max-content; }
-.line.is-moving { overflow: hidden; cursor: grab; }
-.line.is-moving ul { will-change: transform; }
-.line.is-held { cursor: grabbing; }
-.line li { flex: none; padding: calc(9px * var(--k)) calc(19px * var(--k)) 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M-1 3C25 3 22 14 50 14S75 3 101 3' fill='none' stroke='%23141414' stroke-width='3.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% calc(20px * var(--k)) no-repeat; }
-.client { display: block; color: inherit; }
-.client:hover { text-decoration: none; }
-.wash { display: block; position: relative; width: calc(var(--w) * 1px * var(--k)); height: calc(var(--at) * 1px * var(--k)); transform: skewX(var(--lean)); transform-origin: 50% 0; }
-.wash svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--pen); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
-.wash .c, .wash .pegs rect { fill: #fff; }
-.wash img { position: absolute; height: auto; }
-.wash.is-black .c { fill: var(--pen); }
-.wash.is-black .blow path:not(.c) { stroke: #fff; }
-.wash.is-black img { filter: brightness(0) invert(1); }
-.blow { position: absolute; inset: 0; transform-origin: 50% 0; animation: blow 3.4s ease-in-out infinite alternate; }
-.line li:nth-child(3n+2) .blow { animation-duration: 4.1s; animation-delay: -1.7s; }
-.line li:nth-child(3n) .blow { animation-duration: 2.9s; animation-delay: -0.8s; }
-.line li:nth-child(4n) .blow { animation-delay: -2.6s; }
-.line.is-away .blow { animation-play-state: paused; }
-@keyframes blow { from { transform: skewX(-1.8deg) scaleY(1); } to { transform: skewX(2.2deg) scaleY(0.985); } }
+.with { max-width: 1480px; margin: 0 auto; padding-inline: var(--m); }
+.with ul { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(36px, 6vh, 64px) 0; margin-top: clamp(40px, 7vh, 80px); }
+.with li { width: calc(100% / 7); }
+.client { display: grid; height: 72px; grid-template-rows: 100%; place-items: center; padding: 0 12px; }
+.client img { width: auto; height: auto; max-width: 100%; max-height: var(--h); transition: scale 450ms var(--ease); }
+.client:hover img { scale: 1.07; }
+@media (max-width: 1100px) { .with li { width: 25%; } }
 
 /* the work: drawn boxes, three and then two, each with the real thing inside its drawing.
    Black and white; pointing at one brings its colours in (on a touch screen: the one in the middle of the screen) */
@@ -523,7 +507,7 @@ html:not(.js) .person { display: none; }
   .part-title { font-size: clamp(32px, 9.6vw, 52px); padding-inline: 12px; }
   .dos { grid-template-columns: 1fr; }
   .do-art { width: min(82%, 290px); }
-  .line { --k: 0.98; }
+  .with li { width: 50%; }
   .works { grid-template-columns: 1fr; }
   .works li:nth-child(n) { grid-column: auto; scroll-margin-top: calc(var(--bar) + 104px); }
   .whys { grid-template-columns: 1fr; }
@@ -583,9 +567,9 @@ html.glow::view-transition-new(wordmark) { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
-  /* the menu, the laundry and the drawn boxes keep moving (.drawn, see js/site.js); everything else stands still */
+  /* the menu and the drawn boxes keep moving (.drawn, see js/site.js); everything else stands still */
   html:not(.moves, .drawn) *, html:not(.moves, .drawn) *::before, html:not(.moves, .drawn) *::after,
-  html:not(.moves) :not(body > *, .pull-menu *, .m-btn, .m-btn *, .line *, .do, .do *, .k-item, .k-item *, .whys *, .become, .become *),
+  html:not(.moves) :not(body > *, .pull-menu *, .m-btn, .m-btn *, .do, .do *, .k-item, .k-item *, .whys *, .become, .become *),
   html:not(.moves) *::before, html:not(.moves) *::after { transition-duration: 1ms !important; transition-delay: 0ms !important; animation-duration: 1ms !important; }
   .glow .wordmark .name span::after { animation: none !important; } /* the logo's glow holds still, at full */
   .now-bars i { animation: none !important; } /* the bars stand still */
