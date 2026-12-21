@@ -157,7 +157,13 @@ body.about, body.contact-page, body.case { --bar: calc(var(--m) * 2 + 22px); }
 .become button:is(:hover, :focus-visible) { scale: 1.12; rotate: -6deg; }
 .become button:active { scale: 0.94; }
 .become button[aria-pressed="true"] { background: var(--pen); color: var(--paper); }
+.left { position: absolute; bottom: calc(100% - clamp(48px, 9vw, 76px)); right: 0; flex: none; width: 46px; height: 46px; color: var(--pen); }   /* the seconds left to choose */
+.become .left svg { width: 100%; height: 100%; overflow: visible; rotate: -90deg; stroke-width: 1.5; }
+.left circle { opacity: 0.18; }
+.left .run { opacity: 1; stroke-width: 3.5; stroke-dasharray: var(--left, 1) 1; stroke-linecap: butt; }
+.left b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 17px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
 @media (min-width: 1001px) and (min-aspect-ratio: 13/10) {
+  .left { position: relative; inset: auto; margin-top: 6px; }
   .become { position: absolute; top: 50%; left: calc(50% + min(50%, 50svh * 8 / 9) + clamp(12px, 2vw, 28px)); flex-direction: column; gap: 8px; translate: 0 -50%; }
   .become p { margin: 0 0 4px; font-size: clamp(20px, 1.7vw, 24px); }
 }

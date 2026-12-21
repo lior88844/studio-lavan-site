@@ -666,7 +666,7 @@ MAKE = ["Web design & development", "AI visual creative", "UX & UI", "Motion des
 HOME_WHITE = "Every project starts on a white page."
 # the end of that sentence follows the film (js/hero.js says which moment it is in): scenes first, then what Arnon becomes
 HOME_ENDS = {
-    "start": "on a white page.", "responsive": "on a white page.", "timeline": "with a good cut.", "wireframe": "with a sketch.", "construction": "with a hard hat.",
+    "start": "on a white page.", "responsive": "on a white page.", "timeline": "with a good cut.", "wireframe": "with a sketch.", "construction": "with UX/UI.",
     "dog": "with a dog.", "bird": "with a bird.", "rocket": "with a rocket.", "cursor": "with a click.", "ball": "with a bounce.", "me": "with Arnon.",
 }
 # what a visitor can turn him into: the same little icons as on Lior's phone in the film
@@ -858,7 +858,7 @@ def home():
   <section class="people">
     <div class="stage">
       <div class="hero" data-hero-animation></div>
-      <div class="become" role="group" aria-labelledby="become-title"><p id="become-title">Make Arnon a…</p>{become}</div>
+      <div class="become" role="group" aria-labelledby="become-title"><p id="become-title">Make Arnon a…</p>{become}<span class="left" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><circle class="run" cx="24" cy="24" r="21" pathLength="1"/></svg><b>10</b></span></div>
     </div>
     <script src="{asset('js/hero.js')}" defer></script>
     <div class="people-text">
