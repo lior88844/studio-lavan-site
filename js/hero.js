@@ -415,7 +415,7 @@ function liorBody(p) {
   g += `<path d="M${f(c-p.hemW+6+sway)},${f(p.hem-9)} Q${f(c+sway)},${f(p.hem)} ${f(c+p.hemW-6+sway*0.5)},${f(p.hem-9)}" stroke="${INK}" stroke-width="1.6" fill="none" stroke-dasharray="4 5" stroke-linecap="round"/>`;
   return g;
 }
-let SWIPES = [[2, 'dog'], [4, 'bird'], [5.95, 'cursor'], [8.45, 'ball']];      // ten seconds with the ball's bounce
+let SWIPES = [[0.9, 'dog'], [3.4, 'bird'], [5.95, 'cursor'], [8.45, 'ball']];      // ten seconds with the ball's bounce
 const swipeT = n => (SWIPES.find(s => s[1] === n) || [9999])[0];
 let CURSOR_T = swipeT('cursor'), ROCKET_T = swipeT('rocket'), BALL_T = swipeT('ball');
 let PHONE_END = BALL_T + 1.55;
@@ -1132,12 +1132,12 @@ const HERO = [
   { name: '4 · responsive',   dur: RSP_DUR,   draw: t => drawResponsive(t) },
   { name: '5 · timeline',     dur: TL_DUR,    draw: t => drawTimeline(t) },
 ];
-const SEQ = [...HERO.slice(2), ...HERO.slice(0, 2)];
+const SEQ = HERO, PHONE = SEQ[2], PHONE_AT = SEQ[0].dur + SEQ[1].dur;
 T = SEQ.reduce((a, s) => a + s.dur, 0);
 function seqAt(t) { let a = 0; for (const s of SEQ) { if (t < a + s.dur) return [s, t - a]; a += s.dur; } return [SEQ[0], 0]; }
 const CAM = [35.5, 30, 729, 410];       // 16:9 view of the desk
 
-const STILL = 3;      // the frame shown when someone has asked for less motion
+const STILL = PHONE_AT + 3;      // the frame shown when someone has asked for less motion
 let uid = 0;
 function mount(el) {
   if (el.heroAnimation) return el.heroAnimation;
@@ -1155,7 +1155,7 @@ function mount(el) {
   if (window.ResizeObserver) new ResizeObserver(e => { wide = e[e.length - 1].contentRect.width; }).observe(svg);
   /* a visitor's turn: the phone scene, with their own list of swipes and its own clock */
   let play = null, told = '';
-  const PAGE_AT = SEQ[0].dur + 0.01;                                   // where the film goes on afterwards: the ball bounces into the next scene
+  const PAGE_AT = PHONE_AT + PHONE.dur + 0.01;                                   // where the film goes on afterwards: the ball bounces into the next scene
   const lastOf = list => list[list.length - 1];
   const current = () => { let c = 'start'; play.list.forEach(s => { if (play.t >= s[0]) c = s[1]; }); return c === 'stand' ? 'me' : c; };
   const playing = () => {
@@ -1180,8 +1180,8 @@ function mount(el) {
   const become = name => {
     const joins = !play;
     if (!play) {
-      const [scene, local] = seqAt(at % T);
-      if (scene !== SEQ[0]) return;                                                               // only while the film is in that scene
+      const [scene, local] = seqAt(calm.matches && !asked ? STILL : at % T);
+      if (scene !== PHONE) return;                                                               // only while the film is in that scene
       play = { t: local, list: SWIPES.filter(s => s[0] <= local), rocket: 9999, spent: local };                    // the ten seconds began with the scene
     }
     if (play.spent >= 10) return;
@@ -1197,10 +1197,11 @@ function mount(el) {
   const tell = n => {                                             // the moment the film is in, for the headline
     const [scene, local] = seqAt(n / FPS);
     let now = scene.name.split('· ')[1];
-    if (play) now = current(); else if (scene === SEQ[0]) { now = 'start'; SWIPES.forEach(s => { if (local >= s[0]) now = s[1]; }); }
-    if (play || scene === SEQ[0]) el.dispatchEvent(new CustomEvent('left', { detail: Math.max(0, play ? 10 - play.spent : SEQ[0].dur - local) }));      // seconds until the film goes on
+    if (play) now = current(); else if (scene === SEQ[0] && local < 1.8) now = 'start';      // it opens on the white page
+    else if (scene === PHONE) { now = 'start'; SWIPES.forEach(s => { if (local >= s[0]) now = s[1]; }); }
+    if (play || scene === PHONE) el.dispatchEvent(new CustomEvent('left', { detail: Math.max(0, play ? 10 - play.spent : PHONE.dur - local) }));      // seconds until the film goes on
     const key = now + (play ? play.spent < 10 ? '*' : '-' : ''); if (key === told) return; told = key;
-    el.dispatchEvent(new CustomEvent('moment', { detail: { now, open: play ? play.spent < 10 : scene === SEQ[0] } }));
+    el.dispatchEvent(new CustomEvent('moment', { detail: { now, open: play ? play.spent < 10 : scene === PHONE } }));
   };
   const draw = n => {
     const t = n / FPS, [scene, local] = seqAt(t), r = play ? playing() : scene.draw(local), cam = (r.cam || CAM).map(f);

@@ -1,17 +1,17 @@
 """The homepage film: js/hero-animation.js (Arnon's, never edited by hand) with three additions, saved as js/hero.js.
-It opens on the phone scene, says which moment it is in (the headline follows), and lets visitors choose what Arnon becomes.
+It says which moment it is in (the headline follows), and lets visitors choose what Arnon becomes, in the phone scene in the middle of the film.
 If Arnon sends a new film and one of the places below has changed, the build stops here and names it."""
 import re
 
 EDITS = [
-    # the phone scene: a moment of plain white page first, and its list of swipes can be swapped while a visitor plays
-    (r"const SWIPES = \[\[0\.25, 'dog'\], \[1\.7, 'cursor'\], \[4\.2, 'ball'\]\];", "let SWIPES = [[2, 'dog'], [4, 'bird'], [5.95, 'cursor'], [8.45, 'ball']];      // ten seconds with the ball's bounce"),
+    # the phone scene: the site has just gone into her phone, and he comes out of it, and its list of swipes can be swapped while a visitor plays
+    (r"const SWIPES = \[\[0\.25, 'dog'\], \[1\.7, 'cursor'\], \[4\.2, 'ball'\]\];", "let SWIPES = [[0.9, 'dog'], [3.4, 'bird'], [5.95, 'cursor'], [8.45, 'ball']];      // ten seconds with the ball's bounce"),
     (r"const CURSOR_T = swipeT", "let CURSOR_T = swipeT"),
     (r"const STAND_UP = 0\.85, PHONE_END = BALL_T \+ 1\.55, SIT_AT", "let PHONE_END = BALL_T + 1.55;\nconst STAND_UP = 0.85, SIT_AT"),
     (r"\['me', \.\.\.SWIPES\.map\(s => s\[1\]\)\]", "['me', ...SWIPES.map(s => s[1] === 'stand' ? 'me' : s[1])]"),
-    # the film is a loop, so it can start anywhere: phone, page, timeline, wireframe, construction
-    (r"const SEQ = HERO;", "const SEQ = [...HERO.slice(2), ...HERO.slice(0, 2)];"),
-    (r"const STILL = [^;]+;", "const STILL = 3;"),
+    # his order: wireframe, construction, phone, page, timeline. Less motion shows the phone scene, so the choices are there too
+    (r"const SEQ = HERO;", "const SEQ = HERO, PHONE = SEQ[2], PHONE_AT = SEQ[0].dur + SEQ[1].dur;"),
+    (r"const STILL = [^;]+;", "const STILL = PHONE_AT + 3;"),
     (r"r = scene\.draw\(local\), cam", "r = play ? playing() : scene.draw(local), cam"),
     (r"const n = Math\.floor\(at \* FPS\) % frames; if \(n !== last\) draw\(last = n\);",
      "if (play) step(Math.min(250, now - was) / 1000); was = now;\n    const n = Math.floor(at * FPS) % frames; if (n !== last) { draw(last = n); tell(n); }"),
@@ -23,7 +23,7 @@ EDITS = [
 
 PLAY = r"""  /* a visitor's turn: the phone scene, with their own list of swipes and its own clock */
   let play = null, told = '';
-  const PAGE_AT = SEQ[0].dur + 0.01;                                   // where the film goes on afterwards: the ball bounces into the next scene
+  const PAGE_AT = PHONE_AT + PHONE.dur + 0.01;                                   // where the film goes on afterwards: the ball bounces into the next scene
   const lastOf = list => list[list.length - 1];
   const current = () => { let c = 'start'; play.list.forEach(s => { if (play.t >= s[0]) c = s[1]; }); return c === 'stand' ? 'me' : c; };
   const playing = () => {
@@ -48,8 +48,8 @@ PLAY = r"""  /* a visitor's turn: the phone scene, with their own list of swipes
   const become = name => {
     const joins = !play;
     if (!play) {
-      const [scene, local] = seqAt(at % T);
-      if (scene !== SEQ[0]) return;                                                               // only while the film is in that scene
+      const [scene, local] = seqAt(calm.matches && !asked ? STILL : at % T);
+      if (scene !== PHONE) return;                                                               // only while the film is in that scene
       play = { t: local, list: SWIPES.filter(s => s[0] <= local), rocket: 9999, spent: local };                    // the ten seconds began with the scene
     }
     if (play.spent >= 10) return;
@@ -65,10 +65,11 @@ PLAY = r"""  /* a visitor's turn: the phone scene, with their own list of swipes
   const tell = n => {                                             // the moment the film is in, for the headline
     const [scene, local] = seqAt(n / FPS);
     let now = scene.name.split('· ')[1];
-    if (play) now = current(); else if (scene === SEQ[0]) { now = 'start'; SWIPES.forEach(s => { if (local >= s[0]) now = s[1]; }); }
-    if (play || scene === SEQ[0]) el.dispatchEvent(new CustomEvent('left', { detail: Math.max(0, play ? 10 - play.spent : SEQ[0].dur - local) }));      // seconds until the film goes on
+    if (play) now = current(); else if (scene === SEQ[0] && local < 1.8) now = 'start';      // it opens on the white page
+    else if (scene === PHONE) { now = 'start'; SWIPES.forEach(s => { if (local >= s[0]) now = s[1]; }); }
+    if (play || scene === PHONE) el.dispatchEvent(new CustomEvent('left', { detail: Math.max(0, play ? 10 - play.spent : PHONE.dur - local) }));      // seconds until the film goes on
     const key = now + (play ? play.spent < 10 ? '*' : '-' : ''); if (key === told) return; told = key;
-    el.dispatchEvent(new CustomEvent('moment', { detail: { now, open: play ? play.spent < 10 : scene === SEQ[0] } }));
+    el.dispatchEvent(new CustomEvent('moment', { detail: { now, open: play ? play.spent < 10 : scene === PHONE } }));
   };
   const draw = n => {"""
 
