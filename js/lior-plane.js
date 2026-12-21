@@ -177,9 +177,6 @@ function dress(cx, top, hem, sitting = false) {
   g += `<path d="M${cx-51},${hem-9} Q${cx},${hem-1} ${cx+51},${hem-9}" stroke="${INK}" stroke-width="1.6" fill="none" stroke-dasharray="4 5" stroke-linecap="round"/>`;
   return g;
 }
-const FILTER = id => `<defs><filter id="${id}" x="-10%" y="-10%" width="120%" height="120%">
-  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${typeof seed === 'undefined' ? 1 : seed}"/>
-  <feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`;
 const ME_X = 280, ME_HEAD = [280, 178], LI_X = 520, LI_HEAD = [520, 163];
 const FLOOR = 420, TABLE_TOP = 318;
 const pop = (x, y, sx, sy, inner) => (sx <= 0.001 || sy <= 0.001) ? '' : `<g transform="translate(${x},${y}) scale(${f(sx)},${f(sy)}) translate(${-x},${-y})">${inner}</g>`;
@@ -197,7 +194,7 @@ const ease = x => x * x * (3 - 2 * x);
 const ramp = (t, a, b) => ease(clamp((t - a) / (b - a)));
 const bump = (t, a, b) => between(t, a, b) ? Math.sin(Math.PI * (t - a) / (b - a)) : 0;
 const between = (t, a, b) => t >= a && t < b;
-const polyD = P => `M${P.map(p => f(p[0]) + ',' + f(p[1])).join(' L')}Z`;
+const polyD = P => `M${P.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' L')}Z`;
 function teePoly(cx, top, bottom) {
   return [[cx-46,top+8],[cx-40,top+1],[cx-16,top],[cx-8,top+5],[cx,top+6],[cx+8,top+5],[cx+16,top],[cx+40,top+1],[cx+46,top+8],
           [cx+58,top+42],[cx+45,top+48],[cx+45,bottom],[cx-45,bottom],[cx-45,top+48],[cx-58,top+42]];
@@ -207,7 +204,7 @@ const spring = (t, w = 13, d = 8) => t <= 0 ? 0 : 1 - Math.exp(-d * t) * Math.co
 const TAU = Math.PI * 2;
 const Lm = (p0, c, p1, w0, wm, w1) => ({ p: [p0, c, p1], w: [w0, wm, w1] });
 function limbPath(l) {
-  const [a, c, b] = l.p, w = l.w.map(x => Math.max(0, x)), n = 14, A = [], Z = [];
+  const [a, c, b] = l.p, w = l.w.map(x => Math.max(0, x)), n = 40, A = [], Z = [];
   let h = 0, tx = 0, ty = 1;
   for (let i = 0; i <= n; i++) {
     const u = i / n, v = 1 - u;
@@ -218,10 +215,10 @@ function limbPath(l) {
     A.push([x - ty*h, y + tx*h]); Z.unshift([x + ty*h, y - tx*h]);
   }
   const cap = [];
-  for (let i = 1; i < 6; i++) { const q = i / 6 * Math.PI; cap.push([b[0] - ty*h*Math.cos(q) + tx*h*Math.sin(q), b[1] + tx*h*Math.cos(q) + ty*h*Math.sin(q)]); }
+  for (let i = 1; i < 12; i++) { const q = i / 12 * Math.PI; cap.push([b[0] - ty*h*Math.cos(q) + tx*h*Math.sin(q), b[1] + tx*h*Math.cos(q) + ty*h*Math.sin(q)]); }
   return polyD([...A, ...cap, ...Z]);
 }
-const ring = (cx, cy, rx, ry, start = -Math.PI/2) => Array.from({ length: 40 }, (_, i) => [cx + Math.cos(start + i/40*TAU) * rx, cy + Math.sin(start + i/40*TAU) * ry]);
+const ring = (cx, cy, rx, ry, start = -Math.PI/2) => Array.from({ length: 90 }, (_, i) => [cx + Math.cos(start + i/90*TAU) * rx, cy + Math.sin(start + i/90*TAU) * ry]);
 function mk(o) {
   return Object.assign({
     tail: Lm([0,-150],[0,-150],[0,-150],0,0,0), neck: [0,-200], neckW: 16, shoe: 1, hand: 1, legInk: 0, crease: 0,
@@ -473,7 +470,7 @@ function drawFront(t) {
   let g = `<clipPath id="desk"><rect x="0" y="0" width="400" height="${D}"/></clipPath><g clip-path="url(#desk)">${drawRig(F, o)}</g>`;
   g += `<path d="M${X - 51},${D - 4} L${X - 48},${D - 59} Q${X - 47},${D - 66} ${X - 40},${D - 66} L${X + 40},${D - 66} Q${X + 47},${D - 66} ${X + 48},${D - 59} L${X + 51},${D - 4} Z" ${W}/><circle cx="${X}" cy="${D - 36}" r="6" fill="${INK}"/>`;
   g += `<path d="M${X - 118},${D} L${X + 118},${D}" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`;
-  return { g, cam: [70, 120, 260, 220], calm: true };
+  return { g, cam: [70, 120, 260, 220] };
 }
 const PLANE_DUR = 104 / 12, P_OUT = [[308, 70], [425, 60], [385, -75], [225, -5]], P_IN = [[128, 70], [85, -75], [400, -72], [262, 28]];
 const planeG = (x, y, rot, s = 1) => `<g transform="translate(${f(x)},${f(y)}) rotate(${f(rot)}) scale(${s.toFixed(3)})"><path d="M36,0 L-26,-20 L-14,0 Z" ${W}/><path d="M36,0 L-14,0 L-20,18 Z" ${W}/><path d="M36,0 L-14,0 L-26,8 Z" ${B}/></g>`;
@@ -524,7 +521,7 @@ function drawPlane(now) {
   const front = t < 0.9 || t > 3.95;                                                             // leaves in front of her, passes behind her head
   let g = (front ? '' : air) + li + (front ? air : '');
   if (between(t, 4.25, 4.45)) g += burst(258, 30, 40, 36, (t - 4.25) / 0.2, 8, 14);
-  return { g, cam: [45, -72, 350, 506], calm: true };
+  return { g, cam: [45, -72, 350, 506] };
 }
 const MINI = {
   'lior-plane': { name: 'lior-plane', dur: PLANE_DUR, draw: t => drawPlane(t), still: 0, label: 'A cartoon designer throws a paper plane, waits, and gets the plane back in her curly hair' },
@@ -548,9 +545,7 @@ function mount(el) {
   el.replaceChildren(svg);
   const draw = n => {
     const t = n / FPS, [scene, local] = seqAt(t), r = scene.draw(local), cam = (r.cam || CAM).map(f);
-    const area = 'filterUnits="userSpaceOnUse" x="' + cam[0] + '" y="' + cam[1] + '" width="' + cam[2] + '" height="' + cam[3] + '"';
-    let s = (FILTER('wob').replace('x="-10%" y="-10%" width="120%" height="120%"', area).replace(/seed="\d+"/, 'seed="' + ((r.calm ? Math.floor(n / 4) : n) % 5 + 1) + '"').replace('scale="3.2"', r.calm ? 'scale="1.6"' : 'scale="3.2"') + '<g filter="url(#wob)">' + (r.g ?? r) + '</g>');
-    s = s.replace(/id="(\w+)"/g, 'id="' + id + '-$1"').replace(/url\(#(\w+)\)/g, 'url(#' + id + '-$1)');
+    const s = String(r.g ?? r).replace(/id="(\w+)"/g, 'id="' + id + '-$1"').replace(/url\(#(\w+)\)/g, 'url(#' + id + '-$1)');
     svg.setAttribute('viewBox', cam.join(' ')); svg.innerHTML = s;
   };
   const frames = Math.round(T * FPS), calm = matchMedia('(prefers-reduced-motion: reduce)');
