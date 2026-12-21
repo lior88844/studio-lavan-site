@@ -6,6 +6,7 @@ Image sizes are read with macOS `sips` (or ffprobe / ffmpeg where sips is missin
 small copies for the reel are made into assets/img/thumb/.
 """
 import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -662,6 +663,19 @@ MAKE = ["Web design & development", "AI visual creative", "UX & UI", "Motion des
 
 # The homepage: the people on a white page, then the work.
 HOME_WHITE = "Every project starts on a white page."
+# the end of that sentence follows the film (js/hero.js says which moment it is in): scenes first, then what Arnon becomes
+HOME_ENDS = {
+    "start": "on a white page.", "responsive": "on a white page.", "timeline": "with a good cut.", "wireframe": "with a sketch.", "construction": "with a hard hat.",
+    "dog": "with a dog.", "bird": "with a bird.", "rocket": "with a rocket.", "cursor": "with a click.", "ball": "with a bounce.", "me": "with Arnon.",
+}
+# what a visitor can turn him into: the same little icons as on Lior's phone in the film
+BECOME = [
+    ("dog", '<g class="ink"><ellipse cx="0" cy="5" rx="8" ry="6.5"/><circle cx="-9" cy="-4" r="3.4"/><circle cx="-3" cy="-9" r="3.4"/><circle cx="4" cy="-9" r="3.4"/><circle cx="10" cy="-4" r="3.4"/></g>'),
+    ("bird", '<path d="M-15,-1 Q-7,-8 0,6 Q7,-8 15,-1"/>'),
+    ("rocket", '<path class="ink" d="M0,-15 Q9,-5 6,8 L-6,8 Q-9,-5 0,-15Z"/><path d="M-3,12 L-3,16 M3,12 L3,16"/>'),
+    ("cursor", '<path class="ink" d="M8,-13 L8,9 L2,4 L-2,12 L-6,10 L-2,2 L-9,2 Z"/>'),
+    ("ball", '<circle cx="0" cy="0" r="12"/><path d="M-12,0 L12,0 M-7,-9 Q0,0 -7,9 M7,-9 Q0,0 7,9"/>'),
+]
 HOME_INTRO = "We’re Lior and Arnon. We design and build websites, AI visuals and motion."
 # The work, in order. Each project's first picture stands in the middle under its name; its others stand small at its sides.
 HOME_ORDER = ["tel-aviv-jazz", "raanana-jazz", "motion-design", "asaro", "gig-posters",
@@ -669,6 +683,7 @@ HOME_ORDER = ["tel-aviv-jazz", "raanana-jazz", "motion-design", "asaro", "gig-po
 
 # The homepage's drawn boxes, one per project, are in _build/boxes.py.
 exec((SITE / "_build/boxes.py").read_text(encoding="utf-8"))
+exec((SITE / "_build/hero.py").read_text(encoding="utf-8"))      # film_page(): the additions to the homepage film
 
 # What we do: a line about each service in MAKE, the project it links to, and its drawing (black line on white, like the hero).
 SERVICES = [
@@ -806,14 +821,18 @@ def home():
         works += (f'\n      <li class="rise" id="{s}"><a class="k-item" href="work/{s}/" style="--c:{c};--c2:{c2}"><span class="k-art" aria-hidden="true">'
                   f'<svg viewBox="0 0 360 240">{back}</svg>{shots}<svg viewBox="0 0 360 240">{front}</svg></span>'
                   f'<strong class="k-name">{esc(p["short"])}</strong><span class="k-cap">{esc(p["services"])}</span></a></li>')
+    become = "".join(f'<button type="button" data-become="{n}" aria-label="{n}" title="{n}"><svg viewBox="-20 -20 40 40" aria-hidden="true">{art}</svg></button>' for n, art in BECOME)
     face = lambda who, w, h: f'<img class="face-{who}" src="assets/img/clock/{who}.svg" width="{w}" height="{h}" alt="">'
     body = f"""{wordmark(root)}{chrome(root, "home")}
 <main id="main">
   <section class="people">
-    <div class="hero" data-hero-animation></div>
-    <script src="{asset('js/hero-animation.js')}" defer></script>
+    <div class="stage">
+      <div class="hero" data-hero-animation></div>
+      <div class="become" role="group" aria-labelledby="become-title"><p id="become-title">Make Arnon a…</p>{become}</div>
+    </div>
+    <script src="{asset('js/hero.js')}" defer></script>
     <div class="people-text">
-      <h1>{HOME_WHITE}</h1>
+      <h1 data-ends='{json.dumps(HOME_ENDS)}'><span class="sr-only">{HOME_WHITE}</span><span aria-hidden="true"><span class="h-start">Every project starts</span> <span class="h-end">{HOME_ENDS['start']}</span></span></h1>
       <p>{HOME_INTRO}</p>
       <a class="big-button" href="#work-title" data-umami-event="See the work">See the work</a>
     </div>
@@ -1101,6 +1120,7 @@ def moved(old, new):
 """)
 
 
+film_page(SITE, save)      # js/hero.js
 home()
 desk()
 about()

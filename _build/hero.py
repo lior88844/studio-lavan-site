@@ -1,0 +1,78 @@
+"""The homepage film: js/hero-animation.js (Arnon's, never edited by hand) with three additions, saved as js/hero.js.
+It opens on the phone scene, says which moment it is in (the headline follows), and lets visitors choose what Arnon becomes.
+If Arnon sends a new film and one of the places below has changed, the build stops here and names it."""
+import re
+
+EDITS = [
+    # the phone scene: a moment of plain white page first, and its list of swipes can be swapped while a visitor plays
+    (r"const SWIPES = \[\[0\.25, 'dog'\], \[1\.7, 'cursor'\], \[4\.2, 'ball'\]\];", "let SWIPES = [[2, 'dog'], [3.9, 'cursor'], [6.4, 'ball']];"),
+    (r"const CURSOR_T = swipeT", "let CURSOR_T = swipeT"),
+    (r"const STAND_UP = 0\.85, PHONE_END = BALL_T \+ 1\.55, SIT_AT", "let PHONE_END = BALL_T + 1.55;\nconst STAND_UP = 0.85, SIT_AT"),
+    (r"\['me', \.\.\.SWIPES\.map\(s => s\[1\]\)\]", "['me', ...SWIPES.map(s => s[1] === 'stand' ? 'me' : s[1])]"),
+    # the film is a loop, so it can start anywhere: phone, page, timeline, wireframe, construction
+    (r"const SEQ = HERO;", "const SEQ = [...HERO.slice(2), ...HERO.slice(0, 2)];"),
+    (r"const STILL = [^;]+;", "const STILL = 3;"),
+    (r"r = scene\.draw\(local\), cam", "r = play ? playing() : scene.draw(local), cam"),
+    (r"const n = Math\.floor\(at \* FPS\) % frames; if \(n !== last\) draw\(last = n\);",
+     "if (play) step(Math.min(250, now - was) / 1000); was = now;\n    const n = Math.floor(at * FPS) % frames; if (n !== last) { draw(last = n); tell(n); }"),
+    (r"let raf = 0, at = 0,", "let was = 0, raf = 0, at = 0,"),
+    (r"prev = performance\.now\(\); raf", "prev = was = performance.now(); raf"),
+    (r"  const draw = n => \{", None),
+    (r"return el\.heroAnimation = \{", "return el.heroAnimation = { become,"),
+]
+
+PLAY = r"""  /* a visitor's turn: the phone scene, with their own list of swipes and its own clock */
+  let play = null, told = '';
+  const PAGE_AT = SEQ[0].dur + 0.01;                                   // where the film goes on afterwards: the ball bounces into the next scene
+  const lastOf = list => list[list.length - 1];
+  const current = () => { let c = 'start'; play.list.forEach(s => { if (play.t >= s[0]) c = s[1]; }); return c === 'stand' ? 'me' : c; };
+  const playing = () => {
+    const film = [SWIPES, CURSOR_T, ROCKET_T, BALL_T, PHONE_END], on = play.list.filter(s => play.t >= s[0]), c = lastOf(on);
+    SWIPES = play.list; PHONE_END = 1e9;
+    CURSOR_T = c && c[1] === 'cursor' ? c[0] : 9999; BALL_T = c && c[1] === 'ball' ? c[0] : 9999;
+    ROCKET_T = play.rocket;
+    try { return drawPhone(play.t); } finally { [SWIPES, CURSOR_T, ROCKET_T, BALL_T, PHONE_END] = film; }
+  };
+  const step = dt => {
+    play.t += dt; play.idle += dt;
+    const l = play.list, end = lastOf(l), r = l.find(s => s[1] === 'rocket');
+    if (r && play.t >= r[0]) play.rocket = r[0];
+    if (r && play.t > r[0] + 1.9) play.list = end === r ? [[r[0] + 2.6, 'ball']] : [end];          // he flew off: the next one comes out of the phone
+    if (!r && play.rocket < 9999 && play.t >= play.list[0][0]) play.rocket = 9999;
+    if (play.list.length > 4) play.list = play.list.slice(1);
+    if (play.idle < 7 || r) return;
+    const now = lastOf(play.list);
+    if (now[1] !== 'ball') play.list.push([play.t + 0.4, 'ball']);                                // nobody is playing: back to the film
+    else if (play.t > now[0] + 1.55 && (play.t - now[0] - 1.55) % 0.56 < 0.09) { play = null; at = PAGE_AT; last = -1; }
+  };
+  const become = name => {
+    if (!play) {
+      const [scene, local] = seqAt(at % T), here = scene === SEQ[0];
+      play = { t: here ? local : 0.3, list: here ? SWIPES.filter(s => s[0] <= local) : [], rocket: 9999, idle: 0 };
+    }
+    play.idle = 0;
+    if (play.list.length && lastOf(play.list)[0] > play.t) play.list.pop();
+    const before = lastOf(play.list);
+    if (!name) { const all = ['dog', 'bird', 'rocket', 'cursor', 'ball']; name = all[(all.indexOf(before ? before[1] : '') + 1) % all.length]; }
+    if (before && before[1] === name) name = 'stand';                                             // the same one again: back to himself
+    play.list.push([Math.max(play.t + 0.3, before ? before[0] + (before[1] === 'rocket' ? 2.2 : 0.4) : 0), name]);
+    if (calm.matches && !asked) { play.list = [[0.1, name]]; play.t = 1; draw(0); tell(0); play = null; return; }
+    last = -1; update();
+  };
+  const tell = n => {                                             // the moment the film is in, for the headline
+    const [scene, local] = seqAt(n / FPS);
+    let now = scene.name.split('· ')[1];
+    if (play) now = current(); else if (scene === SEQ[0]) { now = 'start'; SWIPES.forEach(s => { if (local >= s[0]) now = s[1]; }); }
+    const key = now + (play ? '*' : ''); if (key === told) return; told = key;
+    el.dispatchEvent(new CustomEvent('moment', { detail: { now, play: !!play } }));
+  };
+  const draw = n => {"""
+
+
+def film_page(site, save):
+    s = (site / "js/hero-animation.js").read_text(encoding="utf-8")
+    for find, put in EDITS:
+        put = PLAY if put is None else put
+        s, n = re.subn(find, lambda m: put, s)
+        assert n == 1, f"js/hero-animation.js has changed: found {n} of  {find}"
+    save(site / "js/hero.js", s.replace("Generated from hero.html by tools/build-web.mjs", "Made by _build/hero.py from hero-animation.js: change those, not this"))

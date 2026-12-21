@@ -101,6 +101,23 @@ body.about, body.contact-page, body.case { --bar: calc(var(--m) * 2 + 22px); }
 /* the drawing takes a little under half the height of the window, so the work already shows below it */
 .people { padding: calc(var(--m) * 2 + 44px) var(--m) 0; text-align: center; }
 .people .hero { width: min(100%, 50svh * 16 / 9); min-width: min(100%, 440px); margin: 0 auto; }
+.people .stage { position: relative; }
+.people .hero { cursor: pointer; }
+/* what a visitor can turn Arnon into: beside the drawing where there is room, under it where there isn't */
+.become { display: flex; justify-content: center; align-items: center; gap: 6px; }
+.become p { margin-right: 4px; font-family: var(--hand); font-size: 21px; line-height: 1.1; white-space: nowrap; }
+.become button { flex: none; width: 44px; height: 44px; padding: 5px; border: 2px solid var(--pen); border-radius: 50%; background: var(--paper); color: var(--pen); cursor: pointer; transition: scale 260ms var(--ease), rotate 260ms var(--ease), background-color 160ms, color 160ms; }
+.become svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.become .ink { fill: currentColor; stroke: none; }
+.become button:is(:hover, :focus-visible) { scale: 1.12; rotate: -6deg; }
+.become button:active { scale: 0.94; }
+.become button[aria-pressed="true"] { background: var(--pen); color: var(--paper); }
+@media (min-width: 1001px) and (min-aspect-ratio: 13/10) {
+  .become { position: absolute; top: 50%; left: calc(50% + min(50%, 50svh * 8 / 9) + clamp(12px, 2vw, 28px)); flex-direction: column; gap: 8px; translate: 0 -50%; }
+  .become p { margin: 0 0 4px; font-size: clamp(20px, 1.7vw, 24px); }
+}
+.home h1 { min-height: calc(var(--lines, 1) * 1.04em); }   /* the words change with the film, the page below stays put */
+.home h1 .h-start, .home h1 .h-end { display: inline-block; }
 .people-text { padding-top: clamp(14px, 2.4vh, 28px); }
 .people-text p { max-width: 40em; margin: 0.7em auto 0; font-size: clamp(17px, 0.8rem + 0.5vw, 23px); line-height: 1.4; text-wrap: balance; }
 /* the button Arnon carries in the film */
@@ -232,7 +249,7 @@ a:is(:hover, :focus-visible) > .do-go .arrow { rotate: 45deg; }
 .contact .legal { grid-column: 1 / -1; padding-top: var(--gap); text-align: right; color: #6b6b6b; }
 
 @media (max-width: 1000px) {   /* tablets: the menu takes the room it needs */
-  .home h1 { font-size: clamp(44px, min(8vw, 10svh), 84px); }
+  .home h1 { --lines: 2; font-size: clamp(44px, min(8vw, 10svh), 84px); }
 }
 
 /* ---------- motion ---------- */
@@ -398,7 +415,10 @@ html:not(.js) .person { display: none; }
   body:is(.home, .about, .contact-page, .case) { --bar: 80px; }
   .people { padding-top: 96px; }
   .people .hero { width: 100vw; margin: 0 calc(var(--m) * -1); }
-  .home h1 { font-size: clamp(42px, 13vw, 68px); }
+  .become { margin-top: 6px; gap: clamp(3px, 1.4vw, 6px); }
+  .become p { font-size: clamp(18px, 5.2vw, 21px); }
+  .become button { width: clamp(40px, 11vw, 44px); height: clamp(40px, 11vw, 44px); }
+  .home h1 { --lines: 2; font-size: clamp(36px, 11vw, 68px); }
   .w-item { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 22px; }
   .w-item + .w-item { margin-top: 120px; }
   .w-name { width: 100%; padding: 0; font-size: 13vw; }

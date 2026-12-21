@@ -21,6 +21,7 @@ Then open http://localhost:4173.
 | Layout, type and motion | `css/site.css` |
 | Page transitions, the project you are on growing, scrolling by dragging, Escape to go home, the project stream and colour flood | `js/site.js` |
 | The order of the work on the homepage | `HOME_ORDER` in `_build/build.py` |
+| The homepage film's order, the headline that follows it, and the "Make Arnon a…" buttons | `_build/hero.py`, and `HOME_ENDS` and `BECOME` in `_build/build.py`. The build makes `js/hero.js` from Arnon's `js/hero-animation.js`; if a new film no longer fits, the build stops and says where |
 | The drawn boxes of the work: colours, pictures and drawings | `_build/boxes.py` |
 | The drawn people: homepage loop, Arnon typing (js/desk.js seats Lior next to him for About; made by build.py from _build/desk.js), and Lior's paper plane on the homepage and Contact. Generated files, copied from `PeopleAnimation/web`; don't edit them here | `js/hero-animation.js`, `js/me-front.js`, `js/lior-plane.js` |
 | Pictures | `assets/img/<project>/` (smaller copies are made automatically in `assets/img/thumb/` and `assets/img/home/`) |

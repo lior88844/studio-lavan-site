@@ -190,6 +190,22 @@
       const middle = new IntersectionObserver((es) => es.forEach((en) => light(en.target, en.isIntersecting)), { rootMargin: '-50% 0px -50% 0px' });
       boxes.forEach((box) => middle.observe(box));
     }
+    /* the headline follows the film, and visitors choose what Arnon becomes */
+    const h1 = document.querySelector('h1[data-ends]'), hero = document.querySelector('.hero'), picks = [...document.querySelectorAll('[data-become]')];
+    const ends = JSON.parse(h1.dataset.ends), first = h1.querySelector('.h-start'), end = h1.querySelector('.h-end');
+    hero.addEventListener('moment', (e) => {
+      const { now, play } = e.detail, words = ends[now];
+      picks.forEach((b) => b.setAttribute('aria-pressed', String(play && b.dataset.become === now)));
+      if (!words || words === end.textContent) return;
+      const was = first.getBoundingClientRect().left;
+      end.textContent = words;
+      if (reduce || !end.animate) return;
+      const by = was - first.getBoundingClientRect().left, ease = 'cubic-bezier(.2,.8,.2,1)';
+      if (by) first.animate([{ transform: `translateX(${by}px)` }, { transform: 'none' }], { duration: 420, easing: ease });
+      end.animate([{ transform: `translate(${by}px, 0.35em) rotate(3deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: ease });
+    });
+    picks.forEach((b) => b.addEventListener('click', () => hero.heroAnimation && hero.heroAnimation.become(b.dataset.become)));
+    hero.addEventListener('click', () => hero.heroAnimation && hero.heroAnimation.become());   /* a tap on the drawing: the next one */
     document.querySelector('.big-button').addEventListener('click', (e) => {   /* glide down to the work */
       const to = document.getElementById('work-title');
       e.preventDefault();
