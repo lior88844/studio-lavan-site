@@ -169,9 +169,27 @@
 
   requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('is-ready')));
 
-  /* home: each piece rises as it arrives, and the films play while they are on screen */
+  /* home: each piece rises as it arrives; a project's box gets its colours, and plays its film, while you point at it */
   if (body.classList.contains('home')) {
-    const rise = [...document.querySelectorAll('.rise')], films = [...document.querySelectorAll('.home main video')];
+    const rise = [...document.querySelectorAll('.rise')], boxes = [...document.querySelectorAll('.k-item')];
+    const light = (box, on) => {
+      box.classList.toggle('is-lit', on);
+      const film = box.querySelector('video');
+      if (!film || reduce) return;
+      if (on) film.play().catch(() => {}); else { film.pause(); film.classList.remove('is-playing'); }
+    };
+    boxes.forEach((box) => {
+      const film = box.querySelector('video');
+      if (film) film.addEventListener('playing', () => film.classList.add('is-playing'));
+      box.addEventListener('focus', () => { if (box.matches(':focus-visible')) light(box, true); });
+      box.addEventListener('blur', () => light(box, false));
+      box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') light(box, true); });
+      box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !box.classList.contains('is-going')) light(box, false); });
+    });
+    if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {   /* no pointer: the box crossing the middle of the screen */
+      const middle = new IntersectionObserver((es) => es.forEach((en) => light(en.target, en.isIntersecting)), { rootMargin: '-50% 0px -50% 0px' });
+      boxes.forEach((box) => middle.observe(box));
+    }
     if (!('IntersectionObserver' in window)) rise.forEach((el) => el.classList.add('is-seen'));
     else {
       const io = new IntersectionObserver((es) => es.forEach((en) => {
@@ -179,10 +197,6 @@
         en.target.classList.add('is-seen'); io.unobserve(en.target);
       }), { rootMargin: '0px 0px -10% 0px' });
       rise.forEach((el) => io.observe(el));
-      if (!reduce) {
-        const play = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => { if (isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.35 });
-        films.forEach((v) => { v.addEventListener('playing', () => v.classList.add('is-playing')); play.observe(v); });
-      }
     }
   }
 

@@ -784,6 +784,9 @@ HOME_INTRO = "Studio Lavan is Lior and Arnon. We make websites, interfaces, AI v
 HOME_ORDER = ["tel-aviv-jazz", "posters-in-motion", "raanana-jazz", "motion-graphics", "asaro", "european-vacation",
               "gig-posters", "4m", "musician-websites", "office-lights", "adir-capital", "apps", "peretz-schloss"]
 
+# The homepage's drawn boxes, one per project, are in _build/boxes.py.
+exec((SITE / "_build/boxes.py").read_text(encoding="utf-8"))
+
 # What we do: a line about each service in MAKE, the project it links to, and its drawing (black line on white, like the hero).
 SERVICES = [
     ("Designed and built by the same two people, so what you approve is what goes live.", "tel-aviv-jazz",
@@ -907,22 +910,21 @@ def home():
         tag, href = ("a", f' href="work/{slug}/"') if slug else ("div", "")
         clients += (f'<li><{tag} class="client"{href}><img src="{src}" width="{w}" height="{h}" style="--h:{high}px" alt="{esc(name)}" decoding="async"></{tag}></li>')
 
-    # the work in two columns; on a phone the columns dissolve and --o puts the projects back in order
-    # each project goes to the column that is shorter so far, so both end at about the same place
-    cols, tall = ["", ""], [0, 0.35]
-    for i, s in enumerate(HOME_ORDER):
-        p = by_slug[s]
-        src, _, alt = p["reel"][0]
-        small, big = thumb(src), scaled(src, "home", 1600, 3)
-        (sw, _), (bw, bh) = size(small), size(big)
-        c = 0 if tall[0] <= tall[1] else 1
-        ar = bw / bh
-        tall[c] += (0.72 if ar < 0.72 else 1) / ar + 0.34
-        cols[c] += (f'\n      <a class="k-item rise{" is-tall" if bw / bh < 0.72 else ""}" id="{s}" href="work/{s}/" style="--o:{i}">'
-                        f'<span class="k-pic" style="--ar:{bw / bh:.4f}"><img src="{big}" srcset="{small} {sw}w, {big} {bw}w" sizes="(max-width: 760px) 92vw, 46vw" '
-                        f'width="{bw}" height="{bh}" alt="{esc(alt)}" loading="lazy" decoding="async">{loop(p.get("film"))}</span>'
-                        f'<strong class="k-name">{esc(p["short"])}</strong><span class="k-cap">{esc(p["services"])}</span></a>')
-    works = "".join(f'\n    <div class="k-col">{c}\n    </div>' for c in cols)
+    # the work in drawn boxes, three and then two, like "Why us"
+    assert sorted(BOXES) == sorted(by_slug), "_build/boxes.py must draw every project once"
+    works = ""
+    for s in HOME_ORDER:
+        p, (c, c2, pics, back, front) = by_slug[s], BOXES[s]
+        shots = ""
+        for f, x, y, w, h, corner, turn, plays, at in pics:
+            src = scaled("assets/img/" + f, "box", 700, 3)
+            sw, sh = size(src)
+            place = f"--x:{x / 3.6:.3f}%;--y:{y / 2.4:.3f}%;--w:{w / 3.6:.3f}%;--h:{h / 2.4:.3f}%;--r:{corner / 3.6:.3f}cqw" + (f";rotate:{turn}deg" if turn else "") + (f";--at:{at}" if at else "")
+            shots += (f'<span class="k-pic{" is-loose" if turn else ""}" style="{place}"><img src="{src}" width="{sw}" height="{sh}" alt="" loading="lazy" decoding="async">'
+                      f'{loop(p.get("film")) if plays else ""}</span>')
+        works += (f'\n      <li class="rise" id="{s}"><a class="k-item" href="work/{s}/" style="--c:{c};--c2:{c2}"><span class="k-art" aria-hidden="true">'
+                  f'<svg viewBox="0 0 360 240">{back}</svg>{shots}<svg viewBox="0 0 360 240">{front}</svg></span>'
+                  f'<strong class="k-name">{esc(p["short"])}</strong><span class="k-cap">{esc(p["services"])}</span></a></li>')
     face = lambda who, w, h: f'<img src="assets/img/clock/{who}.svg" width="{w}" height="{h}" alt="">'
     body = f"""{wordmark(root)}{chrome(root, "home")}
 <main id="main">
@@ -946,8 +948,8 @@ def home():
   </section>
   <section class="part" id="work" aria-labelledby="work-title">
     <h2 class="part-title rise" id="work-title">Selected work</h2>
-    <div class="works">{works}
-    </div>
+    <ul class="works">{works}
+    </ul>
   </section>
   <section class="part" aria-labelledby="why-title">
     <h2 class="part-title rise" id="why-title">Why us</h2>
