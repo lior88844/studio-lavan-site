@@ -125,7 +125,7 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 .js .pull-say { scale: none; opacity: 1; transition: none; max-width: 270px; margin-top: 13vh; font-size: clamp(20px, 1.8vw, 27px); }
 .pull-say .tail { left: auto; right: -36px; scale: -1 1; }
 .pull-say .k-art { width: clamp(150px, 26vh, 210px); margin: 0; }
-.pull-dog { --w: clamp(200px, min(23vw, 38vh), 340px); position: absolute; right: 0; bottom: calc(4px - var(--w) * 21 / 330); width: var(--w); pointer-events: none; }   /* his paws on the bottom edge of the page: the drawing has 21 of its 330 units under them */
+.pull-dog { --w: clamp(145px, min(16vw, 26.5vh), 238px); position: absolute; right: 0; bottom: calc(4px - var(--w) * 21 / 330); width: var(--w); pointer-events: none; }   /* his paws on the bottom edge of the page: the drawing has 21 of its 330 units under them */
 .pull-menu.is-calling .pull-in > .pull-guide { opacity: 1; translate: 0; transition: none; }   /* she stays to call him */
 .is-free .pull-dog { filter: drop-shadow(2.5px 0 #fff) drop-shadow(-2.5px 0 #fff) drop-shadow(0 2.5px #fff) drop-shadow(0 -2.5px #fff); }   /* so he can be seen on the black */
 .is-leaving .pull-in > :not(.pull-close) { opacity: 0; transition: opacity 260ms; }
@@ -477,7 +477,7 @@ html:not(.js) .person { display: none; }
   .js .pull-say { font-size: 20px; padding: 0.5em 0.7em; border-radius: 20px; margin: 0 8px 14px 0; }
   .pull-say .k-art { width: 122px; }
   .pull-say .tail { right: 36px; top: calc(100% - 7px); width: 24px; height: 26px; scale: 1; rotate: -78deg; }
-  .pull-dog { --w: 138px; }
+  .pull-dog { --w: 104px; }
   body:is(.home, .about, .contact-page, .case) { --bar: 60px; }
   .people { padding-top: 96px; }
   .people .hero { width: 100vw; margin: 0 calc(var(--m) * -1); }
