@@ -473,15 +473,15 @@ function figure(el, pose, box) {      // box: x, y, width and height of the draw
 /* ---------- the menu as cloth ---------- */
 const DOG = [-150, 170, 330, 272], HER = [-125, -40, 250, 462];
 const panel = menu.querySelector('.pull-panel'), him = menu.querySelector('.pull-dog'), holdY = () => him.offsetTop + him.offsetHeight * (BITE[1] - DOG[1]) / DOG[3], page = () => [...document.body.children].filter(e => e !== menu && !/^(SCRIPT|STYLE)$/.test(e.tagName) && !e.classList.contains('skip'));
-let dogFig, liorFig, moved = [], open = false, x = 0, away = 1, raf = 0, times = 0, hy = 0;
+let dogFig, liorFig, moved = [], open = false, x = 0, away = 1, raf = 0, times = 0, calls = 0, hy = 0;
 const width = () => phone() ? innerWidth * 0.66 : Math.min(Math.max(innerWidth * 0.5, 470), 780);
 const inOut = u => u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2, out = u => 1 - (1 - u) ** 2;
-let lag = 0, v = 0;
+let lag = 0, v = 0, own = null;      // own: where he is once he has let go of the menu
 function place() {      // x: how far the menu is pulled in. The edge follows his teeth at once; above and below it the cloth lags behind
   const w = innerWidth, h = innerHeight, L = Math.min(190, lag), pts = [];
   for (let i = 0; i <= 24; i++) { const y = h * i / 24, d = (y - hy) / (h * 0.3); pts.push(`${(w - x + (x > 1 ? L * (1 - Math.exp(-d * d)) + Math.sin(i * 1.9) * 1.6 + 1 : 2)).toFixed(1)} ${y.toFixed(1)}`); }
   panel.style.clipPath = `path("M${w + 2} 0L${pts.join('L')}L${w + 2} ${h}Z")`;
-  him.style.translate = `${(-x + away * (him.offsetWidth + 20)).toFixed(1)}px 0`;
+  him.style.translate = `${(own ?? -x + away * (him.offsetWidth + 20)).toFixed(1)}px 0`;
 }
 function play(toX, xAt, xMs, toAway, aAt, aMs) {
   cancelAnimationFrame(raf);
@@ -495,6 +495,26 @@ function play(toX, xAt, xMs, toAway, aAt, aMs) {
       if (u === 1 && w === 1 && Math.abs(lag) < 0.6 && Math.abs(v) < 6) { lag = v = 0; place(); done(); return; }
       if (u === 1 && w === 1 && toX === 0) { lag = v = 0; place(); done(); return; }
       place(); raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  });
+}
+
+/* closing: Lior calls, he lets go and runs in to her, and the menu closes behind him */
+function come(fast) {
+  cancelAnimationFrame(raf);
+  return new Promise(done => {
+    const t0 = performance.now(), x0 = x, from = -x + away * (him.offsetWidth + 20), to = him.offsetWidth + 30; let prev = t0, free = false, runs = false;
+    const step = now => {
+      const t = (now - t0) / fast, dt = Math.min(40, now - prev) / 1000, was = x; prev = now;
+      if (!free && t > 420) { free = true; menu.classList.add('is-free'); dogFig.k = dogFig.to = 0; dogFig.redraw(); v -= 900; }      // the edge swings back when he opens his mouth
+      if (!runs && t > 600) { runs = true; dogFig.walk = 1; }
+      const r = Math.min(1, Math.max(0, (t - 600) / 760)), u = Math.min(1, Math.max(0, (t - 960) / 560));
+      own = from + (to - from) * r ** 1.5; x = x0 * (1 - inOut(u));
+      v += ((x - was) * 200 - lag * 150 - v * 15) * dt; lag += v * dt;
+      place();
+      if (u === 1) { done(); return; }
+      raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
   });
@@ -531,6 +551,7 @@ async function toggle(to, keys) {
   if (!dogFig) { dogFig = figure(him, dog, DOG); liorFig = figure(menu.querySelector('.pull-her'), lior, HER); }
   if (to) {
     const fast = times++ ? 0.72 : 1, bar = innerWidth - doc.clientWidth;      // he is quicker once you have seen it
+    own = null; menu.classList.remove('is-calling', 'is-free');
     moved = page();
     menu.classList.add('is-open'); doc.classList.add('is-pulled'); document.body.style.paddingRight = bar ? bar + 'px' : '';
     moved.forEach(e => { e.inert = true; });
@@ -544,15 +565,15 @@ async function toggle(to, keys) {
     tour = phone() ? setTimeout(show, 2100) : setTimeout(say, 2300, null, 'Point at one, I’ll draw it.');
     if (still) { x = width(); away = 0; place(); } else await play(width(), 290 * fast, 620 * fast, 0, 0, 270 * fast);
   } else {
-    menu.classList.remove('is-in'); dogFig.walk = 1; wait(330).then(() => { if (!open) dogFig.to = dogFig.k = 0; });
-    if (still) { x = 0; away = 1; place(); } else await play(0, 0, 400, 1, 260, 260);
+    menu.classList.remove('is-in');
+    if (still) { x = 0; away = 1; place(); } else { menu.classList.add('is-calling'); say(null, 'Arnon, come!'); await come(calls++ ? 0.8 : 1); }
     if (open) return;
     reset(); if (keys) btn.focus({ preventScroll: true });
   }
 }
 function reset() {
-  cancelAnimationFrame(raf); stopTour(); open = false; x = lag = v = 0; away = 1; place(); btn.setAttribute('aria-expanded', 'false');
-  menu.classList.remove('is-open', 'is-in'); doc.classList.remove('is-pulled'); document.body.style.paddingRight = '';
+  cancelAnimationFrame(raf); stopTour(); open = false; own = null; x = lag = v = 0; away = 1; place(); btn.setAttribute('aria-expanded', 'false');
+  menu.classList.remove('is-open', 'is-in', 'is-calling', 'is-free'); doc.classList.remove('is-pulled'); document.body.style.paddingRight = '';
   moved.forEach(e => { e.inert = false; });
   if (dogFig) { dogFig.run(false); liorFig.run(false); }
 }

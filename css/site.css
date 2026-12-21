@@ -126,6 +126,8 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 .pull-say .tail { left: auto; right: -36px; scale: -1 1; }
 .pull-say .k-art { width: clamp(150px, 26vh, 210px); margin: 0; }
 .pull-dog { --w: clamp(200px, min(23vw, 38vh), 340px); position: absolute; right: 0; bottom: calc(4px - var(--w) * 21 / 330); width: var(--w); pointer-events: none; }   /* his paws on the bottom edge of the page: the drawing has 21 of its 330 units under them */
+.pull-menu.is-calling .pull-in > .pull-guide { opacity: 1; translate: 0; transition: none; }   /* she stays to call him */
+.is-free .pull-dog { filter: drop-shadow(2.5px 0 #fff) drop-shadow(-2.5px 0 #fff) drop-shadow(0 2.5px #fff) drop-shadow(0 -2.5px #fff); }   /* so he can be seen on the black */
 .is-leaving .pull-in > :not(.pull-close) { opacity: 0; transition: opacity 260ms; }
 
 .legal { color: var(--mute); }
