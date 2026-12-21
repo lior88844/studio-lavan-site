@@ -804,14 +804,14 @@ SERVICES = [
 ]
 # Who we worked with: their own logos in one ink, the name (read aloud, not shown), the project it links to (empty: no project page yet), and its height on the page in px.
 CLIENTS = [
+    ("tel-aviv-yafo.png", "Tel Aviv-Yafo Municipality", "tel-aviv-jazz", 104),
+    ("raanana-city.png", "Raanana Municipality", "raanana-jazz", 120),
     ("tel-aviv-jazz.png", "Tel Aviv-Jaffa Jazz Festival", "tel-aviv-jazz", 116),
     ("teder.png", "Teder", "tel-aviv-jazz", 100),
     ("asaro.svg", "Asaro Bakery & Café", "asaro", 72),
     ("plasan.png", "Plasan", "", 52),
-    ("tel-aviv-yafo.png", "Tel Aviv-Yafo Municipality", "tel-aviv-jazz", 104),
     ("raanana-jazz.png", "Raanana Jazz Festival", "raanana-jazz", 100),
     ("amit-friedman.png", "Amit Friedman", "musician-websites", 80),
-    ("raanana-city.png", "Raanana Municipality", "raanana-jazz", 120),
     ("mindwayz.svg", "Mindwayz", "", 46),
     ("muza.png", "Muza", "", 88),
     ("peretz-schloss.png", "Peretz Schloss", "peretz-schloss", 78),
