@@ -353,54 +353,8 @@ PROJECTS = [
         ],
     },
     {
-        "slug": "karov-iii",
-        "num": "04",
-        "name": "Karov III",
-        "short": "Karov III",
-        "category": "Culture, Film",
-        "services": "Signage",
-        "meta": ["Culture, Film", "Wayfinding signs, A3", "Teder, Beit Romano, Tel Aviv"],
-        "description": "Signs for a free retrospective of Israeli cinema at Beit Romano: each room, what is on, and which way.",
-        "reel": [
-            ("assets/img/karov-iii/signs-overview.jpg", "Signs", "Five pink A3 signs side by side, each headed Karov III in Hebrew."),
-            ("assets/img/karov-iii/sign-matmon-left.jpg", "Matmon", "A pink A3 sign for the Matmon room: three film times and an arrow pointing left."),
-        ],
-        "stream": [
-            ("img", "wide", "", "assets/img/karov-iii/signs-overview.jpg", "Five pink A3 signs side by side: three for the Matmon room and two for the Pop-Up Room, with arrows pointing left, right or nowhere.",
-             "The idea", "Name the room, then point",
-             ["Karov III was a free retrospective of Israeli cinema at Beit Romano, 9 Jaffa Road, Tel Aviv, with Teder. Every room got an A3 sign in the event's pink.",
-              "The room's name is the biggest thing on the sign. Under it, what is on and when. At the bottom, one arrow."]),
-            ("facts", "wide", "", [("5", "A3 signs, made for print"), ("2", "rooms: Matmon and the Pop-Up Room"),
-                                   ("3", "films on the Matmon schedule, from 14:00 to 23:00"), ("2", "colours: pink and dark grey")], "",
-             "In numbers", "What we made", ["One sign for each room and each direction."]),
-            ("row", "wide", "", [
-                ("assets/img/karov-iii/sign-matmon-left.jpg", "Arrow left", "The Matmon sign with an arrow pointing left."),
-                ("assets/img/karov-iii/sign-matmon-none.jpg", "No arrow", "The Matmon sign without an arrow."),
-                ("assets/img/karov-iii/sign-matmon-right.jpg", "Arrow right", "The Matmon sign with an arrow pointing right."),
-             ], "", "Matmon", "The screening room",
-             ["Three films in a day, from 1976 to 2016, each with its time, title, director and year. The same sign in three versions, so the arrow always points the right way."]),
-            ("row", "wide", "", [
-                ("assets/img/karov-iii/sign-popup-room-left.jpg", "Arrow left", "The Pop-Up Room sign with an arrow pointing left."),
-                ("assets/img/karov-iii/sign-popup-room-right.jpg", "Arrow right", "The Pop-Up Room sign with an arrow pointing right."),
-             ], "", "Pop-Up Room", "An exhibition next door",
-             ["Somsom, an exhibition about poster collecting and original culture. Its sign carries the exhibition's name where the other carries a schedule."]),
-            ("palette", "wide", "", "", "", "Colour", "One pink, one dark grey",
-             ["Choose a colour and the page takes it. Its code is copied for you."]),
-        ],
-        "palette": [
-            ("Karov pink", "#F07EA2", "#363835", 88, "The whole sheet, edge to edge."),
-            ("Dark grey", "#363835", "#F07EA2", 12, "Type, rules and arrows."),
-        ],
-        "fonts_css": "",
-        "faces": [],
-        "credits": [
-            ("Signs", "Studio Lavan"),
-            ("Client", "Teder"),
-        ],
-    },
-    {
         "slug": "gig-posters",
-        "num": "05",
+        "num": "04",
         "name": "Gig Posters",
         "short": "Gig Posters",
         "category": "Music, Print",
@@ -484,7 +438,7 @@ PROJECTS = [
     },
     {
         "slug": "musician-websites",
-        "num": "06",
+        "num": "05",
         "name": "Websites for Musicians",
         "short": "Websites for Musicians",
         "category": "Music, Web",
@@ -530,7 +484,7 @@ PROJECTS = [
     },
     {
         "slug": "apps",
-        "num": "07",
+        "num": "06",
         "name": "FairTips & Pact",
         "short": "FairTips & Pact",
         "category": "Product, Mobile",
@@ -581,7 +535,7 @@ PROJECTS = [
     # The films live in assets/film/, so this site does not depend on any other site.
     {
         "slug": "posters-in-motion",
-        "num": "08",
+        "num": "07",
         "name": "Posters in Motion",
         "short": "Posters in Motion",
         "category": "Music, Culture",
@@ -610,7 +564,7 @@ PROJECTS = [
     },
     {
         "slug": "4m",
-        "num": "09",
+        "num": "08",
         "name": "4M",
         "short": "4M",
         "category": "Capability Demonstration",
@@ -639,7 +593,7 @@ PROJECTS = [
     },
     {
         "slug": "office-lights",
-        "num": "10",
+        "num": "09",
         "name": "Office Lights — New Studio Teaser",
         "short": "Office Lights",
         "category": "Architectural Teaser",
@@ -668,7 +622,7 @@ PROJECTS = [
     },
     {
         "slug": "peretz-schloss",
-        "num": "11",
+        "num": "10",
         "name": "Peretz Schloss Identity",
         "short": "Peretz Schloss",
         "category": "Motion Identity",
@@ -697,7 +651,7 @@ PROJECTS = [
     },
     {
         "slug": "adir-capital",
-        "num": "12",
+        "num": "11",
         "name": "Adir Capital",
         "short": "Adir Capital",
         "category": "Capability Film",
@@ -726,7 +680,7 @@ PROJECTS = [
     },
     {
         "slug": "european-vacation",
-        "num": "13",
+        "num": "12",
         "name": "European Vacation",
         "short": "European Vacation",
         "category": "AI Environment Study",
@@ -754,7 +708,7 @@ PROJECTS = [
     },
     {
         "slug": "motion-graphics",
-        "num": "14",
+        "num": "13",
         "name": "Motion Graphics",
         "short": "Motion Graphics",
         "category": "Motion Graphics",
@@ -800,8 +754,6 @@ TALK = {
         7: ("L", "A bass, a cymbal, a horn, a keyboard. Now mix."), 9: ("A", "You met it on the road first.")},
     "asaro": {"open": ("They already had the photos and the words.", "So we gave them a calm page."),
         3: ("L", "One to wear, one to pin up."), 6: ("A", "The background is the colour of their paper."), 9: ("A", "I'm only here for the sufganiyot.")},
-    "karov-iii": {"open": ("Name the room.", "Then point."),
-        2: ("A", "Same sign, three arrows."), 3: ("L", "And next door, an exhibition about collecting posters.")},
     "gig-posters": {"open": ("One night.", "One poster."),
         3: ("L", "Four tries before the final."), 4: ("A", "Same bird, four colours."), 7: ("L", "A whole tour on one poster."), 10: ("A", "And a tall one for your phone.")},
     "musician-websites": {"open": ("Three players.", "Three voices."),
@@ -819,33 +771,41 @@ TALK = {
 
 ABOUT = [
     "Studio Lavan is a two-person design studio, Lior and Arnon. Lavan, <span class=\"he\" lang=\"he\">לבן</span>, is Hebrew for white: every project starts on a white page, and the colour comes from the work.",
-    "We make identities, websites, apps and motion for festivals, venues, cafés and musicians, and we build what we design. One idea, carried to every size it has to live at: a billboard, a balcony screen, a phone.",
+    "We make websites, interfaces, AI visuals and motion for festivals, venues, cafés and musicians, and we build what we design. One idea, carried to every size it has to live at: a billboard, a balcony screen, a phone.",
     "We stay small on purpose. The people who draw the work are the people you talk to.",
 ]
-MAKE = ["Identities", "Websites", "Apps", "Motion", "Posters and print", "Signage and wayfinding", "Social"]
+MAKE = ["Web design & development", "AI visual creative", "UX & UI", "Motion design & video editing"]
 
 
 # The homepage: the people on a white page, then the work.
 HOME_WHITE = "Every project starts on a white page."
-HOME_INTRO = "Studio Lavan is Lior and Arnon. We make identities, websites, apps and motion for festivals, venues, cafés and musicians."
+HOME_INTRO = "Studio Lavan is Lior and Arnon. We make websites, interfaces, AI visuals and motion for festivals, venues, cafés and musicians."
 # The work, in order. Each project's first picture stands in the middle under its name; its others stand small at its sides.
 HOME_ORDER = ["tel-aviv-jazz", "posters-in-motion", "raanana-jazz", "motion-graphics", "asaro", "european-vacation",
-              "gig-posters", "4m", "musician-websites", "office-lights", "karov-iii", "adir-capital", "apps", "peretz-schloss"]
+              "gig-posters", "4m", "musician-websites", "office-lights", "adir-capital", "apps", "peretz-schloss"]
 
-# What we do: name, a line about it, the project it links to, its picture (and film loop), the card's colour and its ink.
-# The colours come from the projects shown.
+# What we do: a line about each service in MAKE, the project it links to, and its drawing (black line on white, like the hero).
 SERVICES = [
-    ("Identities", "A mark, colours and type that hold together on a flyer, a T-shirt and a website.", "asaro", "assets/img/asaro/cappuccino.jpg", "", "#c59a66", "#141414"),
-    ("Websites", "Designed and built by the same two people, so what you approve is what goes live.", "tel-aviv-jazz", "assets/img/tlv/website.jpg", "", "#3a1b13", "#ffffff"),
-    ("Apps", "Screens for real moments, like splitting the tips at the end of a shift.", "apps", "assets/img/apps/fairtips-start.jpg", "", "#4f6b5a", "#ffffff"),
-    ("Motion", "Short films, posters that move and logos that open.", "posters-in-motion", "assets/img/posters-in-motion/poster.jpg", "posters-in-motion.mp4", "#ef8fcb", "#141414"),
-    ("Posters and print", "From a club gig to a billboard, made to be read from across the street.", "raanana-jazz", "assets/img/raanana/billboard-street-2025.jpg", "", "#8fc4ea", "#141414"),
-    ("Signage", "Signs that get people to the right stage, at night and in two languages.", "tel-aviv-jazz", "assets/img/tlv/sign-main.jpg", "", "#ffd92e", "#141414"),
+    ("Designed and built by the same two people, so what you approve is what goes live.", "tel-aviv-jazz",
+     '<rect x="20" y="16" width="300" height="200" rx="14"/><path d="M20 52H320"/><g class="ink"><circle cx="42" cy="34" r="4"/><circle cx="58" cy="34" r="4"/><circle cx="74" cy="34" r="4"/></g><rect x="98" y="26" width="200" height="16" rx="8"/>'
+     '<path d="M44 76H164V150H44ZM44 76 164 150M164 76 44 150M190 84H292M190 106H292M190 128H250M44 176H124M44 194H100"/><g class="go"><path class="ink" d="M238 150 238 214 253 200 264 224 276 218 265 195 286 193Z"/></g>'),
+    ("Places, people and scenes that don't exist, directed and finished by hand.", "european-vacation",
+     '<rect x="40" y="36" width="230" height="176" rx="8"/><path d="M40 176 104 112 146 154 190 98 270 178"/><circle cx="106" cy="78" r="16"/>'
+     '<g class="go"><path d="M330 196 236 102"/><path class="ink" d="M236 102 252 118"/><path stroke-width="13" d="M238 104 250 116"/></g>'
+     '<path class="ink" d="M214 40Q218 60 238 64 218 68 214 88 210 68 190 64 210 60 214 40ZM292 44Q295 58 309 61 295 64 292 78 289 64 275 61 289 58 292 44ZM256 8Q258 18 268 20 258 22 256 32 254 22 244 20 254 18 256 8Z"/>'),
+    ("Screens for real moments, like splitting the tips at the end of a shift.", "apps",
+     '<rect x="52" y="12" width="104" height="210" rx="18"/><path d="M90 26H118M68 50H140V96H68ZM68 50 140 96M140 50 68 96M68 116H140M68 134H124"/><rect x="68" y="178" width="72" height="24" rx="12"/>'
+     '<path d="M172 116H196M188 107 198 116 188 125"/><rect x="214" y="12" width="104" height="210" rx="18"/><path d="M252 26H280"/><circle cx="266" cy="76" r="26"/><path d="M256 80Q266 90 276 80M257 69V71M275 69V71M230 122H302M230 140H286"/>'
+     '<rect class="ink" x="230" y="178" width="72" height="24" rx="12"/><g class="go"><path class="face" d="M284 186 284 232 295 222 303 238 312 233 304 218 319 216Z"/></g>'),
+    ("Short films, posters that move and logos that open, from the first frame to the final cut.", "motion-graphics",
+     '<rect x="70" y="10" width="200" height="118" rx="12"/><path class="ink" d="M152 44 196 69 152 94Z"/><path d="M20 158H320M20 186H320M20 214H320"/>'
+     '<rect class="face" x="44" y="148" width="120" height="20" rx="5"/><rect class="ink" x="176" y="148" width="86" height="20" rx="5"/><rect class="ink" x="70" y="204" width="150" height="20" rx="5"/>'
+     '<path class="ink" d="M92 176 102 186 92 196 82 186ZM190 176 200 186 190 196 180 186ZM276 176 286 186 276 196 266 186Z"/><g class="go"><path d="M140 146V232"/><path class="ink" d="M130 134H150V146L140 154 130 146Z"/></g>'),
 ]
-# Who we worked with: their own logos in one ink, the line under each, the project it links to (empty: no project page yet), and its height on the page in px.
+# Who we worked with: their own logos in one ink, the name (read aloud, not shown), the project it links to (empty: no project page yet), and its height on the page in px.
 CLIENTS = [
     ("tel-aviv-jazz.png", "Tel Aviv-Jaffa Jazz Festival", "tel-aviv-jazz", 116),
-    ("teder.png", "Teder", "karov-iii", 100),
+    ("teder.png", "Teder", "tel-aviv-jazz", 100),
     ("asaro.svg", "Asaro Bakery & Café", "asaro", 72),
     ("plasan.png", "Plasan", "", 52),
     ("tel-aviv-yafo.png", "Tel Aviv-Yafo Municipality", "tel-aviv-jazz", 104),
@@ -933,21 +893,17 @@ def home():
         return f'<video src="assets/video/home/{name}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>' if name else ""
 
     services = ""
-    for n, (name, line, slug, src, film_, colour, ink) in enumerate(SERVICES, 1):
-        small = scaled(src, "home", 1600, 3)
-        w, h = size(small)
-        services += (f'\n      <li><a class="do rise" href="work/{slug}/" style="--c:{colour};--c-ink:{ink}">'
-                     f'<span class="do-num" aria-hidden="true">{n}</span><strong class="do-name">{name}</strong><span class="do-line">{line}</span>'
-                     f'<span class="do-go">See {esc(by_slug[slug]["short"])} {arrow}</span>'
-                     f'<span class="do-pic" style="--ar:{w / h:.4f}"><img src="{small}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">{loop(film_)}</span></a></li>')
+    for n, (name, (line, slug, art)) in enumerate(zip(MAKE, SERVICES), 1):
+        services += (f'\n      <li><a class="do rise" href="work/{slug}/"><span class="do-num" aria-hidden="true">{n}</span><strong class="do-name">{esc(name)}</strong>'
+                     f'<span class="do-line">{line}</span><span class="do-go">See {esc(by_slug[slug]["short"])} {arrow}</span>'
+                     f'<svg class="do-art" viewBox="0 0 340 244" aria-hidden="true">{art}</svg></a></li>')
 
     clients = ""
     for f, name, slug, high in CLIENTS:
         src = "assets/img/clients/" + f
         w, h = {"asaro.svg": (1000, 298), "mindwayz.svg": (1210, 253)}.get(f) or size(src)
         tag, href = ("a", f' href="work/{slug}/"') if slug else ("div", "")
-        clients += (f'<li><{tag} class="client"{href}><img src="{src}" width="{w}" height="{h}" style="--h:{high}px" alt="" decoding="async">'
-                    f'<span>{esc(name)}</span></{tag}></li>')
+        clients += (f'<li><{tag} class="client"{href}><img src="{src}" width="{w}" height="{h}" style="--h:{high}px" alt="{esc(name)}" decoding="async"></{tag}></li>')
 
     # the work in two columns; on a phone the columns dissolve and --o puts the projects back in order
     # each project goes to the column that is shorter so far, so both end at about the same place
@@ -1015,14 +971,14 @@ def home():
 </body>
 </html>
 """
-    html = head(root, "Studio Lavan", "Studio Lavan is Lior and Arnon: identities, websites, apps and motion for festivals, venues, cafés and musicians.", "home") + body
+    html = head(root, "Studio Lavan", "Studio Lavan is Lior and Arnon: websites, interfaces, AI visuals and motion for festivals, venues, cafés and musicians.", "home") + body
     save(SITE / "index.html", html)
 
 
 def about():
     root = "../"
     copy = "".join(f'<p style="--n:{k}">{t}</p>' for k, t in enumerate(ABOUT))
-    make = "".join(f"<li>{m}</li>" for m in MAKE)
+    make = "".join(f"<li>{esc(m)}</li>" for m in MAKE)
     privacy = ('<p class="mute privacy">This site counts visits without cookies and stores nothing that identifies you.</p>'
                if UMAMI_ID else "")
     body = f"""{wordmark(root, small=True)}{chrome(root, "about")}
