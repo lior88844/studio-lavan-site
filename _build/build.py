@@ -693,7 +693,7 @@ exec((SITE / "_build/hero.py").read_text(encoding="utf-8"))      # film_page(): 
 
 # What we do: a line about each service in MAKE, the project it links to, and its drawing (black line on white, like the hero).
 SERVICES = [
-    ("Designed and built by the same two people, so what you approve is what goes live.", "raanana-jazz",
+    ("For festivals, bakeries and musicians, in English and in Hebrew.", "raanana-jazz",
      '<rect x="20" y="16" width="300" height="200" rx="14"/><path d="M20 52H320"/><g class="ink"><circle cx="42" cy="34" r="4"/><circle cx="58" cy="34" r="4"/><circle cx="74" cy="34" r="4"/></g><rect x="98" y="26" width="200" height="16" rx="8"/>'
      '<path d="M44 76H164V150H44ZM44 76 164 150M164 76 44 150M190 84H292M190 106H292M190 128H250M44 176H124M44 194H100"/><g class="go"><path class="ink" d="M238 150 238 214 253 200 264 224 276 218 265 195 286 193Z"/></g>'),
     ("Places, people and scenes that don't exist, directed and finished by hand.", "motion-design",
@@ -814,9 +814,13 @@ def mail():
 def box_art(s, root, film=""):
     """The drawn box of a project: a drawing with its pictures inside. film: goes over the picture that plays."""
     _, _, pics, back, front = BOXES[s]
+    return drawing([("img/" + p[0], *p[1:]) for p in pics], back, front, root, film)
+
+
+def drawing(pics, back, front, root, film=""):
     shots = ""
     for f, x, y, w, h, corner, turn, plays, at in pics:
-        src = scaled("assets/img/" + f, "box", 700, 3)
+        src = scaled("assets/" + f, "box", 700, 3)
         sw, sh = size(src)
         place = f"--x:{x / 3.6:.3f}%;--y:{y / 2.4:.3f}%;--w:{w / 3.6:.3f}%;--h:{h / 2.4:.3f}%;--r:{corner / 3.6:.3f}cqw" + (f";rotate:{turn}deg" if turn else "") + (f";--at:{at}" if at else "")
         shots += (f'<span class="k-pic{" is-loose" if turn else ""}" style="{place}"><img src="{root}{src}" width="{sw}" height="{sh}" alt="" loading="lazy" decoding="async">'
@@ -856,6 +860,7 @@ def home():
         works += (f'\n      <li class="rise" id="{s}"><a class="k-item" href="work/{s}/" style="--c:{c};--c2:{c2}">'
                   f'{box_art(s, "", loop(p.get("loop") or p.get("film")))}'
                   f'<strong class="k-name">{esc(p["short"])}</strong><span class="k-cap">{esc(p["services"])}</span></a></li>')
+    whys = "".join(f'\n      <li class="rise">{drawing(pics, back, front, "")}<strong>{esc(title)}</strong><span>{esc(line)}</span></li>' for title, line, pics, back, front in WHYS)
     become = "".join(f'<button type="button" data-become="{n}" aria-label="{n}" title="{n}"><svg viewBox="-20 -20 40 40" aria-hidden="true">{art}</svg></button>' for n, art in BECOME)
     face = lambda who, w, h: f'<img class="face-{who}" src="assets/img/clock/{who}.svg" width="{w}" height="{h}" alt="">'
     body = f"""{wordmark(root)}{chrome(root, "home")}
@@ -889,12 +894,7 @@ def home():
   </section>
   <section class="part" aria-labelledby="why-title">
     <h2 class="part-title rise" id="why-title">Why us</h2>
-    <ul class="whys">
-      <li class="rise"><span class="why-faces">{face("arnon", 70, 72)}{face("lior", 79, 72)}</span><strong>2 people</strong><span>The ones who draw the work are the ones you talk to.</span></li>
-      <li class="rise"><strong>2 cities</strong><span>Arnon is in Tel Aviv, Lior is in Boston.</span></li>
-      <li class="rise"><strong>{len(PROJECTS)} projects</strong><span>On this page, from a bakery flyer to a city festival.</span></li>
-      <li class="rise"><strong>1 idea</strong><span>Carried to every size it has to live at: a billboard, a balcony screen, a phone.</span></li>
-      <li class="rise"><strong>0 handovers</strong><span>We build what we design.</span></li>
+    <ul class="whys">{whys}
     </ul>
   </section>
 </main>
