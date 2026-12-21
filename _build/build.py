@@ -805,25 +805,22 @@ SERVICES = [
      '<rect class="face" x="44" y="148" width="120" height="20" rx="5"/><rect class="ink" x="176" y="148" width="86" height="20" rx="5"/><rect class="ink" x="70" y="204" width="150" height="20" rx="5"/>'
      '<path class="ink" d="M92 176 102 186 92 196 82 186ZM190 176 200 186 190 196 180 186ZM276 176 286 186 276 196 266 186Z"/><g class="go"><path d="M140 146V232"/><path class="ink" d="M130 134H150V146L140 154 130 146Z"/></g>'),
 ]
-# Who we worked with: their own logos in one ink, the name (read aloud, not shown), the project it links to (empty: no project page yet), and its height on the page in px.
+# Who we worked with: their own logos in one ink, the name (read aloud, not shown), and the project it links to (empty: no project page yet). home() gives them all the same visual size.
 CLIENTS = [
-    ("tel-aviv-yafo.png", "Tel Aviv-Yafo Municipality", "tel-aviv-jazz", 104),
-    ("raanana-city.png", "Raanana Municipality", "raanana-jazz", 120),
-    ("tel-aviv-jazz.png", "Tel Aviv-Jaffa Jazz Festival", "tel-aviv-jazz", 116),
-    ("teder.png", "Teder", "tel-aviv-jazz", 100),
-    ("asaro.svg", "Asaro Bakery & Café", "asaro", 72),
-    ("plasan.png", "Plasan", "", 52),
-    ("raanana-jazz.png", "Raanana Jazz Festival", "raanana-jazz", 100),
-    ("amit-friedman.png", "Amit Friedman", "musician-websites", 80),
-    ("mindwayz.svg", "Mindwayz", "", 46),
-    ("muza.png", "Muza", "", 88),
-    ("petting.png", "Petting", "", 54),
-    ("a-la-rampa.png", "A la Rampa", "", 108),
-    ("peretz-schloss.png", "Peretz Schloss", "peretz-schloss", 78),
-    ("gil-livni.png", "Gil Livni", "musician-websites", 88),
-    ("raanana-music-center.png", "Raanana Pais Music Center", "raanana-jazz", 84),
-    ("wolf.png", "Wolf head emblem", "", 116),
-    ("alon-near.png", "Alon Near", "musician-websites", 44),
+    ("tel-aviv-yafo.png", "Tel Aviv-Yafo Municipality", "tel-aviv-jazz"),
+    ("raanana-city.png", "Raanana Municipality", "raanana-jazz"),
+    ("tel-aviv-jazz.png", "Tel Aviv-Jaffa Jazz Festival", "tel-aviv-jazz"),
+    ("teder.png", "Teder", "tel-aviv-jazz"),
+    ("asaro.svg", "Asaro Bakery & Café", "asaro"),
+    ("plasan.png", "Plasan", ""),
+    ("raanana-jazz.png", "Raanana Jazz Festival", "raanana-jazz"),
+    ("mindwayz.svg", "Mindwayz", ""),
+    ("muza.png", "Muza", ""),
+    ("petting.png", "Petting", ""),
+    ("a-la-rampa.png", "A la Rampa", ""),
+    ("peretz-schloss.png", "Peretz Schloss", "peretz-schloss"),
+    ("raanana-music-center.png", "Raanana Pais Music Center", "raanana-jazz"),
+    ("wolf.png", "Wolf head emblem", ""),
 ]
 
 # ---------------------------------------------------------------------------------------------
@@ -904,9 +901,10 @@ def home():
                      f'<svg class="do-art" viewBox="0 0 340 244" aria-hidden="true">{art}</svg></a></li>')
 
     clients = ""
-    for f, name, slug, high in CLIENTS:
+    for f, name, slug in CLIENTS:
         src = "assets/img/clients/" + f
         w, h = {"asaro.svg": (1000, 298), "mindwayz.svg": (1210, 253)}.get(f) or size(src)
+        high = round(min(62, (5200 * h / w) ** 0.5, 122 * h / w))      # every logo covers about the same area, so wide and tall ones look the same size
         tag, href = ("a", f' href="work/{slug}/"') if slug else ("div", "")
         clients += (f'<li><{tag} class="client"{href}><img src="{src}" width="{w}" height="{h}" style="--h:{high}px" alt="{esc(name)}" decoding="async"></{tag}></li>')
 
