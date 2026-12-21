@@ -355,6 +355,7 @@ a:is(:hover, :focus-visible) > .do-go .arrow { rotate: 45deg; }
 .about-page { padding: 0 var(--m); min-height: 100svh; }
 .about-page > [data-scene] { margin-top: clamp(84px, 8vw, 120px); }
 .about-copy { padding-top: 28px; width: min(1040px, 66vw); font-size: clamp(22px, 1.1rem + 1.25vw, 40px); line-height: 1.1; letter-spacing: -0.03em; }
+.about-copy p { text-wrap: balance; }
 .about-copy p + p { margin-top: 0.55em; }
 .about-copy p:first-child { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: 1.16em; line-height: 1.2; }
 .about-copy p:first-child .he { font-family: "Gveret Levin", var(--hand); }

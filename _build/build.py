@@ -654,11 +654,16 @@ TALK = {
         6: ("L", "We designed the world first. Then the people moved in.")},
 }
 
+# the About page: their own story, in Lior's words
 ABOUT = [
-    "Studio Lavan is a two-person design studio, Lior and Arnon. Lavan, <span class=\"he\" lang=\"he\">לבן</span>, is Hebrew for white: every project starts on a white page, and the colour comes from the work.",
-    "We make websites, interfaces, AI visuals and motion for festivals, venues, cafés and musicians, and we build what we design. One idea, carried to every size it has to live at: a billboard, a balcony screen, a phone.",
-    "We stay small on purpose. The people who draw the work are the people you talk to.",
+    "We’re Lior and Arnon. We met at university, studying psychology, and ended up designing.",
+    "It’s less of a jump than it sounds. Both start with the same question: what makes people look, feel and choose?",
+    "Arnon makes things move: motion design and AI visuals. Lior makes things easy to use: websites and UX/UI.",
+    "Together we work with companies, organizations and events, from jazz festivals to musicians.",
+    "Lavan, <span class=\"he\" lang=\"he\">לבן</span>, is Hebrew for white. Every project starts on a white page.",
 ]
+WHAT_TEXT = "We make websites, interfaces, AI visuals and motion for festivals, venues, cafés and musicians, and we build what we design. One idea, carried to every size it has to live at: a billboard, a balcony screen, a phone."      # the homepage, under What we do
+CONTACT_TEXT = "We stay small on purpose. The people who draw the work are the people you talk to."
 MAKE = ["Web design & development", "AI visual creative", "UX & UI", "Motion design & video editing"]
 
 
@@ -869,7 +874,7 @@ def home():
   </section>
   <section class="part" id="what-we-do" aria-labelledby="do-title">
     <h2 class="part-title" id="do-title">What we do</h2>
-    <p class="part-text rise">{ABOUT[1]}</p>
+    <p class="part-text rise">{WHAT_TEXT}</p>
     <ol class="dos">{services}
     </ol>
   </section>
@@ -922,7 +927,7 @@ def about():
   <div data-scene="desk"></div>
   <script src="{root}{asset('js/desk.js')}" defer></script>
   <div class="about-copy">{copy}</div>
-  <div class="about-cols" style="--n:3">
+  <div class="about-cols" style="--n:{len(ABOUT)}">
     <h2>What we make</h2>
     <ul>{make}</ul>
     <p><a class="u" href="{root}contact/">Contact</a></p>
@@ -935,7 +940,7 @@ def about():
 """
     out = SITE / "about" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    save(out, head(root, "About — Studio Lavan", ABOUT[0].split("<span")[0], "about") + body)
+    save(out, head(root, "About — Studio Lavan", ABOUT[0], "about") + body)
 
 
 def contact():
@@ -946,7 +951,7 @@ def contact():
   <div data-scene="lior-plane"></div>
   <script src="{root}{asset('js/lior-plane.js')}" defer></script>
   <div class="contact-text">
-    <p>{ABOUT[2]}</p>
+    <p>{CONTACT_TEXT}</p>
     {mail()}
   </div>
   <p class="legal">© {YEAR} Studio Lavan</p>
