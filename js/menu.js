@@ -445,12 +445,15 @@ function lior(t, { k }) {
 }
 /* Arnon, the dog. k: 0 running in .. 1 the menu in his teeth, leaning back; walk: 0 standing .. 1 stepping; flip: he comes in nose first, then turns to bite */
 const BITE = [96, 289];
-function dog(t, { k, walk, flip }) {
-  const F = FORMS.dog(0), s = i => Math.sin(t * 15 + i * Math.PI / 2) * walk, wag = Math.sin(t * (walk ? 24 : 12)) * 24;
+function dog(t, { k, walk, flip, run }) {      // run: a gallop, the front and the back legs reaching apart and gathering under him
+  const F = FORMS.dog(0), s = i => Math.sin(t * (run ? 27 : 15) + i * Math.PI / 2) * walk, wag = Math.sin(t * (walk ? 24 : 12)) * 24;
   const step = (l, i, dx) => { l.p[2] = [l.p[2][0] + dx + s(i) * 11, l.p[2][1] - Math.max(0, s(i + 1)) * 13]; l.p[1] = [l.p[1][0] + dx * 0.5 + s(i) * 5, l.p[1][1]]; };
-  step(F.aL, 0, 14 * k); step(F.aR, 2, 14 * k); step(F.lL, 2, 8 * k); step(F.lR, 0, 8 * k);
+  const gallop = (l, at, reach) => { const a = t * 27 + at, x = Math.sin(a) * reach, up = Math.max(0, Math.cos(a)) * 26;      // the foot swings forward in the air and pushes back on the ground
+    l.p[2] = [l.p[2][0] + x, l.p[2][1] - up]; l.p[1] = [l.p[1][0] + x * 0.45 + up * 0.35, l.p[1][1] - up * 0.45]; };
+  if (run) { gallop(F.aL, 0, 40); gallop(F.aR, 0.75, 40); gallop(F.lL, 2.5, 38); gallop(F.lR, 3.25, 38); }
+  else { step(F.aL, 0, 14 * k); step(F.aR, 2, 14 * k); step(F.lL, 2, 8 * k); step(F.lR, 0, 8 * k); }
   F.tail = Lm([-82,-114],[-112,-128],[-112 + wag,-176], 16, 13, 7);
-  F.x = 0; F.head = { x: 84 + 20 * k, y: -182 + 22 * k + Math.sin(t * 20) * 2 * walk, s: 0.95, r: 14 * k }; F.tr.ty = -Math.abs(s(0)) * 5;
+  F.x = 0; F.head = { x: 84 + 20 * k, y: -182 + 22 * k + Math.sin(t * 20) * 2 * walk, s: 0.95, r: 14 * k }; F.tr.ty = run ? -7 - Math.sin(t * 27 + 1.2) * 7 : -Math.abs(s(0)) * 5;
   const [x, y] = BITE, side = `M192,196 Q140,268 ${x + 2},${y - 7} Q${x - 9},${y} ${x + 2},${y + 8} Q142,314 192,372`;      // the menu, gathered in his teeth: the same black as the panel it hangs from
   const cloth = k < 0.5 ? '' : `<path d="${side}" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" pathLength="100" stroke-dasharray="0 26 48 26"/><path d="${side} Z" fill="${INK}"/><path d="M${x + 12},${y - 1} Q142,280 164,258 M${x + 13},${y + 2} L172,${y + 8} M${x + 12},${y + 5} Q140,308 160,324" ${WL}/>`;
   const g = drawRig(F, { expr: walk > 0.3 && k > 0.5 ? 'squished' : 'proud', look: [5, 0], dog: 1 }) + cloth;
@@ -458,14 +461,14 @@ function dog(t, { k, walk, flip }) {
 }
 let uid = 0;
 function figure(el, pose, box) {      // box: x, y, width and height of the drawing
-  const id = 'pull' + (++uid), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), me = { k: 0, to: 0, walk: 0, flip: false }, area = `x="${box[0] - 10}" y="${box[1] - 10}" width="${box[2] + 20}" height="${box[3] + 20}"`;
+  const id = 'pull' + (++uid), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), me = { k: 0, to: 0, walk: 0, flip: false, run: false }, area = `x="${box[0] - 10}" y="${box[1] - 10}" width="${box[2] + 20}" height="${box[3] + 20}"`;
   svg.setAttribute('viewBox', box.join(' ')); el.replaceChildren(svg);
   let raf = 0, at = 0, prev = 0, last = -1;
-  const draw = n => { svg.innerHTML = `<filter id="${id}" filterUnits="userSpaceOnUse" ${area}><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${Math.floor(n / 3) % 5 + 1}"/><feDisplacementMap in="SourceGraphic" scale="3.4" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#${id})">` + pose(n / 12, me) + '</g>'; };
-  const tick = now => { at += Math.min(250, now - prev) / 1000; prev = now; const n = Math.floor(at * 12);
-    if (n !== last) { me.k = Math.abs(me.to - me.k) < 0.02 ? me.to : me.k + (me.to - me.k) * 0.6; draw(last = n); }
+  const draw = (n, fps = 12) => { svg.innerHTML = `<filter id="${id}" filterUnits="userSpaceOnUse" ${area}><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${Math.floor(n / 3) % 5 + 1}"/><feDisplacementMap in="SourceGraphic" scale="3.4" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#${id})">` + pose(n / fps, me) + '</g>'; };
+  const tick = now => { at += Math.min(250, now - prev) / 1000; prev = now; const n = Math.floor(at * (me.run ? 24 : 12));
+    if (n !== last) { me.k = Math.abs(me.to - me.k) < 0.02 ? me.to : me.k + (me.to - me.k) * 0.6; draw(last = n, me.run ? 24 : 12); }
     raf = requestAnimationFrame(tick); };
-  me.run = on => { cancelAnimationFrame(raf); raf = 0; if (on) { prev = performance.now(); raf = requestAnimationFrame(tick); } };
+  me.live = on => { cancelAnimationFrame(raf); raf = 0; if (on) { prev = performance.now(); raf = requestAnimationFrame(tick); } };
   me.redraw = () => draw(0);
   return me;
 }
@@ -508,8 +511,8 @@ function come(fast) {
     const step = now => {
       const t = (now - t0) / fast, dt = Math.min(40, now - prev) / 1000, was = x; prev = now;
       if (!free && t > 420) { free = true; menu.classList.add('is-free'); dogFig.k = dogFig.to = 0; dogFig.redraw(); v -= 900; }      // the edge swings back when he opens his mouth
-      if (!runs && t > 600) { runs = true; dogFig.walk = 1; }
-      const r = Math.min(1, Math.max(0, (t - 600) / 760)), u = Math.min(1, Math.max(0, (t - 960) / 560));
+      if (!runs && t > 600) { runs = true; dogFig.walk = 1; dogFig.run = true; }
+      const r = Math.min(1, Math.max(0, (t - 600) / 900)), u = Math.min(1, Math.max(0, (t - 1080) / 560));
       own = from + (to - from) * r ** 1.5; x = x0 * (1 - inOut(u));
       v += ((x - was) * 200 - lag * 150 - v * 15) * dt; lag += v * dt;
       place();
@@ -523,6 +526,7 @@ function come(fast) {
 /* ---------- what Lior says ---------- */
 const bubble = menu.querySelector('.pull-say'), says = bubble.firstElementChild, links = [...menu.querySelectorAll('a[data-to]')], projects = links.filter(a => ART[a.dataset.to]);
 const LINES = { work: 'All nine of them.', about: 'That’s us.', contact: 'Say hi.' };
+const QUICK = 0.7;
 let hush = 0, tour = 0;
 function say(a, line = 'Pick one.') {
   const art = a && ART[a.dataset.to];
@@ -545,7 +549,7 @@ links.forEach(a => {
 });
 
 /* ---------- open and close ---------- */
-async function toggle(to, keys) {
+async function toggle(to, keys, fast) {
   if (to === open) return;
   open = to; btn.setAttribute('aria-expanded', to); stopTour();
   if (!dogFig) { dogFig = figure(him, dog, DOG); liorFig = figure(menu.querySelector('.pull-her'), lior, HER); }
@@ -557,16 +561,16 @@ async function toggle(to, keys) {
     moved.forEach(e => { e.inert = true; });
     menu.style.setProperty('--open', width() + 'px');
     hy = holdY();
-    say(null, 'Good boy, Arnon!'); dogFig.k = dogFig.to = 0; dogFig.walk = 1; dogFig.flip = true; dogFig.redraw(); liorFig.redraw(); dogFig.run(true); liorFig.run(true);
+    say(null, 'Good boy, Arnon!'); dogFig.k = dogFig.to = 0; dogFig.walk = 1; dogFig.run = dogFig.flip = true; dogFig.redraw(); liorFig.redraw(); dogFig.live(true); liorFig.live(true);
     if (keys) menu.querySelector('.pull-close').focus({ preventScroll: true });
-    wait(270 * fast).then(() => { if (open) { dogFig.flip = false; dogFig.k = dogFig.to = 1; dogFig.redraw(); } });
+    wait(270 * fast).then(() => { if (open) { dogFig.run = dogFig.flip = false; dogFig.k = dogFig.to = 1; dogFig.redraw(); } });
     wait(450 * fast).then(() => { if (open) menu.classList.add('is-in'); });
     wait(920 * fast).then(() => { if (open) dogFig.walk = 0; });
     tour = phone() ? setTimeout(show, 2100) : setTimeout(say, 2300, null, 'Point at one, I’ll draw it.');
     if (still) { x = width(); away = 0; place(); } else await play(width(), 290 * fast, 620 * fast, 0, 0, 270 * fast);
   } else {
     menu.classList.remove('is-in');
-    if (still) { x = 0; away = 1; place(); } else { menu.classList.add('is-calling'); say(null, 'Arnon, come!'); await come(calls++ ? 0.8 : 1); }
+    if (still) { x = 0; away = 1; place(); } else { menu.classList.add('is-calling'); say(null, 'Arnon, come!'); await come(fast || (calls++ ? 0.8 : 1)); }
     if (open) return;
     reset(); if (keys) btn.focus({ preventScroll: true });
   }
@@ -575,7 +579,7 @@ function reset() {
   cancelAnimationFrame(raf); stopTour(); open = false; own = null; x = lag = v = 0; away = 1; place(); btn.setAttribute('aria-expanded', 'false');
   menu.classList.remove('is-open', 'is-in', 'is-calling', 'is-free'); doc.classList.remove('is-pulled'); document.body.style.paddingRight = '';
   moved.forEach(e => { e.inert = false; });
-  if (dogFig) { dogFig.run(false); liorFig.run(false); }
+  if (dogFig) { dogFig.live(false); liorFig.live(false); }
 }
 btn.addEventListener('click', e => toggle(true, e.detail === 0));
 menu.querySelector('.pull-close').addEventListener('click', e => toggle(false, e.detail === 0));
@@ -586,7 +590,15 @@ addEventListener('click', e => {
   if (!e.target.closest || !e.target.closest('.pull-panel')) { e.preventDefault(); e.stopPropagation(); toggle(false); return; }
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const url = new URL(a.href);
-  if (url.pathname.replace(/index\.html$/, '') !== location.pathname.replace(/index\.html$/, '')) return;      // site.js takes it from here
+  if (url.pathname.replace(/index\.html$/, '') !== location.pathname.replace(/index\.html$/, '')) {      // another page: she calls him first, and the page loads meanwhile
+    if (still) return;
+    e.preventDefault(); e.stopPropagation();
+    const next = document.createElement('link'); next.rel = 'prefetch'; next.href = url.pathname; document.head.append(next);
+    const link = links.find(l => l.href === a.href) || a;      // her bubble loses its link while she calls
+    toggle(false, false, QUICK);
+    setTimeout(() => link.click(), 1640 * QUICK - 330);      // the menu is no longer "open", so site.js takes this click and leaves as the menu shuts
+    return;
+  }
   e.preventDefault(); e.stopPropagation();
   toggle(false).then(() => { const to = url.hash && document.querySelector(url.hash); if (to) to.scrollIntoView({ behavior: still ? 'instant' : 'smooth' }); });
 }, true);

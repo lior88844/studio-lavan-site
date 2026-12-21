@@ -334,7 +334,7 @@ a:is(:hover, :focus-visible) > .do-go .arrow { rotate: 45deg; }
 
 /* leaving a page: everything but the wordmark and the chosen picture steps back, then the next page takes over */
 .home .hero, .home .people-text, .contact { transition: opacity 320ms ease; }
-.home.is-leaving :is(.hero, .people-text, .contact, .part-title, .part-text, .with, .whys, .k-name, .k-cap), .home.is-leaving :is(.do, .k-item):not(.is-going) { opacity: 0; transition: opacity 320ms ease; }
+.home.is-leaving :is(.hero, .become, .people-text, .contact, .part-title, .part-text, .with, .whys, .k-name, .k-cap), .home.is-leaving :is(.do, .k-item):not(.is-going) { opacity: 0; transition: opacity 320ms ease; }
 .case.is-leaving .p-back, .case.is-leaving .case-main > :not(.is-going), .p-next.is-going > :not(.s-pic),
 .about.is-leaving .about-page > *, .contact-page.is-leaving .contact { opacity: 0; transition: opacity 300ms ease; }
 
