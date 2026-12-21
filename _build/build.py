@@ -842,9 +842,9 @@ def head(root, title, description, body_class, extra_css=""):
 <title>{title}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="{root}favicon.ico" sizes="32x32">
-<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
+<link rel="icon" href="{root}favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="{root}favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{root}apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">{extra}
