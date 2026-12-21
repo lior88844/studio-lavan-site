@@ -34,7 +34,7 @@ BOXES = {
     "adir-capital": ("#6fd3c0", "#ff9a78", [("adir-capital/poster.jpg", 74, 34, 212, 119, 0, 0, "film", "")],
         GROUND + '<rect class="w" x="66" y="26" width="228" height="135"/><path d="M180 160V206M180 188 144 232M180 188 216 232"/>',
         '<path d="M66 26V161H294V26"/><rect class="ink" x="56" y="14" width="248" height="13" rx="6"/><path d="M168 161H192"/><g transform="translate(-6 0)"><rect class="a" x="262" y="190" width="72" height="42" rx="3"/><path class="w" d="M260 184 328 162 332 174 264 190Z"/><path class="ink" d="M274 179 286 175 291 182 279 186ZM298 171 310 167 315 175 303 179Z"/><path d="M272 206H324M272 218H306"/></g>'),
-    "peretz-schloss": ("#f7c4d4", "#ff9a78", [("peretz-schloss/mark.jpg", 122, 96, 116, 128, 0, 0, "", "50% 52%;--z:1.9")],
-        GROUND + '<path class="w" d="M224 66V28H246V86Z"/><path class="w" d="M110 90H250V232H110Z"/><path class="w" d="M264 156H326V232H264Z"/><path class="a" d="M256 158 295 126 334 158Z"/>',
-        '<rect x="122" y="96" width="116" height="128"/><path class="a" d="M84 94 180 16 276 94Z"/><circle class="w" cx="180" cy="62" r="12"/><path d="M180 50V74M168 62H192M284 176H306V196H284ZM295 176V196"/><path class="a" d="M58 206Q34 204 40 180 44 160 58 152 72 160 76 180 82 204 58 206Z"/><path d="M58 232V186"/>'),
+    "peretz-schloss": ("#f7c4d4", "#ff9a78", [("peretz-schloss/box-houses.jpg", 94, 110, 172, 99, 0, 0, "film", "")],      # its film is cut so the name, misspelled in it, stays out
+        GROUND + '<path class="w" d="M228 66V28H250V84Z"/><path class="w" d="M82 98H278V232H82Z"/><path class="w" d="M292 172H334V232H292Z"/><path class="a" d="M284 174 313 146 342 174Z"/>',
+        '<rect x="94" y="110" width="172" height="99"/><path class="a" d="M58 98 180 16 302 98Z"/><circle class="w" cx="180" cy="64" r="13"/><path d="M180 51V77M167 64H193M303 232V196H323V232M82 220H278"/><path class="a" d="M42 206Q20 204 25 180 29 160 42 152 55 160 59 180 64 204 42 206Z"/><path d="M42 232V186"/>'),
 }
