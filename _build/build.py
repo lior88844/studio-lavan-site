@@ -797,7 +797,8 @@ def chrome(root, current):
     now = (f'\n  <a class="now" data-now="{NOW_URL}" href="https://open.spotify.com/" target="_blank" rel="noopener" hidden>'
            f'<span class="now-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
            f'<span class="now-what">Listening to</span><span class="now-track"></span></a>') if NOW_URL else ""
-    return f"""<nav class="chrome" aria-label="Main">
+    return f"""<div class="top-bar" aria-hidden="true"></div>
+<nav class="chrome" aria-label="Main">
   {clocks}
   {about}
   {contact}{now}

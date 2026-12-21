@@ -139,7 +139,10 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
    On a project page the strip takes the colour you pick from the palette. */
 body.home { --logo: clamp(40px, 3.6vw, 56px); --bar: calc(var(--m) * 1.2 + var(--logo) * 0.88); }
 body.about, body.contact-page, body.case { --bar: calc(var(--m) * 2 + 22px); }
-:is(body.home, body.about, body.contact-page, body.case)::before { content: ""; position: fixed; z-index: 19; inset: 0 0 auto; height: var(--bar); background: var(--flood, var(--paper)); pointer-events: none; transition: background-color 700ms var(--ease-io); }
+/* a real element, not body::before: Safari on iPhone paints the strip behind the clock in the colour of a fixed element at the top, and doesn't see a pseudo-element.
+   The ::after carries the same colour on upwards */
+.top-bar::after { content: ""; position: absolute; inset: auto 0 100%; height: 120px; background: inherit; }
+.top-bar { position: fixed; z-index: 19; inset: 0 0 auto; height: var(--bar); background: var(--flood, var(--paper)); pointer-events: none; transition: background-color 700ms var(--ease-io); }
 .home .wordmark .name { font-size: var(--logo); }
 .home h1 { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(44px, min(5.9vw, 10svh), 118px); line-height: 1.04; text-wrap: balance; }   /* the biggest words on the page */
 
