@@ -87,9 +87,14 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 
 .m-btn { display: inline-flex; align-items: center; gap: 0.4em; height: calc(var(--fs) * var(--lh)); font-family: var(--hand); font-size: 24px; line-height: 1; }
 .m-btn::after { content: ""; position: absolute; right: calc(var(--m) * -1); top: calc(var(--m) * -1); width: 122px; height: 56px; }   /* easy to hit */
-.m-btn svg { width: 26px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: rotate 300ms var(--ease); }
+.m-btn svg { width: 26px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+/* the two lines are drawn three times; pointing at the button runs through the drawings, so they wobble like the people do */
+.m-btn path:nth-child(n+2) { opacity: 0; }
 .m-btn:hover { text-decoration: none; }
-.m-btn:hover svg { rotate: -10deg; }
+.moves .m-btn:is(:hover, :focus-visible) path { animation: wobble 390ms steps(1) infinite; }
+.moves .m-btn:is(:hover, :focus-visible) path:nth-child(2) { animation-delay: -260ms; }
+.moves .m-btn:is(:hover, :focus-visible) path:nth-child(3) { animation-delay: -130ms; }
+@keyframes wobble { 0% { opacity: 1; } 33.34%, 100% { opacity: 0; } }
 .js .m-nojs, html:not(.js) :is(.m-btn, .pull-menu) { display: none; }
 
 /* the menu: Arnon, the dog, drags it in over the page by its edge (js/menu.js cuts the panel along that edge) */
