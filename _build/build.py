@@ -869,7 +869,7 @@ def chrome(root, current):
     contact = f'<a href="{root}contact/"{on if current == "contact" else ""}>Contact</a>'
     # the two of them, and what time it is where each one is
     clocks = '<span class="clocks">' + "".join(
-        f'<span class="clock"><img src="{root}assets/img/clock/{who}.svg" width="{w}" height="{h}" alt="{who.title()}">{place} <time data-clock="{zone}"></time></span>'
+        f'<span class="clock"><img class="face-{who}" src="{root}assets/img/clock/{who}.svg" width="{w}" height="{h}" alt="{who.title()}">{place} <time data-clock="{zone}"></time></span>'
         for who, place, zone, w, h in [("arnon", "TLV", "Asia/Jerusalem", 90, 92), ("lior", "Boston", "America/New_York", 184, 168)]) + "</span>"
     # filled in by site.js from Spotify; hidden until there is something to show
     now = (f'\n  <a class="now" data-now="{NOW_URL}" href="https://open.spotify.com/" target="_blank" rel="noopener" hidden>'
@@ -927,7 +927,7 @@ def home():
         works += (f'\n      <li class="rise" id="{s}"><a class="k-item" href="work/{s}/" style="--c:{c};--c2:{c2}"><span class="k-art" aria-hidden="true">'
                   f'<svg viewBox="0 0 360 240">{back}</svg>{shots}<svg viewBox="0 0 360 240">{front}</svg></span>'
                   f'<strong class="k-name">{esc(p["short"])}</strong><span class="k-cap">{esc(p["services"])}</span></a></li>')
-    face = lambda who, w, h: f'<img src="assets/img/clock/{who}.svg" width="{w}" height="{h}" alt="">'
+    face = lambda who, w, h: f'<img class="face-{who}" src="assets/img/clock/{who}.svg" width="{w}" height="{h}" alt="">'
     body = f"""{wordmark(root)}{chrome(root, "home")}
 <main id="main">
   <section class="people">
