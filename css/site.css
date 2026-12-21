@@ -53,9 +53,9 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 .wordmark.small .name { font-size: 22px; letter-spacing: -0.04em; }
 .wordmark:hover { text-decoration: none; }
 /* the logo: Lior's sketch as lines (_build/logo.py), a good deal thicker than the drawings, so it leads */
-.logo { display: block; flex: none; width: auto; height: calc(var(--logo, 34px) * 1.04); overflow: visible; fill: none; stroke: currentColor; stroke-width: 54; stroke-linecap: round; stroke-linejoin: round; }
+.logo { display: block; flex: none; width: auto; height: calc(var(--logo, 34px) * 1.04); overflow: visible; fill: none; stroke: currentColor; stroke-width: 44; stroke-linecap: round; stroke-linejoin: round; }
 .logo path { stroke-dasharray: 1 2; }
-.small .logo { height: 50px; stroke-width: 58; }
+.small .logo { height: 50px; stroke-width: 48; }
 .wordmark.small { top: calc(var(--m) * 0.5); }
 html:not(.glow) .wordmark .name, .glow .logo { display: none; }
 
