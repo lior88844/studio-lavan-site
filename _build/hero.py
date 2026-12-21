@@ -43,7 +43,7 @@ PLAY = r"""  /* a visitor's turn: the phone scene, with their own list of swipes
     if (play.idle < 8 || r) return;
     const now = lastOf(play.list);
     if (now[1] !== 'ball') play.list.push([play.t + 0.4, 'ball']);                                // ten seconds after the last tap, with the bounce, the film goes on
-    else if (play.t > now[0] + 1.55 && (play.t - now[0] - 1.55) % 0.56 < 0.09) { play = null; at = PAGE_AT; last = -1; }
+    else if (play.idle > 9.6 && play.t > now[0] + 1.55 && (play.t - now[0] - 1.55) % 0.56 < 0.09) { play = null; at = PAGE_AT; last = -1; }
   };
   const become = name => {
     if (!play) {
