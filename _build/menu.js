@@ -164,7 +164,7 @@ addEventListener('click', e => {
   e.preventDefault(); e.stopPropagation();
   toggle(false).then(() => { const to = url.hash && document.querySelector(url.hash); if (to) to.scrollIntoView({ behavior: still ? 'instant' : 'smooth' }); });
 }, true);
-addEventListener('keydown', e => { if (open && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); toggle(false, true); } }, true);
+addEventListener('keydown', e => { if (menu.classList.contains('is-open') && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); toggle(false, true); } }, true);
 addEventListener('pointerdown', e => { if (open) e.stopPropagation(); }, true);
 addEventListener('resize', () => { if (!open) return; menu.style.setProperty('--open', width() + 'px'); hy = holdY(); cancelAnimationFrame(raf); x = width(); away = lag = v = 0; place(); });
 addEventListener('pageshow', e => { if (e.persisted) reset(); });
