@@ -5,6 +5,9 @@
   doc.classList.add('js');
   /* where the system asks for less motion the site holds still; add ?motion to an address to see it all move in this tab (?motion=off ends it) */
   const reduce = !doc.classList.contains('moves');
+  /* what is drawn, and the films, move for everyone, also where the system asks for less motion: Windows with its animation
+     effects off asks for that. Only ?motion=off stops them. The slides and glides of whole sections follow the system (reduce). */
+  const drawn = doc.classList.contains('drawn');
   const body = document.body;
   const isPhone = () => innerWidth <= 760;
   const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
@@ -116,7 +119,7 @@
      The washing hangs back when the line moves fast. */
   document.querySelectorAll('.line').forEach((line) => {
     const list = line.querySelector('ul'), own = [...list.children];
-    const PACE = reduce ? 0 : -42;                       /* pixels a second, to the left */
+    const PACE = drawn ? -42 : 0;                       /* pixels a second, to the left */
     let set = 0, x = 0, v = PACE, lean = 0, last = 0, raf = 0, near = false, over = false, held = null;
     line.classList.add('is-moving');
     const fill = () => {
@@ -254,7 +257,7 @@
     const light = (box, on) => {
       box.classList.toggle('is-lit', on);
       const film = box.querySelector('video');
-      if (!film || reduce) return;
+      if (!film || !drawn) return;
       if (on) film.play().catch(() => {}); else { film.pause(); film.classList.remove('is-playing'); }
     };
     boxes.forEach((box) => {
@@ -279,7 +282,7 @@
       if (!words || words === end.textContent) return;
       const was = first.getBoundingClientRect().left;
       end.textContent = words;
-      if (reduce || !end.animate) return;
+      if (!drawn || !end.animate) return;
       const by = was - first.getBoundingClientRect().left, ease = 'cubic-bezier(.2,.8,.2,1)';
       if (by) first.animate([{ transform: `translateX(${by}px)` }, { transform: 'none' }], { duration: 420, easing: ease });
       end.animate([{ transform: `translate(${by}px, 0.35em) rotate(3deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: ease });
@@ -319,9 +322,10 @@
     /* each chapter rises as it comes into view */
     seen([...story.querySelectorAll('.s-item')], { rootMargin: '0px 0px -12% 0px' }, (el, on, io) => { if (on) { el.classList.add('is-seen'); if (io) io.unobserve(el); } });
 
-    /* the loops play only while they are on screen; with reduced motion they wait, with controls, until asked */
+    /* the loops play only while they are on screen; with reduced motion they have controls too, to stop them */
     const loops = [...story.querySelectorAll('video:not(.film)')];
-    if (reduce) loops.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+    if (reduce) loops.forEach((v) => { v.controls = true; });
+    if (!drawn) loops.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
     else seen(loops, { threshold: 0.2 }, (v, on) => { if (on) v.play().catch(() => {}); else v.pause(); });
     /* a film (with sound, played by hand) stops when you scroll past it */
     seen([...story.querySelectorAll('video.film')], {}, (v, on) => { if (!on && !v.paused && !document.fullscreenElement) v.pause(); });

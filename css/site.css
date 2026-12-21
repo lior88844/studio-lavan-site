@@ -91,9 +91,9 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 /* the two lines are drawn three times; pointing at the button runs through the drawings, so they wobble like the people do */
 .m-btn path:nth-child(n+2) { opacity: 0; }
 .m-btn:hover { text-decoration: none; }
-.moves .m-btn:is(:hover, :focus-visible) path { animation: wobble 390ms steps(1) infinite; }
-.moves .m-btn:is(:hover, :focus-visible) path:nth-child(2) { animation-delay: -260ms; }
-.moves .m-btn:is(:hover, :focus-visible) path:nth-child(3) { animation-delay: -130ms; }
+.drawn .m-btn:is(:hover, :focus-visible) path { animation: wobble 390ms steps(1) infinite; }
+.drawn .m-btn:is(:hover, :focus-visible) path:nth-child(2) { animation-delay: -260ms; }
+.drawn .m-btn:is(:hover, :focus-visible) path:nth-child(3) { animation-delay: -130ms; }
 @keyframes wobble { 0% { opacity: 1; } 33.34%, 100% { opacity: 0; } }
 .js .m-nojs, html:not(.js) :is(.m-btn, .pull-menu) { display: none; }
 
@@ -583,7 +583,10 @@ html.glow::view-transition-new(wordmark) { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
-  html:not(.moves) *, html:not(.moves) *::before, html:not(.moves) *::after { transition-duration: 1ms !important; transition-delay: 0ms !important; animation-duration: 1ms !important; }
+  /* the menu, the laundry and the drawn boxes keep moving (.drawn, see js/site.js); everything else stands still */
+  html:not(.moves, .drawn) *, html:not(.moves, .drawn) *::before, html:not(.moves, .drawn) *::after,
+  html:not(.moves) :not(body > *, .pull-menu *, .m-btn, .m-btn *, .line *, .do, .do *, .k-item, .k-item *, .whys *, .become, .become *),
+  html:not(.moves) *::before, html:not(.moves) *::after { transition-duration: 1ms !important; transition-delay: 0ms !important; animation-duration: 1ms !important; }
   .glow .wordmark .name span::after { animation: none !important; } /* the logo's glow holds still, at full */
   .now-bars i { animation: none !important; } /* the bars stand still */
   .js:not(.moves) .ln > span, .js:not(.moves) .case .s-item:not(.is-seen) { translate: none; opacity: 1; }

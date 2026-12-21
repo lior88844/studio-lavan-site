@@ -434,7 +434,7 @@ const ART = {"tel-aviv-jazz": "<span class=\"k-art\" aria-hidden=\"true\"><svg v
 const hd = p => `<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="8" ry="9" ${W}/>`;
 const doc = document.documentElement, btn = document.querySelector('.m-btn'), menu = document.querySelector('.pull-menu');
 if (!btn || !menu) return;
-const still = !doc.classList.contains('moves'), phone = () => innerWidth <= 760, wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
+const still = !doc.classList.contains('drawn'), phone = () => innerWidth <= 760, wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
 
 /* ---------- the two of them ---------- */
 /* Lior. k: 0 arms down .. 1 the hand up while speaking */

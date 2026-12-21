@@ -37,7 +37,7 @@ The build script uses `sips` to read image sizes and make thumbnails on a Mac; o
 
 Arnon's films live in `assets/film/` (web-sized MP4s with sound, played by hand), with their posters and stills in `assets/img/`. They are separate from the silent loops in `assets/video/`. The homepage plays short silent cuts of them from `assets/video/home/`, one per film, with the same file name.
 
-On a computer set to reduce motion the site holds still, except for the drawn people. Add `?motion` to an address to see everything move in that tab.
+On a computer set to reduce motion (on Windows: Animation effects off) the drawn people, the menu, the laundry line and the films still move; whole sections no longer slide in. Add `?motion` to an address to see everything move in that tab, `?motion=off` to stop it all.
 
 ## Working together
 
