@@ -181,35 +181,32 @@
 
   requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('is-ready')));
 
-  /* home: only the project you are on is large. It grows when it reaches the middle of the window and goes back to small
-     when you leave it; the growing itself is a CSS transition, so scrolling can't make it stutter. Its film, if it has one, plays meanwhile. */
-  const works = [...document.querySelectorAll('a.w-item')];
-  if (works.length && !reduce) {
-    let on = null, waiting = false;
-    const setOn = (el) => {
-      if (el === on) return;
-      const was = on && on.querySelector('video'), now = el && el.querySelector('video');
-      if (on) on.classList.remove('is-on');
-      if (el) el.classList.add('is-on');
-      on = el;
-      if (was) was.pause();
-      if (now) now.play().catch(() => {});
-    };
-    const look = () => {
-      waiting = false;
-      const vh = innerHeight, mid = vh / 2;
-      const far = (el) => { const r = el.getBoundingClientRect(); return Math.max(r.top - mid, mid - r.bottom, 0); };
-      let best = null, bd = Infinity;
-      works.forEach((el) => { const d = far(el); if (d < bd) { bd = d; best = el; } });
-      if (on && best !== on && far(on) < bd + 24) best = on;   /* resting between two, it doesn't flicker */
-      setOn(bd < vh * 0.15 ? best : null);
-    };
-    const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(look); } };
-    works.forEach((el) => { const v = el.querySelector('video'); if (v) v.addEventListener('playing', () => v.classList.add('is-playing')); });
-    addEventListener('scroll', ask, { passive: true });
-    addEventListener('resize', ask);
-    addEventListener('pageshow', ask);
-    ask();
+  /* home: each piece rises as it arrives, and the films play while they are on screen */
+  if (body.classList.contains('home')) {
+    const rise = [...document.querySelectorAll('.rise')], films = [...document.querySelectorAll('.home main video')];
+    if (!('IntersectionObserver' in window)) rise.forEach((el) => el.classList.add('is-seen'));
+    else {
+      const io = new IntersectionObserver((es) => es.forEach((en) => {
+        if (!en.isIntersecting && en.boundingClientRect.top > 0) return;   /* already scrolled past counts as seen */
+        en.target.classList.add('is-seen'); io.unobserve(en.target);
+      }), { rootMargin: '0px 0px -10% 0px' });
+      rise.forEach((el) => io.observe(el));
+      if (!reduce) {
+        const play = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => { if (isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.35 });
+        films.forEach((v) => { v.addEventListener('playing', () => v.classList.add('is-playing')); play.observe(v); });
+      }
+    }
+    /* the clients' logos drift past: enough copies to fill any window. Without movement they stand in rows */
+    const reel = document.querySelector('.with .reel');
+    if (reel && !reduce) {
+      const row = reel.firstElementChild;
+      for (let i = 0; i < 2; i++) {
+        const copy = reel.appendChild(row.cloneNode(true));
+        copy.setAttribute('aria-hidden', 'true');
+        copy.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; });
+      }
+      reel.classList.add('is-moving');
+    }
   }
 
   /* ---------------- project page ---------------- */

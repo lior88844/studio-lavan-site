@@ -832,6 +832,28 @@ HOME_INTRO = "Studio Lavan is Lior and Arnon. We make identities, websites, apps
 HOME_ORDER = ["tel-aviv-jazz", "posters-in-motion", "raanana-jazz", "motion-graphics", "asaro", "european-vacation",
               "gig-posters", "4m", "musician-websites", "office-lights", "karov-iii", "adir-capital", "apps", "peretz-schloss"]
 
+# What we do: name, a line about it, the project it links to, its picture (and film loop), the card's colour and its ink.
+# The colours come from the projects shown.
+SERVICES = [
+    ("Identities", "A mark, colours and type that hold together on a flyer, a T-shirt and a website.", "asaro", "assets/img/asaro/cappuccino.jpg", "", "#c59a66", "#141414"),
+    ("Websites", "Designed and built by the same two people, so what you approve is what goes live.", "tel-aviv-jazz", "assets/img/tlv/website.jpg", "", "#3a1b13", "#ffffff"),
+    ("Apps", "Screens for real moments, like splitting the tips at the end of a shift.", "apps", "assets/img/apps/fairtips-start.jpg", "", "#4f6b5a", "#ffffff"),
+    ("Motion", "Short films, posters that move and logos that open.", "posters-in-motion", "assets/img/posters-in-motion/poster.jpg", "posters-in-motion.mp4", "#ef8fcb", "#141414"),
+    ("Posters and print", "From a club gig to a billboard, made to be read from across the street.", "raanana-jazz", "assets/img/raanana/billboard-street-2025.jpg", "", "#8fc4ea", "#141414"),
+    ("Signage", "Signs that get people to the right stage, at night and in two languages.", "tel-aviv-jazz", "assets/img/tlv/sign-main.jpg", "", "#ffd92e", "#141414"),
+]
+# Who we worked with: their own logos in one ink, the line under each, the project it links to (empty: no project page yet), and its height on the page in px.
+CLIENTS = [
+    ("tel-aviv-jazz.png", "Tel Aviv-Jaffa Jazz Festival", "tel-aviv-jazz", 116),
+    ("asaro.svg", "Asaro Bakery & Café", "asaro", 72),
+    ("plasan.png", "Plasan", "", 52),
+    ("raanana-jazz.png", "Raanana Jazz Festival", "raanana-jazz", 100),
+    ("amit-friedman.png", "Amit Friedman", "musician-websites", 80),
+    ("peretz-schloss.png", "Peretz Schloss", "peretz-schloss", 78),
+    ("gil-livni.png", "Gil Livni", "musician-websites", 88),
+    ("alon-near.png", "Alon Near", "musician-websites", 44),
+]
+
 # ---------------------------------------------------------------------------------------------
 # TEMPLATES
 # ---------------------------------------------------------------------------------------------
@@ -899,26 +921,45 @@ def home():
     by_slug = {p["slug"]: p for p in PROJECTS}
     assert sorted(HOME_ORDER) == sorted(by_slug), "HOME_ORDER must hold every project once"
 
-    def pic(src, alt, lead, loop=None):
-        """One growing picture, never cropped. --w is its width in vw: wide pictures get more of it, so all cover a similar area."""
-        small = thumb(src)
-        big = scaled(src, "home", 1600, 3) if lead else small
-        (sw, _), (bw, bh) = size(small), size(big)
-        ar = bw / bh
-        w = min(38 * ar ** 0.5, 62) if lead else 14 * ar ** 0.5
-        phone = min(round(62 * ar ** 0.5 * 1.2), 92) if lead else round(w * 2.5)
-        moving = f'<video src="assets/video/home/{loop}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>' if loop else ""
-        srcset = f' srcset="{small} {sw}w, {big} {bw}w" sizes="(max-width: 760px) {phone}vw, {w:.0f}vw"' if lead else ""
-        return (f'<span class="w-pic" style="--ar:{ar:.4f};--w:{w:.1f}"><img src="{big}"{srcset} '
-                f'width="{bw}" height="{bh}" alt="{esc(alt)}" loading="lazy" decoding="async">{moving}</span>')
+    arrow = '<svg class="arrow" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><path d="M14 26 26 14M16 14H26V24"/></svg>'
 
-    works = ""
-    for s in HOME_ORDER:
+    def loop(name):
+        return f'<video src="assets/video/home/{name}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>' if name else ""
+
+    services = ""
+    for n, (name, line, slug, src, film_, colour, ink) in enumerate(SERVICES, 1):
+        small = scaled(src, "home", 1600, 3)
+        w, h = size(small)
+        services += (f'\n      <li><a class="do rise" href="work/{slug}/" style="--c:{colour};--c-ink:{ink}">'
+                     f'<span class="do-num" aria-hidden="true">{n}</span><strong class="do-name">{name}</strong><span class="do-line">{line}</span>'
+                     f'<span class="do-go">See {esc(by_slug[slug]["short"])} {arrow}</span>'
+                     f'<span class="do-pic" style="--ar:{w / h:.4f}"><img src="{small}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">{loop(film_)}</span></a></li>')
+
+    clients = ""
+    for f, name, slug, high in CLIENTS:
+        src = "assets/img/clients/" + f
+        w, h = (1000, 298) if f.endswith(".svg") else size(src)
+        tag, href = ("a", f' href="work/{slug}/"') if slug else ("div", "")
+        clients += (f'<li><{tag} class="client"{href}><img src="{src}" width="{w}" height="{h}" style="--h:{high}px" alt="" decoding="async">'
+                    f'<span>{esc(name)}</span></{tag}></li>')
+
+    # the work in two columns; on a phone the columns dissolve and --o puts the projects back in order
+    # each project goes to the column that is shorter so far, so both end at about the same place
+    cols, tall = ["", ""], [0, 0.35]
+    for i, s in enumerate(HOME_ORDER):
         p = by_slug[s]
-        lead, *more = [(src, alt) for src, _, alt in p["reel"]]
-        sides = "".join(f'\n      <span class="w-side">{"".join(pic(*m, False) for m in more[i::2])}</span>' for i in (0, 1) if more[i::2])
-        works += (f'\n    <a class="w-item" id="{s}" href="work/{s}/">\n      <strong class="w-name">{esc(p["short"])}</strong>'
-                  f'\n      <span class="w-lead">{pic(*lead, True, p.get("film"))}<span class="w-cap">{esc(p["services"])}</span></span>{sides}\n    </a>')
+        src, _, alt = p["reel"][0]
+        small, big = thumb(src), scaled(src, "home", 1600, 3)
+        (sw, _), (bw, bh) = size(small), size(big)
+        c = 0 if tall[0] <= tall[1] else 1
+        ar = bw / bh
+        tall[c] += (0.72 if ar < 0.72 else 1) / ar + 0.34
+        cols[c] += (f'\n      <a class="k-item rise{" is-tall" if bw / bh < 0.72 else ""}" id="{s}" href="work/{s}/" style="--o:{i}">'
+                        f'<span class="k-pic" style="--ar:{bw / bh:.4f}"><img src="{big}" srcset="{small} {sw}w, {big} {bw}w" sizes="(max-width: 760px) 92vw, 46vw" '
+                        f'width="{bw}" height="{bh}" alt="{esc(alt)}" loading="lazy" decoding="async">{loop(p.get("film"))}</span>'
+                        f'<strong class="k-name">{esc(p["short"])}</strong><span class="k-cap">{esc(p["services"])}</span></a>')
+    works = "".join(f'\n    <div class="k-col">{c}\n    </div>' for c in cols)
+    face = lambda who, w, h: f'<img src="assets/img/clock/{who}.svg" width="{w}" height="{h}" alt="">'
     body = f"""{wordmark(root)}{chrome(root, "home")}
 <main id="main">
   <section class="people">
@@ -929,15 +970,38 @@ def home():
       <p>{HOME_INTRO}</p>
     </div>
   </section>
-  <section class="work" id="work" aria-labelledby="work-title">
-    <h2 class="sr-only" id="work-title">Work</h2>{works}
+  <section class="part" id="what-we-do" aria-labelledby="do-title">
+    <h2 class="part-title rise" id="do-title">What we do</h2>
+    <p class="part-text rise">{ABOUT[1]}</p>
+    <ol class="dos">{services}
+    </ol>
+  </section>
+  <section class="with" aria-labelledby="with-title">
+    <h2 class="part-title rise" id="with-title">Who we worked with</h2>
+    <div class="reel"><ul>{clients}</ul></div>
+  </section>
+  <section class="part" id="work" aria-labelledby="work-title">
+    <h2 class="part-title rise" id="work-title">Selected work</h2>
+    <div class="works">{works}
+    </div>
+  </section>
+  <section class="part" aria-labelledby="why-title">
+    <h2 class="part-title rise" id="why-title">Why us</h2>
+    <ul class="whys">
+      <li class="rise"><span class="why-faces">{face("arnon", 90, 92)}{face("lior", 184, 168)}</span><strong>2 people</strong><span>The ones who draw the work are the ones you talk to.</span></li>
+      <li class="rise"><strong>2 cities</strong><span>Arnon is in Tel Aviv, Lior is in Boston.</span></li>
+      <li class="rise"><strong>{len(PROJECTS)} projects</strong><span>On this page, from a bakery flyer to a city festival.</span></li>
+      <li class="rise"><strong>1 idea</strong><span>Carried to every size it has to live at: a billboard, a balcony screen, a phone.</span></li>
+      <li class="rise"><strong>0 handovers</strong><span>We build what we design.</span></li>
+    </ul>
   </section>
 </main>
 <footer class="contact">
   <div data-scene="lior-plane"></div>
   <script src="{asset('js/lior-plane.js')}" defer></script>
   <div class="contact-text">
-    <p>{ABOUT[2]}</p>
+    <h2 class="ask">Have something to make?</h2>
+    <p>Tell us what it is and when you need it.</p>
     {mail()}
   </div>
   <p class="legal">© {YEAR} Studio Lavan</p>

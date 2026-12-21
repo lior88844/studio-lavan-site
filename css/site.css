@@ -105,7 +105,6 @@ body.about, body.contact-page, body.case { --bar: calc(var(--m) * 2 + 22px); }
 [data-scene="lior-plane"] { width: 200px; aspect-ratio: 350 / 506; }
 html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none; }
 
-.work { padding: clamp(84px, 15vh, 170px) var(--m) 0; }
 /* each project: its name, its first picture in the middle, its others small at the sides.
    site.js marks the one you are on (.is-on): only that one grows, and it goes back to small when you leave it */
 .w-item { scroll-margin-top: max(9vh, var(--bar) + 16px); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 var(--gap); }
@@ -140,6 +139,71 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
 .w-item:hover .w-lead .w-pic::after, .w-item:focus-visible .w-lead .w-pic::after { inset: -11px; opacity: 1; }
 .w-item:focus-visible { outline: none; }
 
+/* ---------- home, after the hero ----------
+   What we do, who we worked with, the work in two columns, why us. Each part opens with a handwritten title. */
+.part, .with { padding-top: clamp(110px, 20vh, 220px); }
+.part { max-width: 1480px; margin: 0 auto; padding-inline: var(--m); }
+.part-title { text-align: center; font-family: var(--hand); font-weight: 400; font-size: clamp(44px, 6.2vw, 104px); line-height: 1.04; }
+.part-text { max-width: 34em; margin: 1.2em auto 0; text-align: center; font-size: clamp(17px, 0.95rem + 0.5vw, 23px); line-height: 1.4; text-wrap: pretty; }
+.part [id], .part[id] { scroll-margin-top: calc(var(--bar) + 16px); }
+
+/* services: drawn boxes that fill with a project's colour when they reach you */
+.dos { display: grid; gap: 12px; margin-top: clamp(44px, 7vh, 84px); }
+.do { position: relative; display: grid; grid-template: auto 1fr auto / minmax(0, 1fr) minmax(0, 0.92fr); column-gap: var(--gap); min-height: clamp(290px, 26vw, 400px); padding: clamp(22px, 2.6vw, 44px);
+  overflow: hidden; border: 3px solid var(--pen); border-radius: 26px; color: var(--c-ink); isolation: isolate; }
+.do:hover { text-decoration: none; }
+.do::before { content: ""; position: absolute; z-index: -1; inset: -1px; background: var(--c); transform-origin: 0 100%; transition: transform 900ms var(--ease-io) 150ms; }
+.do-num { position: absolute; top: clamp(20px, 2.4vw, 40px); right: clamp(22px, 2.6vw, 44px); font-family: var(--hand); font-size: clamp(22px, 1.8vw, 30px); line-height: 1; }
+.do-name { font-family: var(--hand); font-weight: 400; font-size: clamp(38px, 4.6vw, 76px); line-height: 1.02; }
+.do-line { grid-column: 1; max-width: 24em; padding-top: 0.9em; font-size: clamp(16px, 0.9rem + 0.35vw, 20px); line-height: 1.4; }
+.do-go { grid-column: 1; display: flex; align-items: center; gap: 0.7em; padding-top: 1.4em; }
+.arrow { flex: none; width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: rotate 450ms var(--ease); }
+a:hover > .do-go .arrow, a:focus-visible > .do-go .arrow { rotate: 45deg; }
+.do-pic { position: relative; grid-column: 2; grid-row: 1 / -1; place-self: center; width: min(88%, clamp(240px, 22vw, 340px) * var(--ar)); aspect-ratio: var(--ar); overflow: hidden; border-radius: 12px; rotate: -3deg; transition: rotate 600ms var(--ease), translate 1000ms var(--ease) 300ms; }
+.do:hover .do-pic, .do:focus-visible .do-pic { rotate: 0deg; }
+.do-pic img, .k-pic img { width: 100%; height: 100%; object-fit: cover; }
+:is(.do-pic, .k-pic) video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 500ms ease; }
+:is(.do-pic, .k-pic) video.is-playing { opacity: 1; }
+.is-going :is(.do-pic, .k-pic) video { opacity: 0; }
+
+/* clients: their logos in one ink, drifting past; pointing at the row holds it */
+.with .reel { margin-top: clamp(40px, 7vh, 80px); overflow: hidden; }
+.with ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 48px 0; }
+.with li { flex: none; }
+.client { display: grid; grid-template-rows: 124px auto; place-items: center; gap: 18px; padding: 6px clamp(26px, 3.4vw, 56px); }
+.with img { width: auto; height: var(--h); transition: scale 450ms var(--ease); }
+.client:hover img { scale: 1.07; }
+.with .reel.is-moving { display: flex; }
+.with .is-moving ul { flex: none; flex-wrap: nowrap; animation: reel 46s linear infinite; }
+.with .is-moving:is(:hover, :focus-within) ul { animation-play-state: paused; }
+@keyframes reel { to { transform: translateX(-100%); } }
+
+/* the work, in two columns, the right one starting lower */
+.works { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 4.4vw, 76px); margin-top: clamp(44px, 7vh, 84px); }
+.k-col { display: flex; flex-direction: column; gap: clamp(64px, 11vh, 130px); }
+.k-col + .k-col { padding-top: clamp(80px, 13vw, 210px); }
+.works .k-item { display: block; scroll-margin-top: calc(var(--bar) + 68px); }   /* 44px of it is the rise */
+.k-item:hover { text-decoration: none; }
+.k-pic { display: block; position: relative; overflow: hidden; aspect-ratio: var(--ar); border-radius: 16px; }
+.is-tall .k-pic { width: 72%; margin-inline: auto; }
+.k-pic img { transition: scale 900ms var(--ease); }
+.k-item:is(:hover, :focus-visible) .k-pic img { scale: 1.03; }
+.k-name { display: block; padding-top: 0.42em; font-family: var(--hand); font-weight: 400; font-size: clamp(32px, 3.3vw, 54px); line-height: 1.06; }
+.is-tall :is(.k-name, .k-cap) { width: 72%; margin-inline: auto; }
+.k-cap { display: block; padding-top: 0.4em; color: #5c5c5c; }
+
+/* why us: drawn boxes, three and then two */
+.whys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: clamp(44px, 7vh, 84px); }
+.whys li { grid-column: span 2; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(230px, 20vw, 310px); padding: clamp(20px, 2vw, 32px); border: 3px solid var(--pen); border-radius: 26px; }
+.whys li:nth-child(n+4) { grid-column: span 3; }
+.whys strong { font-family: var(--hand); font-weight: 400; font-size: clamp(38px, 4.4vw, 72px); line-height: 1.02; }
+.whys li > span:last-child { max-width: 24em; padding-top: 0.6em; font-size: clamp(16px, 0.9rem + 0.25vw, 19px); line-height: 1.4; text-wrap: pretty; }
+.why-faces { display: flex; align-items: center; gap: 10px; margin-bottom: auto; }
+.why-faces img { width: auto; height: 58px; }
+.why-faces img + img { height: 80px; }
+.ask { font-family: var(--hand); font-weight: 400; font-size: clamp(38px, 4.8vw, 76px); line-height: 1.06; }
+.ask + p { margin-top: 0.8em; }
+
 .contact { display: grid; grid-template-columns: 200px 1fr; gap: 0 var(--gap); align-items: end; padding: clamp(120px, 26vh, 260px) var(--m) var(--m); }
 .contact-text p { max-width: 34em; text-wrap: balance; margin-bottom: 1.2em; }
 .mail { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(27px, 6.4vw, 104px); line-height: 1.1; text-decoration: underline; text-decoration-thickness: 0.04em; text-underline-offset: 0.12em; }
@@ -163,6 +227,12 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
 .js .ln > span { translate: 0 115%; transition: translate 1000ms var(--ease); transition-delay: calc(var(--n, 0) * 70ms + 250ms); }
 .js .is-ready .ln > span { translate: 0 0; }
 
+/* home: each piece rises as it arrives, and the service boxes fill */
+.js.moves .rise { transition: opacity 800ms ease, translate 1000ms var(--ease); }
+.js.moves .rise:not(.is-seen) { opacity: 0; translate: 0 44px; }
+.js.moves .do:not(.is-seen)::before { transform: scaleY(0); }
+.js.moves .do:not(.is-seen) .do-pic { translate: 0 70px; }
+
 /* project page: each chapter rises as it arrives, then the bubble pops */
 .js .case .s-item { transition: opacity 900ms ease, translate 1100ms var(--ease); }
 .js .case .s-item:not(.is-seen) { opacity: 0; translate: 0 70px; }
@@ -176,8 +246,8 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
 .js .about.is-ready .about-copy p, .js .about.is-ready .about-cols { opacity: 1; translate: 0 0; }
 
 /* leaving a page: everything but the wordmark and the chosen picture steps back, then the next page takes over */
-.home .hero, .home .people-text, .w-item, .w-item > *, .w-cap, .contact { transition: opacity 320ms ease; }
-.home.is-leaving :is(.hero, .people-text, .contact), .home.is-leaving .w-item:not(.is-going), .home.is-leaving :is(.w-name, .w-side, .w-cap) { opacity: 0; }
+.home .hero, .home .people-text, .contact { transition: opacity 320ms ease; }
+.home.is-leaving :is(.hero, .people-text, .contact, .part-title, .part-text, .with, .whys, .k-name, .k-cap), .home.is-leaving :is(.do, .k-item):not(.is-going) { opacity: 0; transition: opacity 320ms ease; }
 .case.is-leaving .p-back, .case.is-leaving .case-main > :not(.is-going), .p-next.is-going > :not(.s-pic),
 .about.is-leaving .about-page > *, .contact-page.is-leaving .contact { opacity: 0; transition: opacity 300ms ease; }
 
@@ -185,7 +255,7 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
    and the picture you chose travels to where it sits on the next page */
 @view-transition { navigation: auto; }
 .wordmark { view-transition-name: wordmark; }
-.p-open .w-lead :is(img, video), .is-going .w-lead img, .p-next.is-going img { view-transition-name: cover; }
+.p-open .w-lead :is(img, video), .is-going :is(.k-pic, .do-pic) img, .p-next.is-going img { view-transition-name: cover; }
 .case.has-going .p-open .w-lead :is(img, video) { view-transition-name: none; }
 ::view-transition-group(*) { animation-duration: 1000ms; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); }
 ::view-transition-old(cover), ::view-transition-new(cover) { width: 100%; height: 100%; object-fit: cover; }
@@ -321,6 +391,16 @@ html:not(.js) .person { display: none; }
   .moves .w-lead .w-pic { --dx: 0px; }   /* it already fills the width */
   .w-side { display: contents; }
   .w-side .w-pic, .w-side .w-pic:nth-child(2) { width: calc(var(--w) * 2.5vw); margin: 0; }
+  .part-title { font-size: clamp(36px, 11vw, 60px); padding-inline: 12px; }
+  .do { grid-template: auto auto auto auto / 1fr; min-height: 0; padding: 22px 20px 26px; }
+  .do-pic { grid-column: 1; grid-row: auto; width: min(100%, 250px * var(--ar)); margin-top: 26px; }
+  .client { grid-template-rows: 96px auto; }
+  .with img { height: calc(var(--h) * 0.78); }
+  .works { display: flex; flex-direction: column; gap: 64px; }
+  .k-col { display: contents; }
+  .k-item { order: var(--o); }
+  .whys { grid-template-columns: 1fr; }
+  .whys li, .whys li:nth-child(n+4) { grid-column: auto; min-height: 170px; }
   .contact { grid-template-columns: 1fr; gap: 28px; }
   .mail { font-size: 10.4vw; }
   .about-copy { width: auto; }
