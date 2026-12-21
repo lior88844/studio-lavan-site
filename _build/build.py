@@ -952,7 +952,7 @@ def home():
   <section class="part" aria-labelledby="why-title">
     <h2 class="part-title rise" id="why-title">Why us</h2>
     <ul class="whys">
-      <li class="rise"><span class="why-faces">{face("arnon", 90, 92)}{face("lior", 184, 168)}</span><strong>2 people</strong><span>The ones who draw the work are the ones you talk to.</span></li>
+      <li class="rise"><span class="why-faces">{face("arnon", 70, 72)}{face("lior", 79, 72)}</span><strong>2 people</strong><span>The ones who draw the work are the ones you talk to.</span></li>
       <li class="rise"><strong>2 cities</strong><span>Arnon is in Tel Aviv, Lior is in Boston.</span></li>
       <li class="rise"><strong>{len(PROJECTS)} projects</strong><span>On this page, from a bakery flyer to a city festival.</span></li>
       <li class="rise"><strong>1 idea</strong><span>Carried to every size it has to live at: a billboard, a balcony screen, a phone.</span></li>

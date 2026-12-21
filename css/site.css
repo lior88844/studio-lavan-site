@@ -58,8 +58,7 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 /* Arnon beside the time in Tel Aviv, Lior beside the time in Boston. The faces hang around the line of text, so the menu keeps its height */
 .clocks { display: flex; gap: inherit; font-variant-numeric: tabular-nums; }
 .clock { display: flex; align-items: center; gap: 0.35em; height: calc(var(--fs) * var(--lh)); }
-.clock img { flex: none; width: auto; height: 30px; margin-right: 2px; }
-.clock + .clock img { height: 42px; }
+.clock img { flex: none; width: auto; height: 34px; margin-right: 2px; }
 .chrome a:not(.is-current) { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.06em) / 0 1px no-repeat; transition: background-size 450ms var(--ease); }
 .chrome a:not(.is-current):hover { text-decoration: none; background-size: 100% 1px; }
 
@@ -200,8 +199,7 @@ a:is(:hover, :focus-visible) > .do-go .arrow { rotate: 45deg; }
 .whys strong { font-family: var(--hand); font-weight: 400; font-size: clamp(38px, 4.4vw, 72px); line-height: 1.02; }
 .whys li > span:last-child { max-width: 24em; padding-top: 0.6em; font-size: clamp(16px, 0.9rem + 0.25vw, 19px); line-height: 1.4; text-wrap: pretty; }
 .why-faces { display: flex; align-items: center; gap: 10px; margin-bottom: auto; }
-.why-faces img { width: auto; height: 58px; }
-.why-faces img + img { height: 80px; }
+.why-faces img { width: auto; height: 72px; }
 .ask { font-family: var(--hand); font-weight: 400; font-size: clamp(38px, 4.8vw, 76px); line-height: 1.06; }
 .ask + p { margin-top: 0.8em; }
 
@@ -375,8 +373,7 @@ html:not(.js) .person { display: none; }
   .chrome a.now { top: calc(100% + 40px); right: 0; max-width: 62vw; font-size: 12px; }
   /* the clocks get a line of their own under the menu */
   .clocks { position: absolute; top: calc(100% + 18px); right: 0; width: max-content; gap: 12px; font-size: 12px; }
-  .clock img { height: 22px; }
-  .clock + .clock img { height: 31px; }
+  .clock img { height: 25px; }
   body:is(.home, .about, .contact-page, .case) { --bar: 80px; }
   .people { padding-top: 96px; }
   .people .hero { width: 100vw; margin: 0 calc(var(--m) * -1); }
