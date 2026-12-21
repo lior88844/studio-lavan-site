@@ -22,7 +22,7 @@ UMAMI_ID = ""
 # ending in /now. Leave it empty and the line stays hidden. LAVAN_NOW_URL overrides it for a local preview.
 NOW_URL = os.environ.get("LAVAN_NOW_URL", "")
 YEAR = "2026"
-# Schoolbell (a child's felt-tip handwriting) for the project pages, with Gveret Levin for its Hebrew;
+# Schoolbell (a child's felt-tip handwriting) for names and headlines, with Gveret Levin for its Hebrew;
 # Inter Tight for everything small, Heebo for small Hebrew.
 FONTS = "https://fonts.googleapis.com/css2?family=Schoolbell&family=Gveret+Levin&family=Inter+Tight:wght@400;500&family=Heebo:wght@400;500&display=swap"
 

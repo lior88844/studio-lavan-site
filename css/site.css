@@ -8,7 +8,7 @@
   --ink: #000000;
   --mute: #b4b4b4;
   --font: "Inter Tight", "Heebo", "Helvetica Neue", Arial, sans-serif;
-  --hand: "Schoolbell", "Gveret Levin", "Comic Sans MS", "Chalkboard SE", cursive;   /* a child's felt-tip, like the lines of the drawings: the project pages only */
+  --hand: "Schoolbell", "Gveret Levin", "Comic Sans MS", "Chalkboard SE", cursive;   /* a child's felt-tip, like the lines of the drawings: names and headlines only */
   --fs: clamp(12px, 0.68rem + 0.12vw, 13.5px);
   --lh: 1.24;
   --m: clamp(10px, 0.8vw, 14px);
@@ -88,7 +88,7 @@ body.home { --logo: clamp(40px, 3.6vw, 56px); --bar: calc(var(--m) * 1.2 + var(-
 body.about, body.contact-page, body.case { --bar: calc(var(--m) * 2 + 22px); }
 :is(body.home, body.about, body.contact-page, body.case)::before { content: ""; position: fixed; z-index: 19; inset: 0 0 auto; height: var(--bar); background: var(--flood, var(--paper)); pointer-events: none; transition: background-color 700ms var(--ease-io); }
 .home .wordmark .name { font-size: var(--logo); }
-.home h1 { font-size: clamp(34px, 4.3vw, 68px); font-weight: 500; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
+.home h1 { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(38px, 4.8vw, 76px); line-height: 1.06; text-wrap: balance; }
 
 /* the drawing takes a little under half the height of the window, so the work already shows below it */
 .people { padding: calc(var(--m) * 2 + 44px) var(--m) 0; text-align: center; }
@@ -107,7 +107,7 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
 .w-item { scroll-margin-top: max(9vh, var(--bar) + 16px); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 var(--gap); }
 .w-item + .w-item { margin-top: clamp(110px, 20vh, 220px); }
 .w-item:hover { text-decoration: none; }
-.w-name { grid-column: 1 / -1; padding-bottom: clamp(20px, 3.6vh, 40px); text-align: center; font-size: clamp(42px, 6.6vw, 124px); font-weight: 500; line-height: 1; letter-spacing: -0.05em; text-wrap: balance; }
+.w-name { grid-column: 1 / -1; padding-bottom: clamp(20px, 3.6vh, 40px); text-align: center; font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(44px, 6.8vw, 126px); line-height: 1.04; text-wrap: balance; }
 .w-lead { grid-column: 2; grid-row: 2; }
 .w-side { grid-row: 2; grid-column: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: var(--gap); padding: 5vh 0 12vh; }
 .w-side + .w-side { grid-column: 3; align-items: flex-end; padding: 14vh 0 3vh; }
@@ -138,7 +138,7 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
 
 .contact { display: grid; grid-template-columns: 200px 1fr; gap: 0 var(--gap); align-items: end; padding: clamp(120px, 26vh, 260px) var(--m) var(--m); }
 .contact-text p { max-width: 34em; text-wrap: balance; margin-bottom: 1.2em; }
-.mail { font-size: clamp(27px, 6.4vw, 104px); font-weight: 500; line-height: 1; letter-spacing: -0.05em; text-decoration: underline; text-decoration-thickness: 0.045em; text-underline-offset: 0.12em; }
+.mail { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(27px, 6.4vw, 104px); line-height: 1.1; text-decoration: underline; text-decoration-thickness: 0.04em; text-underline-offset: 0.12em; }
 .mail:hover { text-decoration-thickness: 0.09em; text-underline-offset: 0.12em; }
 .copy { margin-top: 1.4em; }
 .contact-page .contact { min-height: 100svh; align-content: end; }
@@ -196,6 +196,8 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
 .about-page > [data-scene] { margin-top: clamp(84px, 8vw, 120px); }
 .about-copy { padding-top: 28px; width: min(1040px, 66vw); font-size: clamp(22px, 1.1rem + 1.25vw, 40px); line-height: 1.1; letter-spacing: -0.03em; }
 .about-copy p + p { margin-top: 0.55em; }
+.about-copy p:first-child { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: 1.16em; line-height: 1.2; }
+.about-copy p:first-child .he { font-family: "Gveret Levin", var(--hand); }
 .about-copy .he { letter-spacing: 0; }
 .about-cols { display: grid; grid-template-columns: var(--col-b) calc(var(--col-c) - var(--col-b)) 1fr; margin-top: clamp(60px, 9vw, 130px); }
 .about-cols > div + div { margin-top: 0; }
@@ -209,7 +211,6 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
 .case-main { padding: calc(var(--bar) + clamp(28px, 5vh, 60px)) var(--m) var(--m); }
 .p-back { position: fixed; left: calc(var(--m) + 116px); top: var(--m); z-index: 20; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 .p-back:hover { text-decoration-thickness: 2px; }
-.case .w-name { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(44px, 6.8vw, 126px); line-height: 1.04; }
 .p-open .w-lead .w-pic::after { content: none; }
 .p-open .w-pic video { position: static; height: auto; opacity: 1; background: #fff; }
 .p-open .w-pic img { background: none; }
@@ -321,8 +322,7 @@ html:not(.js) .person { display: none; }
 
   .p-back { position: absolute; top: calc(var(--bar) + 2px); left: var(--m); }
   .case-main { padding-top: calc(var(--bar) + 46px); }
-  .case .w-name { font-size: 13vw; }
-  .case .p-open .w-name { font-size: 15vw; }
+  .p-open .w-name { font-size: 15vw; }
   .duo { display: grid; grid-template-columns: 104px minmax(0, 1fr) 104px; gap: 12px 0; }   /* on a phone each has a row: Arnon, then Lior under him */
   .person { width: 104px; }
   .duo-say { display: contents; }
