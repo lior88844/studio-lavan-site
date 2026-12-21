@@ -52,11 +52,11 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 .wordmark .name span { display: inline-block; }
 .wordmark.small .name { font-size: 22px; letter-spacing: -0.04em; }
 .wordmark:hover { text-decoration: none; }
-/* the logo: Lior's sketch as lines (_build/logo.py), as thick as the drawings: 3px on the homepage, a little finer where it is small */
-.logo { display: block; flex: none; width: auto; height: calc(var(--logo, 34px) * 1.04); overflow: visible; fill: none; stroke: currentColor; stroke-width: 35; stroke-linecap: round; stroke-linejoin: round; }
+/* the logo: Lior's sketch as lines (_build/logo.py), a good deal thicker than the drawings, so it leads */
+.logo { display: block; flex: none; width: auto; height: calc(var(--logo, 34px) * 1.04); overflow: visible; fill: none; stroke: currentColor; stroke-width: 54; stroke-linecap: round; stroke-linejoin: round; }
 .logo path { stroke-dasharray: 1 2; }
-.small .logo { height: 36px; stroke-width: 46; }
-.wordmark.small { top: calc(var(--m) * 0.7); }
+.small .logo { height: 50px; stroke-width: 58; }
+.wordmark.small { top: calc(var(--m) * 0.5); }
 html:not(.glow) .wordmark .name, .glow .logo { display: none; }
 
 .chrome { position: fixed; top: var(--m); right: var(--m); z-index: 20; display: flex; align-items: flex-start; gap: clamp(20px, 3vw, 52px); white-space: nowrap; }
@@ -142,8 +142,8 @@ html:not(.glow) .wordmark .name, .glow .logo { display: none; }
 .home, .contact-page, .case { --m: clamp(16px, 1.7vw, 28px); --fs: clamp(14px, 0.8rem + 0.16vw, 16px); --lh: 1.35; --gap: clamp(28px, 2.8vw, 44px); }
 /* the logo and the menu stay at the top on a strip of white, and the page passes under it.
    On a project page the strip takes the colour you pick from the palette. */
-body.home { --logo: clamp(40px, 3.6vw, 56px); --bar: calc(var(--m) * 1.2 + var(--logo) * 0.88); }
-body.about, body.contact-page, body.case { --bar: calc(var(--m) * 2 + 22px); }
+body.home { --logo: clamp(50px, 5vw, 78px); --bar: calc(var(--m) * 1.2 + var(--logo) * 0.88); }
+body.about, body.contact-page, body.case { --bar: calc(var(--m) + 54px); }
 /* a real element, not body::before: Safari on iPhone paints the strip behind the clock in the colour of a fixed element at the top, and doesn't see a pseudo-element.
    The ::after carries the same colour on upwards */
 .top-bar::after { content: ""; position: absolute; inset: auto 0 100%; height: 120px; background: inherit; }
@@ -408,7 +408,7 @@ a:is(:hover, :focus-visible) > .do-go .arrow { rotate: 45deg; }
    It opens like the project's place on the homepage, then goes on in chapters: a handwritten title, a few words,
    the work in full colour, and Arnon and Lior beside it, talking. */
 .case-main { padding: calc(var(--bar) + clamp(28px, 5vh, 60px)) var(--m) var(--m); }
-.p-back { position: fixed; left: calc(var(--m) + 122px); top: var(--m); z-index: 20; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.p-back { position: fixed; left: calc(var(--m) + 160px); top: var(--m); z-index: 20; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 .p-back:hover { text-decoration-thickness: 2px; }
 .p-open .w-lead .w-pic::after { content: none; }
 .p-open .w-pic video { position: static; height: auto; opacity: 1; background: #fff; }
