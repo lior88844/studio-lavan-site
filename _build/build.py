@@ -744,7 +744,8 @@ def head(root, title, description, body_class, extra_css=""):
 <link href="{FONTS}" rel="stylesheet">{extra}
 <link rel="stylesheet" href="{root}{asset('css/site.css')}">
 <script>(function(d){{d.classList.add('js');var m=!matchMedia('(prefers-reduced-motion: reduce)').matches;try{{var w=new URLSearchParams(location.search).get('motion');if(w!==null)sessionStorage.setItem('lavan-motion',w==='off'?'off':'on');m=m||sessionStorage.getItem('lavan-motion')==='on'}}catch(e){{}}if(m)d.classList.add('moves');var q=new URLSearchParams(location.search).get('glow'),g=q!==null&&q!=='off'?String(Date.now()):null;try{{var s=sessionStorage;if(q==='off')s.removeItem('lavan-glow');else if(g&&!s.getItem('lavan-glow'))s.setItem('lavan-glow',g);g=s.getItem('lavan-glow')}}catch(e){{}}if(g){{d.classList.add('glow');d.style.setProperty('--glow-t',-((Date.now()-g)%6000)/1000+'s')}}addEventListener('pagereveal',function(e){{if(e.viewTransition)d.classList.add('vt')}})}})(document.documentElement)</script>
-<script src="{root}{asset('js/site.js')}" defer></script>{analytics}
+<script src="{root}{asset('js/site.js')}" defer></script>
+<script src="{root}{asset('js/menu.js')}" defer></script>{analytics}
 </head>
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
@@ -757,9 +758,30 @@ def wordmark(root, small=False):
     return f'<a class="{cls}" href="{root or "./"}" aria-label="Studio Lavan, home"><span class="name" aria-hidden="true">{letters}</span><span class="he" lang="he" aria-hidden="true">לבן</span></a>\n'
 
 
+def pull_menu(root, current, clocks):
+    """The menu. js/menu.js drags it in over the page, draws the two of them and shows the projects' drawings."""
+    names = {p["slug"]: p["short"] for p in PROJECTS}
+    link = lambda to, href, name, cls="": f'<a{cls} data-to="{to}" href="{root}{href}"{' aria-current="page"' if to == current else ""}>{name}</a>'
+    projects = "".join(f"<li>{link(s, f'work/{s}/', esc(names[s]))}</li>" for s in HOME_ORDER)
+    big = ' class="pull-big"'
+    return f"""<nav class="pull-menu" id="menu" aria-label="Menu" data-root="{root}">
+  <div class="pull-panel"><div class="pull-in">
+    <button class="pull-close" type="button">Close</button>
+    {link("work", "#work", "Work", big)}
+    <ul>{projects}</ul>
+    {link("about", "about/", "About", big)}
+    {link("contact", "contact/", "Contact", big)}
+    {clocks}
+    <div class="pull-guide" aria-hidden="true"><a class="bubble pull-say" tabindex="-1"><span></span><svg class="tail" viewBox="0 0 40 30"><path d="M40,3 L3,22 L40,24"/></svg></a><div class="pull-her"></div></div>
+  </div></div>
+  <div class="pull-dog" aria-hidden="true"></div>
+</nav>
+"""
+
+
 def chrome(root, current):
     on = ' class="is-current"'
-    about = f'<a href="{root}about/"{on if current == "about" else ""}>About</a>'
+    about = f'<a class="m-nojs" href="{root}about/"{' aria-current="page"' if current == "about" else ""}>About</a>'      # only where the menu can't open
     contact = f'<a href="{root}contact/"{on if current == "contact" else ""}>Contact</a>'
     # the two of them, and what time it is where each one is
     clocks = '<span class="clocks">' + "".join(
@@ -773,13 +795,27 @@ def chrome(root, current):
   {clocks}
   {about}
   {contact}{now}
+  <button class="m-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 27 24" aria-hidden="true"><path d="M2 7Q8 5 13 7T24 6M2 16Q8 18 13 16T24 17"/><path d="M2 5.5Q7 9.5 13 6.5T25 8M2 17.5Q8 13 14 16.5T24 15"/><path d="M2.5 8Q9 3 14 7.5T24 5M2 15Q7 19.5 12 17T25 18"/></svg>Menu</button>
 </nav>
-"""
+{pull_menu(root, current, clocks)}"""
 
 
 def mail():
     """The studio's address, large."""
     return f'<a class="mail" href="mailto:{EMAIL}" data-umami-event="Contact email">{EMAIL}</a>'
+
+
+def box_art(s, root, film=""):
+    """The drawn box of a project: a drawing with its pictures inside. film: goes over the picture that plays."""
+    _, _, pics, back, front = BOXES[s]
+    shots = ""
+    for f, x, y, w, h, corner, turn, plays, at in pics:
+        src = scaled("assets/img/" + f, "box", 700, 3)
+        sw, sh = size(src)
+        place = f"--x:{x / 3.6:.3f}%;--y:{y / 2.4:.3f}%;--w:{w / 3.6:.3f}%;--h:{h / 2.4:.3f}%;--r:{corner / 3.6:.3f}cqw" + (f";rotate:{turn}deg" if turn else "") + (f";--at:{at}" if at else "")
+        shots += (f'<span class="k-pic{" is-loose" if turn else ""}" style="{place}"><img src="{root}{src}" width="{sw}" height="{sh}" alt="" loading="lazy" decoding="async">'
+                  f'{film if plays else ""}</span>')
+    return f'<span class="k-art" aria-hidden="true"><svg viewBox="0 0 360 240">{back}</svg>{shots}<svg viewBox="0 0 360 240">{front}</svg></span>'
 
 
 def home():
@@ -810,16 +846,9 @@ def home():
     assert sorted(BOXES) == sorted(by_slug), "_build/boxes.py must draw every project once"
     works = ""
     for s in HOME_ORDER:
-        p, (c, c2, pics, back, front) = by_slug[s], BOXES[s]
-        shots = ""
-        for f, x, y, w, h, corner, turn, plays, at in pics:
-            src = scaled("assets/img/" + f, "box", 700, 3)
-            sw, sh = size(src)
-            place = f"--x:{x / 3.6:.3f}%;--y:{y / 2.4:.3f}%;--w:{w / 3.6:.3f}%;--h:{h / 2.4:.3f}%;--r:{corner / 3.6:.3f}cqw" + (f";rotate:{turn}deg" if turn else "") + (f";--at:{at}" if at else "")
-            shots += (f'<span class="k-pic{" is-loose" if turn else ""}" style="{place}"><img src="{src}" width="{sw}" height="{sh}" alt="" loading="lazy" decoding="async">'
-                      f'{loop(p.get("film")) if plays else ""}</span>')
-        works += (f'\n      <li class="rise" id="{s}"><a class="k-item" href="work/{s}/" style="--c:{c};--c2:{c2}"><span class="k-art" aria-hidden="true">'
-                  f'<svg viewBox="0 0 360 240">{back}</svg>{shots}<svg viewBox="0 0 360 240">{front}</svg></span>'
+        p, c, c2 = by_slug[s], *BOXES[s][:2]
+        works += (f'\n      <li class="rise" id="{s}"><a class="k-item" href="work/{s}/" style="--c:{c};--c2:{c2}">'
+                  f'{box_art(s, "", loop(p.get("film")))}'
                   f'<strong class="k-name">{esc(p["short"])}</strong><span class="k-cap">{esc(p["services"])}</span></a></li>')
     become = "".join(f'<button type="button" data-become="{n}" aria-label="{n}" title="{n}"><svg viewBox="-20 -20 40 40" aria-hidden="true">{art}</svg></button>' for n, art in BECOME)
     face = lambda who, w, h: f'<img class="face-{who}" src="assets/img/clock/{who}.svg" width="{w}" height="{h}" alt="">'
@@ -1050,7 +1079,7 @@ def case(i):
     nar = ratio(nbig)
     credits = "".join(f"<div><dt>{role}</dt><dd>{who}</dd></div>" for role, who in p["credits"])
     a, l = says["open"]
-    body = f"""{wordmark(root, small=True)}{chrome(root, "")}
+    body = f"""{wordmark(root, small=True)}{chrome(root, p["slug"])}
 <a class="p-back" href="{root}#{p["slug"]}"><span aria-hidden="true">←</span> Back to home</a>
 <main id="main" class="case-main">
   <header class="w-item is-on p-open">
@@ -1084,6 +1113,14 @@ def people():
     kit = src[src.index("const INK"):src.index("function phoneIcon")]
     js = (SITE / "_build/people.js").read_text(encoding="utf-8").replace("/*KIT*/", kit)
     save(SITE / "js/people.js", js)
+
+
+def menu():
+    """js/menu.js: the menu the dog drags in, with the hero's drawing code and the projects' drawn boxes."""
+    src = (SITE / "js/hero-animation.js").read_text(encoding="utf-8")
+    kit = src[src.index("const INK"):src.index("function phoneIcon")]
+    art = json.dumps({s: box_art(s, "{root}").replace(' loading="lazy"', "") for s in HOME_ORDER}, ensure_ascii=False)
+    save(SITE / "js/menu.js", (SITE / "_build/menu.js").read_text(encoding="utf-8").replace("/*KIT*/", kit).replace("/*ART*/", art))
 
 
 def desk():
@@ -1121,6 +1158,7 @@ def moved(old, new):
 
 
 film_page(SITE, save)      # js/hero.js
+menu()      # first: every page links to it
 home()
 desk()
 about()

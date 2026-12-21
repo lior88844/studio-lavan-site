@@ -85,6 +85,49 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 .now.is-playing .now-bars i:nth-child(4) { animation-duration: 700ms; animation-delay: -130ms; }
 @keyframes now-bar { from { height: 20%; } to { height: 100%; } }
 
+.m-btn { display: inline-flex; align-items: center; gap: 0.4em; height: calc(var(--fs) * var(--lh)); font-family: var(--hand); font-size: 24px; line-height: 1; }
+.m-btn::after { content: ""; position: absolute; right: calc(var(--m) * -1); top: calc(var(--m) * -1); width: 122px; height: 56px; }   /* easy to hit */
+.m-btn svg { width: 26px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+/* the two lines are drawn three times; pointing at the button runs through the drawings, so they wobble like the people do */
+.m-btn path:nth-child(n+2) { opacity: 0; }
+.m-btn:hover { text-decoration: none; }
+.moves .m-btn:is(:hover, :focus-visible) path { animation: wobble 390ms steps(1) infinite; }
+.moves .m-btn:is(:hover, :focus-visible) path:nth-child(2) { animation-delay: -260ms; }
+.moves .m-btn:is(:hover, :focus-visible) path:nth-child(3) { animation-delay: -130ms; }
+@keyframes wobble { 0% { opacity: 1; } 33.34%, 100% { opacity: 0; } }
+.js .m-nojs, html:not(.js) :is(.m-btn, .pull-menu) { display: none; }
+
+/* the menu: Arnon, the dog, drags it in over the page by its edge (js/menu.js cuts the panel along that edge) */
+.is-pulled { overflow: hidden; }
+.is-pulled body { cursor: pointer; }
+.js body > :is(main, footer, .p-back) { transition: opacity 350ms ease; }
+.is-pulled body > :is(main, footer, .p-back) { opacity: 0.22; }   /* the page steps back while he holds it */
+.pull-menu { position: fixed; inset: 0; z-index: 60; visibility: hidden; overflow: hidden; font-family: var(--hand); }
+.pull-menu.is-open { visibility: visible; }
+.pull-panel { position: absolute; inset: 0; background: var(--pen); color: #fff; cursor: default; clip-path: inset(0 0 0 100%); overflow-y: auto; overscroll-behavior: contain; }
+.pull-in { position: relative; width: var(--open); min-height: 100%; margin-left: auto; padding: clamp(64px, 11vh, 120px) var(--m) 24px clamp(26px, 4vw, 64px); }
+.pull-in > * { opacity: 0; transition: opacity 160ms; }
+.is-in .pull-in > * { opacity: 1; translate: 0; transition: opacity 260ms, translate 520ms var(--ease); }
+.pull-menu:not(.is-in) .pull-in > :not(.pull-close) { translate: 36px 0; }
+.is-in .pull-in > :nth-child(3) { transition-delay: 50ms; } .is-in .pull-in > :nth-child(4) { transition-delay: 100ms; } .is-in .pull-in > :nth-child(5) { transition-delay: 150ms; } .is-in .pull-in > :nth-child(n+6) { transition-delay: 200ms; }
+.pull-close { position: absolute; right: 0; top: 0; padding: calc(var(--m) - 3px) var(--m) 16px 24px; font-size: 24px; line-height: 1; }
+.pull-big { display: block; width: fit-content; font-size: clamp(46px, min(5.6vw, 8.6vh), 96px); line-height: 1.04; }
+.pull-in ul { columns: 2; column-gap: 26px; max-width: 580px; margin: 12px 0 22px; font-size: clamp(20px, 1.6vw, 25px); line-height: 1.42; }
+.pull-in li a { display: block; width: fit-content; color: #c4c4c4; }
+.pull-in li a:is(:hover, :focus-visible, .is-on) { color: #fff; }
+.pull-in a:is(:hover, .is-on, [aria-current]) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.pull-in a.pull-say { text-decoration: none; }
+.pull-in > .clocks { display: none; }
+.pull-guide { position: absolute; right: clamp(4px, 1vw, 18px); bottom: 24px; display: flex; align-items: flex-start; gap: 20px; }
+.pull-her { flex: none; width: clamp(130px, min(16vw, 27vh), 260px); filter: drop-shadow(2.5px 0 #fff) drop-shadow(-2.5px 0 #fff) drop-shadow(0 2.5px #fff) drop-shadow(0 -2.5px #fff); }
+.pull-menu :is(.pull-her, .pull-dog) svg { display: block; width: 100%; aspect-ratio: 250 / 462; overflow: visible; }
+.pull-menu .pull-dog svg { aspect-ratio: 330 / 272; }
+.js .pull-say { scale: none; opacity: 1; transition: none; max-width: 270px; margin-top: 13vh; font-size: clamp(20px, 1.8vw, 27px); }
+.pull-say .tail { left: auto; right: -36px; scale: -1 1; }
+.pull-say .k-art { width: clamp(150px, 26vh, 210px); margin: 0; }
+.pull-dog { position: absolute; right: 0; bottom: clamp(20px, 6vh, 70px); width: clamp(200px, min(23vw, 38vh), 340px); pointer-events: none; }
+.is-leaving .pull-in > :not(.pull-close) { opacity: 0; transition: opacity 260ms; }
+
 .legal { color: var(--mute); }
 
 /* ---------- home ----------
@@ -102,9 +145,11 @@ body.about, body.contact-page, body.case { --bar: calc(var(--m) * 2 + 22px); }
 .people { padding: calc(var(--m) * 2 + 44px) var(--m) 0; text-align: center; }
 .people .hero { width: min(100%, 50svh * 16 / 9); min-width: min(100%, 440px); margin: 0 auto; }
 .people .stage { position: relative; }
-.people .hero { cursor: pointer; }
+.people .is-open .hero { cursor: pointer; }
 /* what a visitor can turn Arnon into: beside the drawing where there is room, under it where there isn't */
 .become { display: flex; justify-content: center; align-items: center; gap: 6px; }
+.become { visibility: hidden; opacity: 0; transition: opacity 360ms ease, visibility 0s 360ms; }
+.is-open .become { visibility: visible; opacity: 1; transition-delay: 0s; }
 .become p { margin-right: 4px; font-family: var(--hand); font-size: 21px; line-height: 1.1; white-space: nowrap; }
 .become button { flex: none; width: 44px; height: 44px; padding: 5px; border: 2px solid var(--pen); border-radius: 50%; background: var(--paper); color: var(--pen); cursor: pointer; transition: scale 260ms var(--ease), rotate 260ms var(--ease), background-color 160ms, color 160ms; }
 .become svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -409,10 +454,23 @@ html:not(.js) .person { display: none; }
   .wordmark .name { font-size: 46px; }
   .chrome { gap: 14px; }
   .chrome a.now { top: calc(100% + 40px); right: 0; max-width: 62vw; font-size: 12px; }
-  /* the clocks get a line of their own under the menu */
-  .clocks { position: absolute; top: calc(100% + 18px); right: 0; width: max-content; gap: 12px; font-size: 12px; }
-  .clocks { --face: 21px; }
-  body:is(.home, .about, .contact-page, .case) { --bar: 80px; }
+  /* one button at the top; the clocks and Contact are in the menu */
+  .js .chrome :is(.clocks, a:not(.now)) { display: none; }
+  .chrome .clocks { display: none; }
+  .m-btn { font-size: 26px; height: 24px; }
+  .pull-in { display: flex; flex-direction: column; align-items: flex-start; padding: 58px 14px 14px 22px; }
+  .pull-big { font-size: clamp(42px, 6.4vh, 54px); }
+  .pull-in ul { columns: 1; margin: 4px 0 10px; font-size: clamp(19px, 2.5vh, 21px); line-height: 1.36; }
+  .pull-in li a { padding-right: 24px; }
+  .pull-in > .clocks { display: flex; position: absolute; left: 22px; bottom: 20px; flex-direction: column; gap: 12px; font: 13px/1.3 var(--font); --face: 21px; }
+  .pull-in .clocks .clock img { filter: drop-shadow(1px 0 #fff) drop-shadow(-1px 0 #fff) drop-shadow(0 1px #fff) drop-shadow(0 -1px #fff); }
+  .pull-guide { right: 2px; bottom: 14px; gap: 0; flex-direction: column; align-items: flex-end; }
+  .pull-her { width: 106px; }
+  .js .pull-say { font-size: 20px; padding: 0.5em 0.7em; border-radius: 20px; margin: 0 8px 14px 0; }
+  .pull-say .k-art { width: 122px; }
+  .pull-say .tail { right: 36px; top: calc(100% - 7px); width: 24px; height: 26px; scale: 1; rotate: -78deg; }
+  .pull-dog { width: 138px; bottom: 32px; }
+  body:is(.home, .about, .contact-page, .case) { --bar: 60px; }
   .people { padding-top: 96px; }
   .people .hero { width: 100vw; margin: 0 calc(var(--m) * -1); }
   .become { margin-top: 6px; gap: clamp(3px, 1.4vw, 6px); }
@@ -496,4 +554,16 @@ html.glow::view-transition-new(wordmark) { animation: none; }
   .now-bars i { animation: none !important; } /* the bars stand still */
   .js:not(.moves) .ln > span, .js:not(.moves) .case .s-item:not(.is-seen) { translate: none; opacity: 1; }
   .js:not(.moves) .s-item:not(.is-seen) .bubble { scale: none; opacity: 1; }
+}
+
+/* short windows: her bubble keeps clear of the links. On a short phone it moves beside her and the clocks make room */
+@media (min-width: 761px) and (max-width: 1000px) and (min-height: 800px) { .pull-her { width: 210px; } .js .pull-say { margin-top: 96px; max-width: 180px; } .pull-say .k-art { width: 130px; } }
+@media (min-width: 761px) and (max-height: 720px) { .js .pull-say { margin-top: 20vh; } }
+@media (max-width: 760px) and (max-height: 760px) {
+  .pull-in > .clocks { display: none; }
+  .pull-guide { flex-direction: row; align-items: flex-start; }
+  .pull-her { width: 98px; }
+  .js .pull-say { margin: 14px 12px 0 0; padding: 0.4em 0.5em; font-size: 18px; }
+  .pull-say .k-art { width: 98px; }
+  .pull-say .tail { right: -22px; top: calc(50% - 10px); width: 26px; height: 20px; scale: -1 1; rotate: none; }
 }

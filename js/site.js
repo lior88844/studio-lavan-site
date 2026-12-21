@@ -194,8 +194,9 @@
     const h1 = document.querySelector('h1[data-ends]'), hero = document.querySelector('.hero'), picks = [...document.querySelectorAll('[data-become]')];
     const ends = JSON.parse(h1.dataset.ends), first = h1.querySelector('.h-start'), end = h1.querySelector('.h-end');
     hero.addEventListener('moment', (e) => {
-      const { now, play } = e.detail, words = ends[now];
-      picks.forEach((b) => b.setAttribute('aria-pressed', String(play && b.dataset.become === now)));
+      const { now, open } = e.detail, words = ends[now];
+      hero.parentElement.classList.toggle('is-open', open);   /* the choices show only in the scene where he changes */
+      picks.forEach((b) => b.setAttribute('aria-pressed', String(open && b.dataset.become === now)));
       if (!words || words === end.textContent) return;
       const was = first.getBoundingClientRect().left;
       end.textContent = words;

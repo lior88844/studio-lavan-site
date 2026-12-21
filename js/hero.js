@@ -415,7 +415,7 @@ function liorBody(p) {
   g += `<path d="M${f(c-p.hemW+6+sway)},${f(p.hem-9)} Q${f(c+sway)},${f(p.hem)} ${f(c+p.hemW-6+sway*0.5)},${f(p.hem-9)}" stroke="${INK}" stroke-width="1.6" fill="none" stroke-dasharray="4 5" stroke-linecap="round"/>`;
   return g;
 }
-let SWIPES = [[2, 'dog'], [3.9, 'cursor'], [6.4, 'ball']];
+let SWIPES = [[2, 'dog'], [4, 'bird'], [5.95, 'cursor'], [8.45, 'ball']];      // ten seconds with the ball's bounce
 const swipeT = n => (SWIPES.find(s => s[1] === n) || [9999])[0];
 let CURSOR_T = swipeT('cursor'), ROCKET_T = swipeT('rocket'), BALL_T = swipeT('ball');
 let PHONE_END = BALL_T + 1.55;
@@ -1172,15 +1172,16 @@ function mount(el) {
     if (r && play.t > r[0] + 1.9) play.list = end === r ? [[r[0] + 2.6, 'ball']] : [end];          // he flew off: the next one comes out of the phone
     if (!r && play.rocket < 9999 && play.t >= play.list[0][0]) play.rocket = 9999;
     if (play.list.length > 4) play.list = play.list.slice(1);
-    if (play.idle < 7 || r) return;
+    if (play.idle < 8 || r) return;
     const now = lastOf(play.list);
-    if (now[1] !== 'ball') play.list.push([play.t + 0.4, 'ball']);                                // nobody is playing: back to the film
+    if (now[1] !== 'ball') play.list.push([play.t + 0.4, 'ball']);                                // ten seconds after the last tap, with the bounce, the film goes on
     else if (play.t > now[0] + 1.55 && (play.t - now[0] - 1.55) % 0.56 < 0.09) { play = null; at = PAGE_AT; last = -1; }
   };
   const become = name => {
     if (!play) {
-      const [scene, local] = seqAt(at % T), here = scene === SEQ[0];
-      play = { t: here ? local : 0.3, list: here ? SWIPES.filter(s => s[0] <= local) : [], rocket: 9999, idle: 0 };
+      const [scene, local] = seqAt(at % T);
+      if (scene !== SEQ[0]) return;                                                               // only while the film is in that scene
+      play = { t: local, list: SWIPES.filter(s => s[0] <= local), rocket: 9999, idle: 0 };
     }
     play.idle = 0;
     if (play.list.length && lastOf(play.list)[0] > play.t) play.list.pop();
@@ -1196,7 +1197,7 @@ function mount(el) {
     let now = scene.name.split('· ')[1];
     if (play) now = current(); else if (scene === SEQ[0]) { now = 'start'; SWIPES.forEach(s => { if (local >= s[0]) now = s[1]; }); }
     const key = now + (play ? '*' : ''); if (key === told) return; told = key;
-    el.dispatchEvent(new CustomEvent('moment', { detail: { now, play: !!play } }));
+    el.dispatchEvent(new CustomEvent('moment', { detail: { now, open: !!play || scene === SEQ[0] } }));
   };
   const draw = n => {
     const t = n / FPS, [scene, local] = seqAt(t), r = play ? playing() : scene.draw(local), cam = (r.cam || CAM).map(f);

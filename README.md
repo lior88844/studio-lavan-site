@@ -24,6 +24,7 @@ Then open http://localhost:4173.
 | The homepage film's order, the headline that follows it, and the "Make Arnon a…" buttons | `_build/hero.py`, and `HOME_ENDS` and `BECOME` in `_build/build.py`. The build makes `js/hero.js` from Arnon's `js/hero-animation.js`; if a new film no longer fits, the build stops and says where |
 | The drawn boxes of the work: colours, pictures and drawings | `_build/boxes.py` |
 | The drawn people: homepage loop, Arnon typing (js/desk.js seats Lior next to him for About; made by build.py from _build/desk.js), and Lior's paper plane on the homepage and Contact. Generated files, copied from `PeopleAnimation/web`; don't edit them here | `js/hero-animation.js`, `js/me-front.js`, `js/lior-plane.js` |
+| The menu: Arnon, as the hero's dog, drags it in (what the two of them do, timing, what she says) | `_build/menu.js`; its links are in `pull_menu()` in `_build/build.py` |
 | Pictures | `assets/img/<project>/` (smaller copies are made automatically in `assets/img/thumb/` and `assets/img/home/`) |
 
 The pages in `index.html`, `about/`, `contact/` and `work/` are **generated**. Edit `_build/build.py`, then rebuild:
