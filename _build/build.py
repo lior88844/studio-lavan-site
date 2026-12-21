@@ -679,8 +679,8 @@ BECOME = [
 ]
 HOME_INTRO = "We’re Lior and Arnon. We design and build websites, AI visuals and motion."
 # The work, in order. Each project's first picture stands in the middle under its name; its others stand small at its sides.
-HOME_ORDER = ["tel-aviv-jazz", "raanana-jazz", "motion-design", "asaro", "gig-posters",
-              "4m", "musician-websites", "adir-capital", "peretz-schloss"]
+HOME_ORDER = ["tel-aviv-jazz", "peretz-schloss", "adir-capital", "raanana-jazz",
+              "motion-design", "asaro", "gig-posters", "4m", "musician-websites"]
 
 # The homepage's drawn boxes, one per project, are in _build/boxes.py.
 exec((SITE / "_build/boxes.py").read_text(encoding="utf-8"))

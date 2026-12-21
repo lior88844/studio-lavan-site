@@ -165,8 +165,9 @@ addEventListener('click', e => {
     if (still) return;
     e.preventDefault(); e.stopPropagation();
     const next = document.createElement('link'); next.rel = 'prefetch'; next.href = url.pathname; document.head.append(next);
+    const link = links.find(l => l.href === a.href) || a;      // her bubble loses its link while she calls
     toggle(false, false, QUICK);
-    setTimeout(() => a.click(), 1520 * QUICK - 330);      // the menu is no longer "open", so site.js takes this click and leaves as the menu shuts
+    setTimeout(() => link.click(), 1520 * QUICK - 330);      // the menu is no longer "open", so site.js takes this click and leaves as the menu shuts
     return;
   }
   e.preventDefault(); e.stopPropagation();

@@ -262,8 +262,8 @@ a:is(:hover, :focus-visible) > .do-go .arrow { rotate: 45deg; }
 /* the work: drawn boxes, three and then two, each with the real thing inside its drawing.
    Black and white; pointing at one brings its colours in (on a touch screen: the one in the middle of the screen) */
 .works { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: clamp(44px, 7vh, 84px); }
-.works li { grid-column: span 2; scroll-margin-top: calc(var(--bar) + 68px); }   /* 44px of it is the rise */
-.works li:is(:nth-child(-n+2), :nth-child(n+6)) { grid-column: span 3; }   /* two, three, two, two */
+.works li { grid-column: span 3; scroll-margin-top: calc(var(--bar) + 68px); }   /* 44px of it is the rise */
+.works li:is(:nth-child(5), :nth-child(6), :nth-child(7)) { grid-column: span 2; }   /* two, two, three, two */
 .k-item { display: flex; flex-direction: column; height: 100%; padding: clamp(20px, 2vw, 32px); border: 3px solid var(--pen); border-radius: 26px; background: #fff; color: var(--pen); transition: background-color 450ms ease; }
 .k-item:hover { text-decoration: none; }
 .k-art { display: block; position: relative; container-type: inline-size; width: min(100%, 420px); aspect-ratio: 360 / 240; margin: 0 auto clamp(22px, 2.4vw, 38px); }
