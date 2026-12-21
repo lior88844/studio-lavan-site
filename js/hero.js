@@ -1166,29 +1166,29 @@ function mount(el) {
     try { return drawPhone(play.t); } finally { [SWIPES, CURSOR_T, ROCKET_T, BALL_T, PHONE_END] = film; }
   };
   const step = dt => {
-    play.t += dt; play.idle += dt;
+    play.t += dt; play.spent += dt;
     const l = play.list, end = lastOf(l), r = l.find(s => s[1] === 'rocket');
     if (r && play.t >= r[0]) play.rocket = r[0];
     if (r && play.t > r[0] + 1.9) play.list = end === r ? [[r[0] + 2.6, 'ball']] : [end];          // he flew off: the next one comes out of the phone
     if (!r && play.rocket < 9999 && play.t >= play.list[0][0]) play.rocket = 9999;
     if (play.list.length > 4) play.list = play.list.slice(1);
-    if (play.idle < 8 || r) return;
+    if (play.spent < 10 || play.list.some(s => s[1] === 'rocket')) return;                       // a rocket finishes its flight
     const now = lastOf(play.list);
-    if (now[1] !== 'ball') play.list.push([play.t + 0.4, 'ball']);                                // ten seconds after the last tap, with the bounce, the film goes on
-    else if (play.idle > 9.6 && play.t > now[0] + 1.55 && (play.t - now[0] - 1.55) % 0.56 < 0.09) { play = null; at = PAGE_AT; last = -1; }
+    if (now[1] !== 'ball') play.list.push([Math.max(play.t + 0.15, now[0] + 1), 'ball']);                                // time is up: he bounces back into the film
+    else if (play.t > now[0] + 1.55 && (play.t - now[0] - 1.55) % 0.56 < 0.09) { play = null; at = PAGE_AT; last = -1; }
   };
   const become = name => {
     const joins = !play;
     if (!play) {
       const [scene, local] = seqAt(at % T);
       if (scene !== SEQ[0]) return;                                                               // only while the film is in that scene
-      play = { t: local, list: SWIPES.filter(s => s[0] <= local), rocket: 9999, idle: 0 };
+      play = { t: local, list: SWIPES.filter(s => s[0] <= local), rocket: 9999, spent: local };                    // the ten seconds began with the scene
     }
-    play.idle = 0;
+    if (play.spent >= 10) return;
     if (play.list.length && lastOf(play.list)[0] > play.t) play.list.pop();
     const before = lastOf(play.list);
     if (!name) { const all = ['dog', 'bird', 'rocket', 'cursor', 'ball']; name = all[(all.indexOf(before ? before[1] : '') + 1) % all.length]; }
-    if (joins && before && before[1] === name) return;                                            // the film was just showing it: he stays, and the ten seconds start again
+    if (joins && before && before[1] === name) return;                                            // the film was just showing it: he stays
     if (before && before[1] === name) name = 'stand';                                             // the same one again: back to himself
     play.list.push([Math.max(play.t + 0.3, before ? before[0] + (before[1] === 'rocket' ? 2.2 : 0.4) : 0), name]);
     if (calm.matches && !asked) { play.list = [[0.1, name]]; play.t = 1; draw(0); tell(0); play = null; return; }
@@ -1198,9 +1198,9 @@ function mount(el) {
     const [scene, local] = seqAt(n / FPS);
     let now = scene.name.split('· ')[1];
     if (play) now = current(); else if (scene === SEQ[0]) { now = 'start'; SWIPES.forEach(s => { if (local >= s[0]) now = s[1]; }); }
-    if (play || scene === SEQ[0]) el.dispatchEvent(new CustomEvent('left', { detail: Math.max(0, play ? 10 - play.idle : SEQ[0].dur - local) }));      // seconds until the film goes on
-    const key = now + (play ? '*' : ''); if (key === told) return; told = key;
-    el.dispatchEvent(new CustomEvent('moment', { detail: { now, open: !!play || scene === SEQ[0] } }));
+    if (play || scene === SEQ[0]) el.dispatchEvent(new CustomEvent('left', { detail: Math.max(0, play ? 10 - play.spent : SEQ[0].dur - local) }));      // seconds until the film goes on
+    const key = now + (play ? play.spent < 10 ? '*' : '-' : ''); if (key === told) return; told = key;
+    el.dispatchEvent(new CustomEvent('moment', { detail: { now, open: play ? play.spent < 10 : scene === SEQ[0] } }));
   };
   const draw = n => {
     const t = n / FPS, [scene, local] = seqAt(t), r = play ? playing() : scene.draw(local), cam = (r.cam || CAM).map(f);
