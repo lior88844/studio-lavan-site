@@ -167,18 +167,6 @@
     if (home) leave(home.href);
   });
 
-  /* copy the address */
-  document.querySelectorAll('[data-copy]').forEach((b) => {
-    if (!navigator.clipboard) { b.hidden = true; return; }
-    const label = b.textContent;
-    b.setAttribute('aria-live', 'polite');
-    b.addEventListener('click', () => navigator.clipboard.writeText(b.dataset.copy).then(() => {
-      track('Copy email');
-      b.textContent = 'Copied';
-      setTimeout(() => { b.textContent = label; }, 1600);
-    }).catch(() => {}));
-  });
-
   requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('is-ready')));
 
   /* home: each piece rises as it arrives, and the films play while they are on screen */

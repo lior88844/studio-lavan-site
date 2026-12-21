@@ -209,7 +209,6 @@ a:is(:hover, :focus-visible) > .do-go .arrow { rotate: 45deg; }
 .contact-text p { max-width: 34em; text-wrap: balance; margin-bottom: 1.2em; }
 .mail { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(27px, 6.4vw, 104px); line-height: 1.1; text-decoration: underline; text-decoration-thickness: 0.04em; text-underline-offset: 0.12em; }
 .mail:hover { text-decoration-thickness: 0.09em; text-underline-offset: 0.12em; }
-.copy { margin-top: 1.4em; }
 .contact-page .contact { min-height: 100svh; align-content: end; }
 .contact .legal { grid-column: 1 / -1; padding-top: var(--gap); text-align: right; color: #6b6b6b; }
 

@@ -877,9 +877,8 @@ def chrome(root, current):
 
 
 def mail():
-    """The studio's address, large, with a button that copies it for anyone whose computer has no mail program set up."""
-    return (f'<a class="mail" href="mailto:{EMAIL}" data-umami-event="Contact email">{EMAIL}</a>\n'
-            f'    <p><button class="copy u" type="button" data-copy="{EMAIL}">Copy address</button></p>')
+    """The studio's address, large."""
+    return f'<a class="mail" href="mailto:{EMAIL}" data-umami-event="Contact email">{EMAIL}</a>'
 
 
 def home():
