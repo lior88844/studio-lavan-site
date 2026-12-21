@@ -50,11 +50,14 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 .wordmark { position: fixed; left: var(--m); top: calc(var(--m) * 0.6); z-index: 20; display: flex; align-items: flex-start; line-height: 0.82; letter-spacing: -0.055em; font-weight: 500; }
 .wordmark .name { font-size: clamp(54px, 6.4vw, 104px); display: flex; overflow: hidden; padding-bottom: 0.04em; }
 .wordmark .name span { display: inline-block; }
-.wordmark .he { font-size: clamp(13px, 1.05vw, 17px); letter-spacing: 0; font-weight: 400; margin: 0.35em 0 0 0.35em; }
-.wordmark.small { top: var(--m); }
 .wordmark.small .name { font-size: 22px; letter-spacing: -0.04em; }
-.wordmark.small .he { font-size: 11px; margin-top: 0.1em; }
 .wordmark:hover { text-decoration: none; }
+/* the logo: Lior's sketch as lines (_build/logo.py), as thick as the drawings: 3px on the homepage, a little finer where it is small */
+.logo { display: block; flex: none; width: auto; height: calc(var(--logo, 34px) * 1.04); overflow: visible; fill: none; stroke: currentColor; stroke-width: 35; stroke-linecap: round; stroke-linejoin: round; }
+.logo path { stroke-dasharray: 1 2; }
+.small .logo { height: 36px; stroke-width: 46; }
+.wordmark.small { top: calc(var(--m) * 0.7); }
+html:not(.glow) .wordmark .name, .glow .logo { display: none; }
 
 .chrome { position: fixed; top: var(--m); right: var(--m); z-index: 20; display: flex; align-items: flex-start; gap: clamp(20px, 3vw, 52px); white-space: nowrap; }
 /* Arnon beside the time in Tel Aviv, Lior beside the time in Boston. The faces hang around the line of text, so the menu keeps its height */
@@ -338,6 +341,9 @@ a:is(:hover, :focus-visible) > .do-go .arrow { rotate: 45deg; }
 }
 
 /* ---------- motion ---------- */
+.js .logo path { stroke-dashoffset: 1.05; opacity: 0; transition: stroke-dashoffset 230ms ease-in-out, opacity 1ms; transition-delay: calc(var(--i) * 95ms + 150ms); }
+.js .is-ready .logo path, .js.vt .logo path { stroke-dashoffset: 0; opacity: 1; }
+.js.vt .logo path { transition: none; }
 .js .wordmark .name span { transform: translateY(105%); transition: transform 1000ms var(--ease); transition-delay: calc(var(--i, 0) * 60ms + 150ms); }
 .js .is-ready .wordmark .name span, .js.vt .wordmark .name span { transform: none; }
 .js.vt .wordmark .name span { transition: none; }
@@ -402,7 +408,7 @@ a:is(:hover, :focus-visible) > .do-go .arrow { rotate: 45deg; }
    It opens like the project's place on the homepage, then goes on in chapters: a handwritten title, a few words,
    the work in full colour, and Arnon and Lior beside it, talking. */
 .case-main { padding: calc(var(--bar) + clamp(28px, 5vh, 60px)) var(--m) var(--m); }
-.p-back { position: fixed; left: calc(var(--m) + 116px); top: var(--m); z-index: 20; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.p-back { position: fixed; left: calc(var(--m) + 122px); top: var(--m); z-index: 20; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 .p-back:hover { text-decoration-thickness: 2px; }
 .p-open .w-lead .w-pic::after { content: none; }
 .p-open .w-pic video { position: static; height: auto; opacity: 1; background: #fff; }
@@ -596,7 +602,7 @@ html.glow::view-transition-new(wordmark) { animation: none; }
   @view-transition { navigation: none; }
   /* the menu and the drawn boxes keep moving (.drawn, see js/site.js); everything else stands still */
   html:not(.moves, .drawn) *, html:not(.moves, .drawn) *::before, html:not(.moves, .drawn) *::after,
-  html:not(.moves) :not(body > *, .pull-menu *, .m-btn, .m-btn *, .wall *, .do, .do *, .k-item, .k-item *, .whys *, .become, .become *),
+  html:not(.moves) :not(body > *, .pull-menu *, .m-btn, .m-btn *, .logo *, .wall *, .do, .do *, .k-item, .k-item *, .whys *, .become, .become *),
   html:not(.moves) *::before, html:not(.moves) *::after { transition-duration: 1ms !important; transition-delay: 0ms !important; animation-duration: 1ms !important; }
   .glow .wordmark .name span::after { animation: none !important; } /* the logo's glow holds still, at full */
   .now-bars i { animation: none !important; } /* the bars stand still */

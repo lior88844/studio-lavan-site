@@ -691,6 +691,8 @@ HOME_ORDER = ["tel-aviv-jazz", "peretz-schloss", "adir-capital", "raanana-jazz",
 exec((SITE / "_build/boxes.py").read_text(encoding="utf-8"))
 # The wall of framed clients, with Arnon and Lior on the sofa, is in _build/wall.py.
 exec((SITE / "_build/wall.py").read_text(encoding="utf-8"))
+# The logo, traced from Lior's sketch, is in _build/logo.py.
+exec((SITE / "_build/logo.py").read_text(encoding="utf-8"))
 exec((SITE / "_build/hero.py").read_text(encoding="utf-8"))      # film_page(): the additions to the homepage film
 
 # What we do: a line about each service in MAKE, the project it links to, and its drawing (black line on white, like the hero).
@@ -764,8 +766,9 @@ def head(root, title, description, body_class, extra_css=""):
 
 def wordmark(root, small=False):
     letters = "".join(f'<span style="--i:{i}" data-l="{ch}">{ch}</span>' for i, ch in enumerate("LAVAN"))
-    cls = "wordmark small" if small else "wordmark"
-    return f'<a class="{cls}" href="{root or "./"}" aria-label="Studio Lavan, home"><span class="name" aria-hidden="true">{letters}</span><span class="he" lang="he" aria-hidden="true">לבן</span></a>\n'
+    drawn = f'<svg class="logo" viewBox="{" ".join(map(str, LOGO_BOX))}" aria-hidden="true">' + "".join(f'<path style="--i:{i}" pathLength="1" d="{d}"/>' for i, d in enumerate(LOGO)) + "</svg>"
+    cls = "wordmark small" if small else "wordmark"      # the typed letters stay only for the ?glow test
+    return f'<a class="{cls}" href="{root or "./"}" aria-label="Studio Lavan, home">{drawn}<span class="name" aria-hidden="true">{letters}</span></a>\n'
 
 
 def pull_menu(root, current, clocks):

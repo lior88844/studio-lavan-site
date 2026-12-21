@@ -48,38 +48,11 @@
     start();
   }
 
-  /* tab icon: the L draws itself (upright, then foot), holds, and starts again. Same geometry as favicon.svg,
-     scaled to 64px. Without script, or with reduced motion, the still favicon.svg stays. */
-  if (!reduce) {
-    const c = Object.assign(document.createElement('canvas'), { width: 64, height: 64 });
-    const g = c.getContext('2d');
-    if (g && c.toDataURL) {
-      document.querySelectorAll('link[rel~="icon"]').forEach((l) => l.remove());
-      const icon = document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'icon', type: 'image/png' }));
-      let f = 0;
-      const frame = () => {
-        const k = f++ % 40; // 40 frames x 80ms: 1s to draw, 2.2s to hold
-        g.clearRect(0, 0, 64, 64);
-        g.fillStyle = '#111';
-        g.beginPath();
-        if (g.roundRect) g.roundRect(0, 0, 64, 64, 14); else g.rect(0, 0, 64, 64);
-        g.fill();
-        g.fillStyle = '#fff';
-        g.fillRect(20, 15, 9, Math.round(34 * Math.min(k / 8, 1)));
-        if (k >= 8) g.fillRect(20, 40, Math.round(23 * Math.min((k - 8) / 5, 1)), 9);
-        icon.href = c.toDataURL('image/png');
-      };
-      frame();
-      setInterval(frame, 80);
-    }
-  }
-
-  /* the wordmark's letters turn over when pointed at */
+  /* the logo is drawn again, stroke by stroke, when pointed at */
   document.querySelectorAll('.wordmark').forEach((w) => w.addEventListener('mouseenter', () => {
-    if (reduce || !w.animate || !body.classList.contains('is-ready')) return;
-    w.querySelectorAll('.name span').forEach((s, i) => s.animate([
-      { transform: 'none' }, { transform: 'translateY(-105%)', offset: 0.45 }, { transform: 'translateY(105%)', offset: 0.4501 }, { transform: 'none' },
-    ], { duration: 640, delay: i * 45, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' }));
+    const lines = [...w.querySelectorAll('.logo path')];
+    if (!drawn || !w.animate || !body.classList.contains('is-ready') || lines.some((l) => l.getAnimations().length)) return;
+    lines.forEach((l, i) => l.animate([{ strokeDashoffset: 1.05, opacity: 0 }, { opacity: 1, offset: 0.02 }, { strokeDashoffset: 0, opacity: 1 }], { duration: 230, delay: i * 85, fill: 'backwards', easing: 'ease-in-out' }));
   }));
 
   /* leaving: everything but the wordmark and the chosen picture steps back, then the next page loads.
