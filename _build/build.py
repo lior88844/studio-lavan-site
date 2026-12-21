@@ -996,7 +996,6 @@ def case(i):
     """A project page: the homepage's own layout (big name, one large picture, small ones at the sides), then the two of
     them telling the story between the pictures. What they say is in TALK."""
     p = PROJECTS[i]
-    nxt = PROJECTS[(i + 1) % len(PROJECTS)]
     root = "../../"
     says = TALK[p["slug"]]
     kind0, _, _, src0, alt0, _, _, paras0 = p["stream"][0]
@@ -1084,9 +1083,6 @@ def case(i):
         fit = f' style="--ar:{ar if kind != "row" else total:.4f}"' if "is-atop" in cls else ""   # so they stand within the picture's width
         items += f'\n  <section class="{cls}"{fit}>{c}{voice}{media}</section>'
 
-    nsrc, _, nalt = nxt["reel"][0]
-    nbig = scaled(nsrc, "home", 1600, 3)
-    nar = ratio(nbig)
     credits = "".join(f"<div><dt>{role}</dt><dd>{who}</dd></div>" for role, who in p["credits"])
     a, l = says["open"]
     body = f"""{wordmark(root, small=True)}{chrome(root, p["slug"])}
@@ -1102,11 +1098,6 @@ def case(i):
     <p class="p-client">{p["meta"][-1]}</p>{f'<p class="p-links">{links}</p>' if links else ""}
   </section>{items}
   <section class="s-item"><h2 class="sr-only">Credits</h2><dl class="s-credits">{credits}</dl></section>
-  <a class="s-item p-next" href="../{nxt["slug"]}/">
-    <span class="p-next-label">Next project</span>
-    <strong class="w-name">{esc(nxt["short"])}</strong>
-    <span class="s-pic" style="--ar:{nar:.4f}">{img(root, nbig, esc(nalt))}</span>
-  </a>
 </main>
 <script src="{root}{asset('js/people.js')}" defer></script>
 </body>

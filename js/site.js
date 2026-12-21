@@ -56,7 +56,7 @@
     leaving = true;
     if (carrier && carrier.querySelector('img')) { carrier.classList.add('is-going'); body.classList.add('has-going'); }
     const m = href.match(/\/work\/([^/]+)\//);
-    if (m) track('Open project', { project: m[1], from: body.classList.contains('home') ? 'home' : body.classList.contains('case') ? 'next project' : 'about' });
+    if (m) track('Open project', { project: m[1], from: body.classList.contains('home') ? 'home' : body.classList.contains('case') ? 'project page' : 'about' });
     body.classList.add('is-leaving');
     setTimeout(() => { location.href = href; }, reduce ? 0 : 360);
   };
