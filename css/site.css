@@ -2,6 +2,8 @@
    A white screen, a grotesk wordmark, two drawn people, and the work in full colour.
    Lavan (לבן) is Hebrew for white: everything waits in white until you reach it, then it takes its colour. */
 
+/* always black on white: a browser or a system in dark mode must not recolour the drawings */
+html { color-scheme: only light; }
 :root {
   --pen: #141414;          /* the line of the drawings */
   --paper: #ffffff;

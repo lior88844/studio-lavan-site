@@ -741,6 +741,8 @@ def head(root, title, description, body_class, extra_css=""):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{esc(description)}">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="{root}favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="{root}favicon.svg?v=2" type="image/svg+xml">
