@@ -1,4 +1,4 @@
-/* The menu: Arnon comes in as the hero's dog, takes the edge of the page in his teeth and pulls it aside. The links are on the black behind it,
+/* The menu: Arnon comes in as the hero's dog, takes the edge of the black menu in his teeth and drags it in over the page. The links are on it,
    and Lior stands there and draws the projects.
    Made by _build/build.py from the drawing code in hero-animation.js: edit _build/menu.js, not js/menu.js. */
 (() => {
@@ -443,7 +443,7 @@ function lior(t, { k }) {
   const wave = Math.sin(t * 5) * 6 * k, l = lerpPts([[-34,134],[-60,185],[-50,238]], [[-34,134],[-96,170],[-100 + wave,110]], k), r = [[34,134],[60,185],[50,238]];
   return liorHair(0, p.head) + liorBody(p) + tube(l) + hd(l[2]) + tube(r) + hd(r[2]) + liorHead(0, p.head, k > 0.3 ? 'laugh' : 'neutral', [-5, 0]);
 }
-/* Arnon, the dog. k: 0 running in .. 1 the page in his teeth, leaning back; walk: 0 standing .. 1 stepping; flip: he comes in nose first, then turns to bite */
+/* Arnon, the dog. k: 0 running in .. 1 the menu in his teeth, leaning back; walk: 0 standing .. 1 stepping; flip: he comes in nose first, then turns to bite */
 const BITE = [96, 289];
 function dog(t, { k, walk, flip }) {
   const F = FORMS.dog(0), s = i => Math.sin(t * 15 + i * Math.PI / 2) * walk, wag = Math.sin(t * (walk ? 24 : 12)) * 24;
@@ -451,7 +451,8 @@ function dog(t, { k, walk, flip }) {
   step(F.aL, 0, 14 * k); step(F.aR, 2, 14 * k); step(F.lL, 2, 8 * k); step(F.lR, 0, 8 * k);
   F.tail = Lm([-82,-114],[-112,-128],[-112 + wag,-176], 16, 13, 7);
   F.x = 0; F.head = { x: 84 + 20 * k, y: -182 + 22 * k + Math.sin(t * 20) * 2 * walk, s: 0.95, r: 14 * k }; F.tr.ty = -Math.abs(s(0)) * 5;
-  const cloth = k < 0.5 ? '' : `<path d="M${BITE[0]},${BITE[1] - 5} Q130,268 177,214 L177,350 Q136,312 ${BITE[0]},${BITE[1] + 6} Z" fill="#fff"/><path d="M177,214 Q130,268 ${BITE[0]},${BITE[1] - 5} Q${BITE[0] - 7},${BITE[1]} ${BITE[0]},${BITE[1] + 6} Q136,312 177,350 M116,${BITE[1] - 3} Q148,276 166,256 M118,${BITE[1] + 4} L166,${BITE[1] + 12}" ${L}/>`;
+  const [x, y] = BITE, side = `M192,196 Q140,268 ${x + 2},${y - 7} Q${x - 9},${y} ${x + 2},${y + 8} Q142,314 192,372`;      // the menu, gathered in his teeth: the same black as the panel it hangs from
+  const cloth = k < 0.5 ? '' : `<path d="${side}" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" pathLength="100" stroke-dasharray="0 26 48 26"/><path d="${side} Z" fill="${INK}"/><path d="M${x + 12},${y - 1} Q142,280 164,258 M${x + 13},${y + 2} L172,${y + 8} M${x + 12},${y + 5} Q140,308 160,324" ${WL}/>`;
   const g = drawRig(F, { expr: walk > 0.3 && k > 0.5 ? 'squished' : 'proud', look: [5, 0], dog: 1 }) + cloth;
   return flip ? `<g transform="translate(30 0) scale(-1 1)">${g}</g>` : g;
 }
@@ -469,18 +470,17 @@ function figure(el, pose, box) {      // box: x, y, width and height of the draw
   return me;
 }
 
-/* ---------- the page as cloth ---------- */
+/* ---------- the menu as cloth ---------- */
 const DOG = [-150, 170, 330, 272], HER = [-125, -40, 250, 462];
 const panel = menu.querySelector('.pull-panel'), him = menu.querySelector('.pull-dog'), holdY = () => him.offsetTop + him.offsetHeight * (BITE[1] - DOG[1]) / DOG[3], page = () => [...document.body.children].filter(e => e !== menu && !/^(SCRIPT|STYLE)$/.test(e.tagName) && !e.classList.contains('skip'));
 let dogFig, liorFig, moved = [], open = false, x = 0, away = 1, raf = 0, times = 0, hy = 0;
 const width = () => phone() ? innerWidth * 0.66 : Math.min(Math.max(innerWidth * 0.5, 470), 780);
 const inOut = u => u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2, out = u => 1 - (1 - u) ** 2;
 let lag = 0, v = 0;
-function place() {      // x: how far the page is pulled. The edge follows his teeth at once; above and below it the cloth lags behind
+function place() {      // x: how far the menu is pulled in. The edge follows his teeth at once; above and below it the cloth lags behind
   const w = innerWidth, h = innerHeight, L = Math.min(190, lag), pts = [];
   for (let i = 0; i <= 24; i++) { const y = h * i / 24, d = (y - hy) / (h * 0.3); pts.push(`${(w - x + (x > 1 ? L * (1 - Math.exp(-d * d)) + Math.sin(i * 1.9) * 1.6 + 1 : 2)).toFixed(1)} ${y.toFixed(1)}`); }
   panel.style.clipPath = `path("M${w + 2} 0L${pts.join('L')}L${w + 2} ${h}Z")`;
-  moved.forEach(e => { e.style.translate = x ? `${-x.toFixed(1)}px 0` : ''; });
   him.style.translate = `${(-x + away * (him.offsetWidth + 20)).toFixed(1)}px 0`;
 }
 function play(toX, xAt, xMs, toAway, aAt, aMs) {
@@ -553,7 +553,7 @@ async function toggle(to, keys) {
 function reset() {
   cancelAnimationFrame(raf); stopTour(); open = false; x = lag = v = 0; away = 1; place(); btn.setAttribute('aria-expanded', 'false');
   menu.classList.remove('is-open', 'is-in'); doc.classList.remove('is-pulled'); document.body.style.paddingRight = '';
-  moved.forEach(e => { e.inert = false; e.style.translate = ''; });
+  moved.forEach(e => { e.inert = false; });
   if (dogFig) { dogFig.run(false); liorFig.run(false); }
 }
 btn.addEventListener('click', e => toggle(true, e.detail === 0));

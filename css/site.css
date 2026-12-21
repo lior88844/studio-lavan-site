@@ -92,7 +92,7 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 .m-btn:hover svg { rotate: -10deg; }
 .js .m-nojs, html:not(.js) :is(.m-btn, .pull-menu) { display: none; }
 
-/* the menu: Arnon, the dog, pulls the page aside, the links are on the black behind it (js/menu.js cuts the panel along the edge of the page) */
+/* the menu: Arnon, the dog, drags it in over the page by its edge (js/menu.js cuts the panel along that edge) */
 .is-pulled { overflow: hidden; }
 .is-pulled body { cursor: pointer; }
 .js body > :is(main, footer, .p-back) { transition: opacity 350ms ease; }

@@ -744,7 +744,7 @@ def wordmark(root, small=False):
 
 
 def pull_menu(root, current, clocks):
-    """What is behind the page. js/menu.js pulls the page aside, draws the two of them and shows the projects' drawings."""
+    """The menu. js/menu.js drags it in over the page, draws the two of them and shows the projects' drawings."""
     names = {p["slug"]: p["short"] for p in PROJECTS}
     link = lambda to, href, name, cls="": f'<a{cls} data-to="{to}" href="{root}{href}"{' aria-current="page"' if to == current else ""}>{name}</a>'
     projects = "".join(f"<li>{link(s, f'work/{s}/', esc(names[s]))}</li>" for s in HOME_ORDER)
@@ -1097,7 +1097,7 @@ def people():
 
 
 def menu():
-    """js/menu.js: the page-pull menu, with the hero's drawing code and the projects' drawn boxes."""
+    """js/menu.js: the menu the dog drags in, with the hero's drawing code and the projects' drawn boxes."""
     src = (SITE / "js/hero-animation.js").read_text(encoding="utf-8")
     kit = src[src.index("const INK"):src.index("function phoneIcon")]
     art = json.dumps({s: box_art(s, "{root}").replace(' loading="lazy"', "") for s in HOME_ORDER}, ensure_ascii=False)
