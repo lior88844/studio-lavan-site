@@ -793,9 +793,8 @@ def pull_menu(root, current, clocks):
 
 
 def chrome(root, current):
-    on = ' class="is-current"'
     about = f'<a class="m-nojs" href="{root}about/"{' aria-current="page"' if current == "about" else ""}>About</a>'      # only where the menu can't open
-    contact = f'<a href="{root}contact/"{on if current == "contact" else ""}>Contact</a>'
+    contact = f'<a class="m-nojs" href="{root}contact/"{' aria-current="page"' if current == "contact" else ""}>Contact</a>'
     # the two of them, and what time it is where each one is
     clocks = '<span class="clocks">' + "".join(
         f'<span class="clock"><img class="face-{who}" src="{root}assets/img/clock/{who}.svg" width="{w}" height="{h}" alt="{who.title()}">{place} <time data-clock="{zone}"></time></span>'

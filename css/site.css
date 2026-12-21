@@ -141,8 +141,8 @@ html:not(.glow) .wordmark .name, .glow .logo { display: none; }
 .home, .contact-page, .case { --m: clamp(16px, 1.7vw, 28px); --fs: clamp(14px, 0.8rem + 0.16vw, 16px); --lh: 1.35; --gap: clamp(28px, 2.8vw, 44px); }
 /* the logo and the menu stay at the top on a strip of white, and the page passes under it.
    On a project page the strip takes the colour you pick from the palette. */
-body.home { --logo: clamp(50px, 5vw, 78px); --bar: calc(var(--m) * 1.2 + var(--logo) * 0.88); }
-body.about, body.contact-page, body.case { --bar: calc(var(--m) + 54px); }
+body.home { --logo: clamp(50px, 5vw, 78px); --bar: calc(var(--m) * 1.2 + var(--logo) * 0.88); --mid: calc(var(--m) * 0.6 + var(--logo) * 0.52); }   /* --mid: the middle of the logo; the clocks and Menu sit on it */
+body.about, body.contact-page, body.case { --bar: calc(var(--m) + 54px); --mid: calc(var(--m) * 0.5 + 25px); }
 /* a real element, not body::before: Safari on iPhone paints the strip behind the clock in the colour of a fixed element at the top, and doesn't see a pseudo-element.
    The ::after carries the same colour on upwards */
 .top-bar::after { content: ""; position: absolute; inset: auto 0 100%; height: 120px; background: inherit; }
@@ -491,13 +491,32 @@ html:not(.js) .person { display: none; }
 .p-next .w-name { display: block; padding: 0.1em 0 clamp(20px, 3.6vh, 40px); }
 .p-next .s-pic { width: min(62vw, 60svh * var(--ar)); }
 
+/* ---------- the top bar ----------
+   Three things, three places: the logo on the left (home), the clocks in the middle (small: something to notice, not to press),
+   and Menu on the right, the one button, as big as its job. Contact is inside the menu. */
+@media (min-width: 761px) {
+  .chrome { top: calc(var(--mid) - 17px); }
+  .chrome > .clocks { position: fixed; left: 50%; top: var(--mid); translate: -50% -50%; gap: clamp(18px, 2.2vw, 34px); transition: opacity 250ms ease; }
+  .is-pulled .chrome > .clocks { opacity: 0; }   /* the open menu would cut them in half */
+  .m-btn { height: 34px; font-size: 34px; gap: 0.32em; }
+  .m-btn svg { width: 36px; height: 33px; }
+  .m-btn::after { top: -17px; width: calc(100% + var(--m) * 2); height: 68px; }
+  .pull-close { padding-top: calc(var(--mid) - 17px); font-size: 34px; }
+  .p-back { top: calc(var(--mid) - 0.5 * var(--fs) * var(--lh)); }
+}
+@media (max-width: 1000px) {   /* no room beside the clocks: Back to home goes under the logo */
+  .p-back { position: absolute; top: calc(var(--bar) + 2px); left: var(--m); }
+  .case-main { padding-top: calc(var(--bar) + 46px); }
+}
+
 /* ---------- phones ---------- */
 @media (max-width: 760px) {
   :root { --fs: 13px; }
   .wordmark .name { font-size: 46px; }
-  .chrome { gap: 14px; }
+  .chrome { gap: 14px; top: calc(var(--mid) - 12px); }
+  .pull-close { padding-top: calc(var(--mid) - 13px); font-size: 26px; }
   .chrome a.now { top: calc(100% + 40px); right: 0; max-width: 62vw; font-size: 12px; }
-  /* one button at the top; the clocks and Contact are in the menu */
+  /* one button at the top; the clocks are in the menu */
   .js .chrome :is(.clocks, a:not(.now)) { display: none; }
   .chrome .clocks { display: none; }
   .m-btn { font-size: 26px; height: 24px; }
@@ -545,8 +564,6 @@ html:not(.js) .person { display: none; }
   .about-copy { width: auto; }
   .about-cols { grid-template-columns: 1fr; row-gap: 1.5rem; }
 
-  .p-back { position: absolute; top: calc(var(--bar) + 2px); left: var(--m); }
-  .case-main { padding-top: calc(var(--bar) + 46px); }
   .p-open .w-name { font-size: 15vw; }
   .duo { display: grid; grid-template-columns: 104px minmax(0, 1fr) 104px; gap: 12px 0; }   /* on a phone each has a row: Arnon, then Lior under him */
   .person { width: 104px; }
