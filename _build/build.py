@@ -814,9 +814,12 @@ CLIENTS = [
     ("amit-friedman.png", "Amit Friedman", "musician-websites", 80),
     ("mindwayz.svg", "Mindwayz", "", 46),
     ("muza.png", "Muza", "", 88),
+    ("petting.png", "Petting", "", 54),
+    ("a-la-rampa.png", "A la Rampa", "", 108),
     ("peretz-schloss.png", "Peretz Schloss", "peretz-schloss", 78),
     ("gil-livni.png", "Gil Livni", "musician-websites", 88),
     ("raanana-music-center.png", "Raanana Pais Music Center", "raanana-jazz", 84),
+    ("wolf.png", "Wolf head emblem", "", 116),
     ("alon-near.png", "Alon Near", "musician-websites", 44),
 ]
 
