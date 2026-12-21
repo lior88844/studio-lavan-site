@@ -849,6 +849,7 @@ CLIENTS = [
     ("plasan.png", "Plasan", "", 52),
     ("raanana-jazz.png", "Raanana Jazz Festival", "raanana-jazz", 100),
     ("amit-friedman.png", "Amit Friedman", "musician-websites", 80),
+    ("mindwayz.svg", "Mindwayz", "", 46),
     ("peretz-schloss.png", "Peretz Schloss", "peretz-schloss", 78),
     ("gil-livni.png", "Gil Livni", "musician-websites", 88),
     ("alon-near.png", "Alon Near", "musician-websites", 44),
@@ -938,7 +939,7 @@ def home():
     clients = ""
     for f, name, slug, high in CLIENTS:
         src = "assets/img/clients/" + f
-        w, h = (1000, 298) if f.endswith(".svg") else size(src)
+        w, h = {"asaro.svg": (1000, 298), "mindwayz.svg": (1210, 253)}.get(f) or size(src)
         tag, href = ("a", f' href="work/{slug}/"') if slug else ("div", "")
         clients += (f'<li><{tag} class="client"{href}><img src="{src}" width="{w}" height="{h}" style="--h:{high}px" alt="" decoding="async">'
                     f'<span>{esc(name)}</span></{tag}></li>')
