@@ -689,6 +689,8 @@ HOME_ORDER = ["tel-aviv-jazz", "peretz-schloss", "adir-capital", "raanana-jazz",
 
 # The homepage's drawn boxes, one per project, are in _build/boxes.py.
 exec((SITE / "_build/boxes.py").read_text(encoding="utf-8"))
+# The wall of framed clients, with Arnon and Lior on the sofa, is in _build/wall.py.
+exec((SITE / "_build/wall.py").read_text(encoding="utf-8"))
 exec((SITE / "_build/hero.py").read_text(encoding="utf-8"))      # film_page(): the additions to the homepage film
 
 # What we do: a line about each service in MAKE, the project it links to, and its drawing (black line on white, like the hero).
@@ -847,13 +849,9 @@ def home():
                      f'<span class="do-line">{line}</span><span class="do-go">See {esc(by_slug[slug]["short"])} {arrow}</span>'
                      f'<svg class="do-art" viewBox="0 0 340 244" aria-hidden="true">{art}</svg></a></li>')
 
-    clients = ""
-    for f, name, slug in CLIENTS:
-        src = "assets/img/clients/" + f
-        w, h = {"asaro.svg": (1000, 298), "mindwayz.svg": (1210, 253)}.get(f) or size(src)
-        high = round(min(62, (5200 * h / w) ** 0.5, 122 * h / w))      # every logo covers about the same area, so wide and tall ones look the same size
-        tag, href = ("a", f' href="work/{slug}/"') if slug else ("div", "")
-        clients += (f'<li><{tag} class="client"{href}><img src="{src}" width="{w}" height="{h}" style="--h:{high}px" alt="{esc(name)}" decoding="async"></{tag}></li>')
+    # who we worked with: framed over the sofa (_build/wall.py)
+    assert sorted(FRAMES) == sorted(f for f, _, _ in CLIENTS), "_build/wall.py must hang every client once"
+    clients = "".join("\n      " + frame(f, esc(name), slug) for f, name, slug in CLIENTS)
 
     # the work in drawn boxes, two and three to a row, like "Why us"
     assert sorted(BOXES) == sorted(by_slug), "_build/boxes.py must draw every project once"
@@ -888,7 +886,8 @@ def home():
   </section>
   <section class="with" aria-labelledby="with-title">
     <h2 class="part-title rise" id="with-title">Who we worked with</h2>
-    <ul>{clients}</ul>
+    <div class="wall rise"><ul style="--high:{WALL_HIGH};--phigh:{WALL_HIGH_PHONE}">{clients}
+    </ul>{ROOM}</div>
   </section>
   <section class="part" id="work" aria-labelledby="work-title">
     <h2 class="part-title rise" id="work-title">Selected work</h2>
