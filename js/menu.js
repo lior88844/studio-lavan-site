@@ -523,6 +523,7 @@ function come(fast) {
 /* ---------- what Lior says ---------- */
 const bubble = menu.querySelector('.pull-say'), says = bubble.firstElementChild, links = [...menu.querySelectorAll('a[data-to]')], projects = links.filter(a => ART[a.dataset.to]);
 const LINES = { work: 'All nine of them.', about: 'That’s us.', contact: 'Say hi.' };
+const QUICK = 0.7;
 let hush = 0, tour = 0;
 function say(a, line = 'Pick one.') {
   const art = a && ART[a.dataset.to];
@@ -545,7 +546,7 @@ links.forEach(a => {
 });
 
 /* ---------- open and close ---------- */
-async function toggle(to, keys) {
+async function toggle(to, keys, fast) {
   if (to === open) return;
   open = to; btn.setAttribute('aria-expanded', to); stopTour();
   if (!dogFig) { dogFig = figure(him, dog, DOG); liorFig = figure(menu.querySelector('.pull-her'), lior, HER); }
@@ -566,7 +567,7 @@ async function toggle(to, keys) {
     if (still) { x = width(); away = 0; place(); } else await play(width(), 290 * fast, 620 * fast, 0, 0, 270 * fast);
   } else {
     menu.classList.remove('is-in');
-    if (still) { x = 0; away = 1; place(); } else { menu.classList.add('is-calling'); say(null, 'Arnon, come!'); await come(calls++ ? 0.8 : 1); }
+    if (still) { x = 0; away = 1; place(); } else { menu.classList.add('is-calling'); say(null, 'Arnon, come!'); await come(fast || (calls++ ? 0.8 : 1)); }
     if (open) return;
     reset(); if (keys) btn.focus({ preventScroll: true });
   }
@@ -586,7 +587,14 @@ addEventListener('click', e => {
   if (!e.target.closest || !e.target.closest('.pull-panel')) { e.preventDefault(); e.stopPropagation(); toggle(false); return; }
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const url = new URL(a.href);
-  if (url.pathname.replace(/index\.html$/, '') !== location.pathname.replace(/index\.html$/, '')) return;      // site.js takes it from here
+  if (url.pathname.replace(/index\.html$/, '') !== location.pathname.replace(/index\.html$/, '')) {      // another page: she calls him first, and the page loads meanwhile
+    if (still) return;
+    e.preventDefault(); e.stopPropagation();
+    const next = document.createElement('link'); next.rel = 'prefetch'; next.href = url.pathname; document.head.append(next);
+    toggle(false, false, QUICK);
+    setTimeout(() => a.click(), 1520 * QUICK - 330);      // the menu is no longer "open", so site.js takes this click and leaves as the menu shuts
+    return;
+  }
   e.preventDefault(); e.stopPropagation();
   toggle(false).then(() => { const to = url.hash && document.querySelector(url.hash); if (to) to.scrollIntoView({ behavior: still ? 'instant' : 'smooth' }); });
 }, true);
