@@ -1146,10 +1146,16 @@ function mount(el) {
   const first = SEQ[0].draw(0).cam;
   svg.style.cssText = 'display:block;width:100%;height:auto;aspect-ratio:' + first[2] + '/' + first[3] + ';background:#fff;overflow:hidden';
   el.replaceChildren(svg);
+  /* the hand-drawn shake is set in drawing units, so it grew with the picture: at full width the lines jumped two to three times
+     as far as at the size it was made for. Past STEADY pixels wide it is scaled back, so on screen it stays as small as it was. */
+  const STEADY = 640;
+  let wide = el.clientWidth;
+  const still = () => Math.min(1, STEADY / (wide || STEADY));
+  if (window.ResizeObserver) new ResizeObserver(e => { wide = e[e.length - 1].contentRect.width; }).observe(svg);
   const draw = n => {
     const t = n / FPS, [scene, local] = seqAt(t), r = scene.draw(local), cam = (r.cam || CAM).map(f);
     const area = 'filterUnits="userSpaceOnUse" x="' + cam[0] + '" y="' + cam[1] + '" width="' + cam[2] + '" height="' + cam[3] + '"';
-    let s = (FILTER('wob').replace('x="-10%" y="-10%" width="120%" height="120%"', area).replace(/seed="\d+"/, 'seed="' + ((r.calm ? Math.floor(n / 4) : n) % 5 + 1) + '"').replace('scale="3.2"', r.calm ? 'scale="1.6"' : 'scale="3.2"') + '<g filter="url(#wob)">' + (r.g ?? r) + '</g>');
+    let s = (FILTER('wob').replace('x="-10%" y="-10%" width="120%" height="120%"', area).replace(/seed="\d+"/, 'seed="' + ((r.calm ? Math.floor(n / 4) : n) % 5 + 1) + '"').replace('scale="3.2"', 'scale="' + ((r.calm ? 1.6 : 3.2) * still()).toFixed(2) + '"') + '<g filter="url(#wob)">' + (r.g ?? r) + '</g>');
     s = s.replace(/id="(\w+)"/g, 'id="' + id + '-$1"').replace(/url\(#(\w+)\)/g, 'url(#' + id + '-$1)');
     svg.setAttribute('viewBox', cam.join(' ')); svg.innerHTML = s;
   };

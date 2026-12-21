@@ -6,6 +6,7 @@ Image sizes are read with macOS `sips` (or ffprobe / ffmpeg where sips is missin
 small copies for the reel are made into assets/img/thumb/.
 """
 import hashlib
+import os
 import shutil
 import subprocess
 from functools import lru_cache
@@ -17,8 +18,13 @@ SIPS = shutil.which("sips")
 # Visitor counts with Umami (cookie-free, so no consent banner). Paste the Website ID from cloud.umami.is;
 # leave it empty to turn analytics off. Only visits to lavan.studio are counted, never localhost.
 UMAMI_ID = ""
+# What we're listening to, top right: the address of the small Spotify connector (see _now-playing/README.md),
+# ending in /now. Leave it empty and the line stays hidden. LAVAN_NOW_URL overrides it for a local preview.
+NOW_URL = os.environ.get("LAVAN_NOW_URL", "")
 YEAR = "2026"
-FONTS = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Heebo:wght@400;500&display=swap"
+# Schoolbell (a child's felt-tip handwriting) for names and headlines, with Gveret Levin for its Hebrew;
+# Inter Tight for everything small, Heebo for small Hebrew.
+FONTS = "https://fonts.googleapis.com/css2?family=Schoolbell&family=Gveret+Levin&family=Inter+Tight:wght@400;500&family=Heebo:wght@400;500&display=swap"
 
 
 @lru_cache(maxsize=None)
@@ -399,8 +405,8 @@ PROJECTS = [
         "short": "Gig Posters",
         "category": "Music, Print",
         "services": "Posters, Social",
-        "meta": ["Music, Print", "Gig posters, feed and story sizes", "For jazz nights at Cafe Ornithology"],
-        "description": "Two gig posters for jazz nights at Cafe Ornithology: navy for a quartet, an ink bird for a quintet.",
+        "meta": ["Music, Print", "Gig posters for print, feed and story", "Jazz musicians, Tel Aviv clubs and the Raanana Pais Music Center"],
+        "description": "Posters for jazz nights, tours and concerts, in English and Hebrew: Tel Aviv clubs, two tours, a balcony in Nataf and the Raanana Pais Music Center.",
         "reel": [
             ("assets/img/gig-posters/posters-side-by-side.jpg", "Two posters", "Two gig posters side by side: a navy poster for a quartet and a grey poster with an ink bird for a quintet."),
             ("assets/img/gig-posters/poster-ornithology-quartet.jpg", "Quartet", "A navy gig poster for the Itai Eliezri & Omri Bar Giora Quartet at Cafe Ornithology."),
@@ -409,11 +415,11 @@ PROJECTS = [
         "stream": [
             ("img", "wide", "", "assets/img/gig-posters/posters-side-by-side.jpg", "Two gig posters side by side: a navy poster for the Itai Eliezri & Omri Bar Giora Quartet, and a grey poster with an ink bird for the Roni Eytan Quintet.",
              "The idea", "One night, one poster",
-             ["Two jazz nights at Cafe Ornithology, each with its own poster: the band's name first, then who plays and when.",
-              "Each was made as a feed post and as a story."]),
-            ("facts", "wide", "", [("2", "nights at Cafe Ornithology"), ("2", "sizes for each: feed post and story"),
-                                   ("4", "colourways for the quintet"), ("4", "layouts tried for the quartet")], "",
-             "In numbers", "What we made", ["Two posters, each in two sizes."]),
+             ["Every poster starts from the night itself: the band's name first, then who plays, when and where.",
+              "Most were made more than once, for print, for the feed and for the story."]),
+            ("facts", "wide", "", [("13", "posters on this page"), ("3", "sizes: print, feed and story"),
+                                   ("2", "languages, English and Hebrew"), ("2", "tours, every date on one poster")], "",
+             "In numbers", "What we made", ["Clubs, tours, a balcony and a music centre."]),
             ("row", "wide", "", [
                 ("assets/img/gig-posters/poster-ornithology-quartet.jpg", "Feed", "A navy poster: the quartet's name, the line-up and the date, with the players in faint line behind the type."),
                 ("assets/img/gig-posters/poster-ornithology-quartet-story.jpg", "Story", "The same poster in a tall story format."),
@@ -435,6 +441,35 @@ PROJECTS = [
              ["Ornithology, 30 July, 6:30 to 8:30. An ink bird, the five names, and four grounds to choose from: grey, blue, yellow and green."]),
             ("type", "wide", "", "", "", "Type", "Poppins",
              ["Poppins in Light and Regular, for the quintet's poster: the band's name in two weights, the rest in Light."]),
+            ("range", "wide", "", [
+                ("assets/img/gig-posters/alon-near-quartet-beit-haamudim.jpg", "Alon Near Quartet", "A brown poster for the Alon Near Quartet, Monday 24 June 2024, with a bass player in a suit below the line-up."),
+                ("assets/img/gig-posters/roni-eytan-quartet.jpg", "Roni Eytan Quartet", "A square black-and-white poster: Roni Eytan playing harmonica, his name with EYTAN on an orange bar."),
+                ("assets/img/gig-posters/alon-near-quintet.jpg", "Alon Near Quintet", "A black-and-white poster for the Alon Near Quintet: the bass player under a graffitied wall, 7 December 2024."),
+             ], "", "Beit Haamudim", "Three nights on Rambam Street",
+             ["Three bands at Beit Haamudim, 14 Rambam Street in Tel Aviv: the Alon Near Quartet on 24 June 2024, the Roni Eytan Quartet on 21 June 2024 and the Alon Near Quintet on 7 December 2024. Each poster gives both sets and the whole line-up."]),
+            ("range", "wide", "", [
+                ("assets/img/gig-posters/roni-eytan-june-tour-blue.jpg", "Roni Eytan, June Tour", "Roni Eytan in a blue circle above five tour dates in Haifa, Jerusalem and Tel Aviv."),
+                ("assets/img/gig-posters/sirkis-red.jpg", "David Sirkis, in red", "A red poster in Hebrew for David Sirkis, December 2025, with a photograph of him and seven dates in a table."),
+                ("assets/img/gig-posters/sirkis-purple.jpg", "David Sirkis, in purple", "The same tour poster on black, with a drummer lit in purple."),
+             ], "", "Tours", "Every date on one poster",
+             ["Two tours, each on a single poster. Roni Eytan's June tour: five nights in Haifa, Jerusalem and Tel Aviv. David Sirkis in December 2025: seven concerts and masterclasses between 4 and 9 December, in Hebrew, in red and in purple."]),
+            ("range", "wide", "", [
+                ("assets/img/gig-posters/itai-eliezri-trio.jpg", "Itai Eliezri Trio, No Work Allowed", "A poster for the Itai Eliezri Trio, No Work Allowed: a player with his bass in front of a passing train, in teal light."),
+                ("assets/img/gig-posters/balcony-show-nataf.jpg", "Original music, a balcony show", "A pink and grey poster in Hebrew for a balcony show of original music in Nataf: four players in four square photographs, 26 August at 19:30."),
+             ], "", "Poster", "Itai Eliezri, twice more",
+             ["A trio night called No Work Allowed, with Neta Raanan on saxophone. And a balcony show of original music in Nataf, with Itai Eliezri and Omri Bar Giora again: four players, four squares, one date in big letters."]),
+            ("range", "wide", "", [
+                ("assets/img/gig-posters/raanana-big-band-zamir.jpg", "Raanana Big Band with Daniel Zamir", "A navy poster in Hebrew: saxophonist Daniel Zamir in white holding his saxophone, above the young players of the Raanana Big Band."),
+                ("assets/img/gig-posters/raanana-hine-hine.jpg", "Hine Hine, a tribute to Matti Caspi", "A cream poster in Hebrew for Hine Hine, a tribute show to Matti Caspi, with his portrait in profile and handwritten lyrics behind."),
+                ("assets/img/gig-posters/raanana-matan-vardi.jpg", "Matan Vardi Quartet, album launch", "A dark poster in Hebrew and gold for the Matan Vardi Quartet's album launch: the four players in sepia photographs."),
+             ], "", "Raanana Pais Music Center", "All year at the music centre",
+             ["The same music centre as the Raanana Jazz Festival, the rest of the year: the Raanana Big Band hosting saxophonist Daniel Zamir, Hine Hine, a tribute show to Matti Caspi, and the album launch of the Matan Vardi Quartet. In Hebrew, each made for print and for the phone."]),
+            ("range", "wide", "", [
+                ("assets/img/gig-posters/raanana-big-band-zamir-story.jpg", "Story", "The Raanana Big Band poster in a tall story format."),
+                ("assets/img/gig-posters/raanana-hine-hine-schools.jpg", "The school mornings", "A second Hine Hine poster, listing the performances for schools on 23 and 24 June."),
+                ("assets/img/gig-posters/raanana-matan-vardi-story.jpg", "Story", "The Matan Vardi Quartet poster in a tall story format."),
+             ], "", "For the phone", "Taller, and one more",
+             ["The same posters in story size. Hine Hine had a second poster of its own, for the performances for schools on 23 and 24 June."]),
         ],
         "palette": [],
         "fonts_css": "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap",
@@ -443,15 +478,110 @@ PROJECTS = [
         ],
         "credits": [
             ("Posters", "Studio Lavan"),
-            ("For", "Itai Eliezri & Omri Bar Giora Quartet, Roni Eytan Quintet"),
-            ("Venue", "Cafe Ornithology"),
+            ("For", "The musicians, Cafe Ornithology, Beit Haamudim and the Raanana Pais Music Center"),
+            ("Photo of Daniel Zamir", "Ilya Melnikov"),
+        ],
+    },
+    {
+        "slug": "musician-websites",
+        "num": "06",
+        "name": "Websites for Musicians",
+        "short": "Websites for Musicians",
+        "category": "Music, Web",
+        "services": "Website, Brand",
+        "meta": ["Music, Web", "Websites, Logos", "Amit Friedman, Alon Near and Gil Livni"],
+        "description": "Websites for three jazz musicians, a saxophonist, a bass player and a guitarist, each with its own logo and its own look.",
+        "reel": [
+            ("assets/img/musician-websites/amit-1.jpg", "Amit Friedman", "The home page of Amit Friedman's website: his name in blue over a black-and-white photograph of him with his saxophone."),
+            ("assets/img/musician-websites/alon-1.jpg", "Alon Near", "The home page of Alon Near's website: his name in thin white letters beside a black-and-white photograph of him with his double bass."),
+            ("assets/img/musician-websites/gil-1.jpg", "Gil Livni", "The home page of Gil Livni's website: his name in amber beside a drawn guitar, and his portrait on dark brown."),
+        ],
+        "stream": [
+            ("frame", "wide", "", "assets/img/musician-websites/amit-1.jpg", "The home page of Amit Friedman's website: his name in blue with a small saxophone in the logo, over a black-and-white photograph of him playing.",
+             "The idea", "Three players, three voices",
+             ["A musician's website should look like the music, so each one starts from the player: a blue logo with a saxophone in it, a thin name in black and white, an amber guitar.",
+              "Every site has the same jobs to do: who they are, where they play next, what to listen to, and how to book them."]),
+            ("row", "wide", "", [
+                ("assets/img/musician-websites/amit-2.jpg", "Biography", "The biography page, in blue and black, beside a photograph of Amit Friedman playing on stage."),
+                ("assets/img/musician-websites/amit-3.jpg", "Shows", "Upcoming shows: dates, places and ticket buttons in a dark list under a concert hall photograph."),
+                ("assets/img/musician-websites/amit-4.jpg", "Contact", "The contact page: Get in Touch, a short form, and a photograph of him laughing with his saxophone."),
+             ], "", "Saxophone", "Amit Friedman",
+             ["A black site with his name in blue and a small saxophone in the logo: biography, shows, press, videos, music and photos. <a class=\"u\" href=\"https://www.amitfriedman.com\" rel=\"noopener\">amitfriedman.com</a>"]),
+            ("row", "wide", "", [
+                ("assets/img/musician-websites/alon-1.jpg", "Home", "The home page: Alon Near in thin white letters, his double bass, and links to his music."),
+                ("assets/img/musician-websites/alon-3.jpg", "Biography", "The biography page, opening on a close black-and-white portrait with his hand on the strings."),
+                ("assets/img/musician-websites/alon-5.jpg", "Lessons", "A page for booking a bass lesson, with a short form beside a photograph of him playing."),
+             ], "", "Bass", "Alon Near",
+             ["Black and white, his name set thin over the photographs, and a page for booking lessons on bass guitar and upright bass. <a class=\"u\" href=\"https://www.alonnear.com\" rel=\"noopener\">alonnear.com</a>"]),
+            ("row", "wide", "", [
+                ("assets/img/musician-websites/gil-1.jpg", "Home", "The home page: Gil Livni in amber beside a drawn guitar, his portrait on dark brown."),
+                ("assets/img/musician-websites/gil-3.jpg", "Music", "The music page, opening on the cover of his album Past Bedtime: three players in a blue room."),
+                ("assets/img/musician-websites/gil-2.jpg", "About", "The about page: a short biography in amber and white beside a black-and-white photograph of him playing."),
+             ], "", "Guitar", "Gil Livni",
+             ["Warm and dark, with his name in amber beside a drawn guitar. The music page opens on his album, Past Bedtime. <a class=\"u\" href=\"https://www.gillivni.com\" rel=\"noopener\">gillivni.com</a>"]),
+        ],
+        "palette": [],
+        "fonts_css": "",
+        "faces": [],
+        "credits": [
+            ("Websites and logos", "Studio Lavan"),
+            ("For", "Amit Friedman, Alon Near and Gil Livni"),
+        ],
+    },
+    {
+        "slug": "apps",
+        "num": "07",
+        "name": "FairTips & Pact",
+        "short": "FairTips & Pact",
+        "category": "Product, Mobile",
+        "services": "App design, Interface design",
+        "meta": ["Product, Mobile", "App design, Interface, Front end", "Restaurant teams, and two people keeping each other going"],
+        "description": "Two phone apps we designed and built: FairTips splits a shift's tips by the hours each person worked, and Pact keeps two people going, one day at a time.",
+        "reel": [
+            ("assets/img/apps/apps-screens.jpg", "Four screens", "Four phone screens side by side: the FairTips start screen and its tip split, then Pact's Today and History."),
+            ("assets/img/apps/fairtips-split.jpg", "Tip distribution", "FairTips: $500 split between Dan, Ben and Leah by their hours, with a pie chart in sage and sand."),
+            ("assets/img/apps/pact-today.jpg", "Today", "Pact's Today screen: a toggle between the two partners, a mood to choose and five things to do."),
+        ],
+        "stream": [
+            ("img", "wide", "", "assets/img/apps/apps-screens.jpg", "Four phone screens side by side on warm grey: FairTips, Take Care Of Your Staff, and its tip distribution; Pact's Today and History.",
+             "The idea", "One question, asked every day",
+             ["Each app answers something people ask daily. FairTips: how much does everyone get tonight? Pact: did we both do what we said we would?",
+              "We designed the flow and the screens, then built them."]),
+            ("range", "wide", "", [
+                ("assets/img/apps/fairtips-start.jpg", "Start", "The FairTips start screen: the name and Take Care Of Your Staff above a smiling waitress in an apron, and a button, Enter New Shift."),
+                ("assets/img/apps/fairtips-total.jpg", "Shift's done", "Shift's done! How much did we make this time? One box for the total, and a next button."),
+                ("assets/img/apps/fairtips-split.jpg", "Tip distribution", "The total of $500 split by hours: Dan and Leah $205.88 each for seven hours, Ben $88.24 for three, with a pie chart."),
+             ], "", "FairTips", "Tips, split by the hour",
+             ["At the end of a shift a team wants to split the tips by the hours each person worked, not just evenly, and usually with everyone watching. So the app asks one thing at a time: how much came in, who worked and for how long. Then it shows each share, in money and as a chart.",
+              "Sand and sage, with a warm photograph on the first screen: Take Care Of Your Staff."]),
+            ("facts", "wide", "", [("$500", "in tips at the end of the shift"), ("17", "hours between three people"),
+                                   ("$205.88", "each, for seven hours"), ("$88.24", "for three hours")], "",
+             "FairTips", "One shift, worked out", ["The example in the screens above, shared by the hour."]),
+            ("range", "wide", "", [
+                ("assets/img/apps/fairtips-add-worker.jpg", "Add a worker", "Add Worker: a name, the hours worked, and the team so far, Dan, Ben and Leah."),
+                ("assets/img/apps/fairtips-new-shift.jpg", "New shift, on one screen", "New Shift on a single screen: $480 in tips, Maya eight hours and Omer four, a split bar in sage and orange, $320 and $160, and Save Shift."),
+             ], "", "FairTips", "From three screens to one",
+             ["In the first version each step has a screen of its own. The newer New Shift screen holds it all: the total, the team and the split. $480 between Maya, eight hours, and Omer, four, comes to $320 and $160."]),
+            ("range", "wide", "", [
+                ("assets/img/apps/pact-today.jpg", "Today", "Pact's Today screen: the date, a toggle between the two partners, How are you today? with Focused, Driven, Calm and Low energy, and five things to do."),
+                ("assets/img/apps/pact-history.jpg", "History", "History: average completion, 17%, and a list of recent days, each with its score out of five."),
+             ], "", "Pact", "Two people, one day at a time",
+             ["Pact is for two people who keep each other going. Each day you choose how you feel, set five things to do and tick them off; your partner's day is one tap away. History keeps the record.",
+              "Soft cream and blue, rounded cards, and a floating bar at the bottom for Today, History and Settings."]),
+        ],
+        "palette": [],
+        "fonts_css": "",
+        "faces": [],
+        "credits": [
+            ("Design and build", "Studio Lavan"),
+            ("Apps", "FairTips and Pact"),
         ],
     },
     # --- Films. Copy follows Arnon's PORTFOLIO_CONTENT_HANDOFF.md; keep roles and disclaimers as recorded there.
     # The films live in assets/film/, so this site does not depend on any other site.
     {
         "slug": "posters-in-motion",
-        "num": "06",
+        "num": "08",
         "name": "Posters in Motion",
         "short": "Posters in Motion",
         "category": "Music, Culture",
@@ -480,7 +610,7 @@ PROJECTS = [
     },
     {
         "slug": "4m",
-        "num": "07",
+        "num": "09",
         "name": "4M",
         "short": "4M",
         "category": "Capability Demonstration",
@@ -509,7 +639,7 @@ PROJECTS = [
     },
     {
         "slug": "office-lights",
-        "num": "08",
+        "num": "10",
         "name": "Office Lights — New Studio Teaser",
         "short": "Office Lights",
         "category": "Architectural Teaser",
@@ -538,7 +668,7 @@ PROJECTS = [
     },
     {
         "slug": "peretz-schloss",
-        "num": "09",
+        "num": "11",
         "name": "Peretz Schloss Identity",
         "short": "Peretz Schloss",
         "category": "Motion Identity",
@@ -567,7 +697,7 @@ PROJECTS = [
     },
     {
         "slug": "adir-capital",
-        "num": "10",
+        "num": "12",
         "name": "Adir Capital",
         "short": "Adir Capital",
         "category": "Capability Film",
@@ -596,7 +726,7 @@ PROJECTS = [
     },
     {
         "slug": "european-vacation",
-        "num": "11",
+        "num": "13",
         "name": "European Vacation",
         "short": "European Vacation",
         "category": "AI Environment Study",
@@ -624,7 +754,7 @@ PROJECTS = [
     },
     {
         "slug": "motion-graphics",
-        "num": "12",
+        "num": "14",
         "name": "Motion Graphics",
         "short": "Motion Graphics",
         "category": "Motion Graphics",
@@ -661,18 +791,18 @@ PROJECTS = [
 
 ABOUT = [
     "Studio Lavan is a two-person design studio, Lior and Arnon. Lavan, <span class=\"he\" lang=\"he\">לבן</span>, is Hebrew for white: every project starts on a white page, and the colour comes from the work.",
-    "We make identities, websites and motion for festivals, venues, cafés and musicians, and we build what we design. One idea, carried to every size it has to live at: a billboard, a balcony screen, a phone.",
+    "We make identities, websites, apps and motion for festivals, venues, cafés and musicians, and we build what we design. One idea, carried to every size it has to live at: a billboard, a balcony screen, a phone.",
     "We stay small on purpose. The people who draw the work are the people you talk to.",
 ]
-MAKE = ["Identities", "Websites", "Motion", "Posters and print", "Signage and wayfinding", "Social"]
+MAKE = ["Identities", "Websites", "Apps", "Motion", "Posters and print", "Signage and wayfinding", "Social"]
 
 
 # The homepage: the people on a white page, then the work.
 HOME_WHITE = "Every project starts on a white page."
-HOME_INTRO = "Studio Lavan is Lior and Arnon. We make identities, websites and motion for festivals, venues, cafés and musicians."
+HOME_INTRO = "Studio Lavan is Lior and Arnon. We make identities, websites, apps and motion for festivals, venues, cafés and musicians."
 # The work, in order. Each project's first picture stands in the middle under its name; its others stand small at its sides.
 HOME_ORDER = ["tel-aviv-jazz", "posters-in-motion", "raanana-jazz", "motion-graphics", "asaro", "european-vacation",
-              "gig-posters", "4m", "karov-iii", "office-lights", "adir-capital", "peretz-schloss"]
+              "gig-posters", "4m", "musician-websites", "office-lights", "karov-iii", "adir-capital", "apps", "peretz-schloss"]
 
 # ---------------------------------------------------------------------------------------------
 # TEMPLATES
@@ -714,10 +844,13 @@ def chrome(root, current):
     on = ' class="is-current"'
     about = f'<a href="{root}about/"{on if current == "about" else ""}>About</a>'
     contact = f'<a href="{root}contact/"{on if current == "contact" else ""}>Contact</a>'
+    # filled in by site.js from Spotify; hidden until there is something to show
+    now = (f'\n  <a class="now" data-now="{NOW_URL}" href="https://open.spotify.com/" target="_blank" rel="noopener" hidden>'
+           f'<span class="now-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
+           f'<span class="now-what">Listening to</span><span class="now-track"></span></a>') if NOW_URL else ""
     return f"""<nav class="chrome" aria-label="Main">
   {about}
-  <span class="clock" data-clock aria-label="Studio time"></span>
-  {contact}
+  {contact}{now}
 </nav>
 """
 
@@ -783,7 +916,7 @@ def home():
 </body>
 </html>
 """
-    html = head(root, "Studio Lavan", "Studio Lavan is Lior and Arnon: identities, websites and motion for festivals, venues and cafés.", "home") + body
+    html = head(root, "Studio Lavan", "Studio Lavan is Lior and Arnon: identities, websites, apps and motion for festivals, venues, cafés and musicians.", "home") + body
     save(SITE / "index.html", html)
 
 

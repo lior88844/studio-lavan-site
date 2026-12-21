@@ -11,12 +11,31 @@
   /* visitor counts (Umami, cookie-free): a named action, sent only when the counter is on the page */
   const track = (name, data) => { try { if (window.umami) window.umami.track(name, data); } catch (err) { /* never block the site */ } };
 
-  /* studio clock */
-  const clocks = document.querySelectorAll('[data-clock]');
-  if (clocks.length) {
-    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', hour: 'numeric', minute: '2-digit' });
-    const tick = () => clocks.forEach((c) => { c.textContent = `TLV ${fmt.format(new Date())}`; });
-    tick(); setInterval(tick, 15000);
+  /* what we're listening to, top right: from our Spotify, through the small connector in _now-playing/.
+     Something playing: "Listening to", with moving bars. Otherwise the last thing played. If the connector
+     can't be reached, the line simply stays hidden. Checked again every 30 seconds while the page is open. */
+  const now = document.querySelector('[data-now]');
+  if (now && window.fetch) {
+    const what = now.querySelector('.now-what');
+    const track = now.querySelector('.now-track');
+    const load = () => fetch(now.dataset.now, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (!d || !d.title) { now.hidden = true; return; }
+      const label = d.playing ? 'Listening to' : 'Last played';
+      const text = d.artist ? `${d.title} — ${d.artist}` : d.title;
+      const changed = !now.hidden && track.textContent !== text;
+      what.textContent = label;
+      track.textContent = text;
+      now.href = d.url || 'https://open.spotify.com/';
+      now.title = `${text}. Open in Spotify`;
+      now.setAttribute('aria-label', `${label} on Spotify: ${d.title}${d.artist ? ` by ${d.artist}` : ''}`);
+      now.classList.toggle('is-playing', !!d.playing);
+      now.hidden = false;
+      if (changed && !reduce && track.animate) track.animate([{ opacity: 0, transform: 'translateY(0.6em)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    }).catch(() => {});
+    let timer = 0;
+    const start = () => { clearInterval(timer); load(); timer = setInterval(load, 30000); };
+    document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : start()));
+    start();
   }
 
   /* tab icon: the L draws itself (upright, then foot), holds, and starts again. Same geometry as favicon.svg,

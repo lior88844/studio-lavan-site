@@ -2,3 +2,4 @@
 exclude:
   - README.md
   - _build
+  - _now-playing
