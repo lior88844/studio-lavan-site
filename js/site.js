@@ -11,11 +11,10 @@
   /* visitor counts (Umami, cookie-free): a named action, sent only when the counter is on the page */
   const track = (name, data) => { try { if (window.umami) window.umami.track(name, data); } catch (err) { /* never block the site */ } };
 
-  /* studio clock */
-  const clocks = document.querySelectorAll('[data-clock]');
+  /* the studio's two clocks: Arnon's in Tel Aviv, Lior's in Boston */
+  const clocks = [...document.querySelectorAll('[data-clock]')].map((c) => [c, new Intl.DateTimeFormat('en-US', { timeZone: c.dataset.clock, hour: 'numeric', minute: '2-digit' })]);
   if (clocks.length) {
-    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', hour: 'numeric', minute: '2-digit' });
-    const tick = () => clocks.forEach((c) => { c.textContent = `TLV ${fmt.format(new Date())}`; });
+    const tick = () => clocks.forEach(([c, fmt]) => { c.textContent = fmt.format(new Date()); });
     tick(); setInterval(tick, 15000);
   }
 

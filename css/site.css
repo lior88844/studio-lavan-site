@@ -54,8 +54,12 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 .wordmark.small .he { font-size: 11px; margin-top: 0.1em; }
 .wordmark:hover { text-decoration: none; }
 
-.chrome { position: fixed; top: var(--m); left: var(--col-c); right: var(--m); z-index: 20; display: grid; grid-template-columns: 8.4vw 1fr auto; align-items: start; }
-.chrome .clock { font-variant-numeric: tabular-nums; }
+.chrome { position: fixed; top: var(--m); right: var(--m); z-index: 20; display: flex; align-items: flex-start; gap: clamp(20px, 3vw, 52px); white-space: nowrap; }
+/* Arnon beside the time in Tel Aviv, Lior beside the time in Boston. The faces hang around the line of text, so the menu keeps its height */
+.clocks { display: flex; gap: inherit; font-variant-numeric: tabular-nums; }
+.clock { display: flex; align-items: center; gap: 0.35em; height: calc(var(--fs) * var(--lh)); }
+.clock img { flex: none; width: auto; height: 30px; margin-right: 2px; }
+.clock + .clock img { height: 42px; }
 .chrome a:not(.is-current) { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.06em) / 0 1px no-repeat; transition: background-size 450ms var(--ease); }
 .chrome a:not(.is-current):hover { text-decoration: none; background-size: 100% 1px; }
 
@@ -145,7 +149,6 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
 .contact .legal { grid-column: 1 / -1; padding-top: var(--gap); text-align: right; color: #6b6b6b; }
 
 @media (max-width: 1000px) {   /* tablets: the menu takes the room it needs */
-  .home .chrome, .contact-page .chrome, .case .chrome { left: auto; grid-template-columns: repeat(3, auto); gap: 0 24px; white-space: nowrap; }
   .home h1 { font-size: clamp(38px, 5.6vw, 60px); }
 }
 
@@ -300,12 +303,15 @@ html:not(.js) .person { display: none; }
 @media (max-width: 760px) {
   :root { --fs: 13px; }
   .wordmark .name { font-size: 46px; }
-  .chrome { left: auto; grid-template-columns: auto auto; gap: 0 14px; text-align: right; }
-  .chrome a.now { top: calc(100% + 5px); right: 0; max-width: 62vw; font-size: 12px; }
-  .chrome .clock { display: none; }
+  .chrome { gap: 14px; }
+  .chrome a.now { top: calc(100% + 40px); right: 0; max-width: 62vw; font-size: 12px; }
+  /* the clocks get a line of their own under the menu */
+  .clocks { position: absolute; top: calc(100% + 18px); right: 0; width: max-content; gap: 12px; font-size: 12px; }
+  .clock img { height: 22px; }
+  .clock + .clock img { height: 31px; }
+  body:is(.home, .about, .contact-page, .case) { --bar: 80px; }
   .people { padding-top: 96px; }
   .people .hero { width: 100vw; margin: 0 calc(var(--m) * -1); }
-  .home .chrome, .contact-page .chrome, .case .chrome { grid-template-columns: auto auto; gap: 0 14px; }
   .home h1 { font-size: clamp(38px, 11.4vw, 60px); }
   .w-item { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 22px; }
   .w-item + .w-item { margin-top: 120px; }

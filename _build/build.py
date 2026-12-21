@@ -872,13 +872,17 @@ def chrome(root, current):
     on = ' class="is-current"'
     about = f'<a href="{root}about/"{on if current == "about" else ""}>About</a>'
     contact = f'<a href="{root}contact/"{on if current == "contact" else ""}>Contact</a>'
+    # the two of them, and what time it is where each one is
+    clocks = '<span class="clocks">' + "".join(
+        f'<span class="clock"><img src="{root}assets/img/clock/{who}.svg" width="{w}" height="{h}" alt="{who.title()}">{place} <time data-clock="{zone}"></time></span>'
+        for who, place, zone, w, h in [("arnon", "TLV", "Asia/Jerusalem", 90, 92), ("lior", "Boston", "America/New_York", 184, 168)]) + "</span>"
     # filled in by site.js from Spotify; hidden until there is something to show
     now = (f'\n  <a class="now" data-now="{NOW_URL}" href="https://open.spotify.com/" target="_blank" rel="noopener" hidden>'
            f'<span class="now-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
            f'<span class="now-what">Listening to</span><span class="now-track"></span></a>') if NOW_URL else ""
     return f"""<nav class="chrome" aria-label="Main">
+  {clocks}
   {about}
-  <span class="clock" data-clock aria-label="Studio time"></span>
   {contact}{now}
 </nav>
 """
