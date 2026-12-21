@@ -789,6 +789,34 @@ PROJECTS = [
     },
 ]
 
+# What the two of them say on each project page. "open": Arnon's line, then Lior's, under the first picture.
+# The numbers are chapters (positions in "stream"): who speaks there, and the line. Keep them short, as you would say them.
+TALK = {
+    "tel-aviv-jazz": {"open": ("Dekel drew one poster.", "Our part was everything after it."),
+        2: ("L", "We didn't crop it. We rebuilt it for every format."), 4: ("A", "Fourteen times wider than it is tall."),
+        9: ("L", "Five backdrops. Pick one."), 11: ("A", "Six stages, so a lot of arrows.")},
+    "raanana-jazz": {"open": ("Dekel drew the lettering.", "We built the festival around it. Twice."),
+        2: ("L", "Posters, billboards, a website, signs. One family."), 3: ("A", "That's our screen, behind the band."),
+        7: ("L", "A bass, a cymbal, a horn, a keyboard. Now mix."), 9: ("A", "You met it on the road first.")},
+    "asaro": {"open": ("They already had the photos and the words.", "So we gave them a calm page."),
+        3: ("L", "One to wear, one to pin up."), 6: ("A", "The background is the colour of their paper."), 9: ("A", "I'm only here for the sufganiyot.")},
+    "karov-iii": {"open": ("Name the room.", "Then point."),
+        2: ("A", "Same sign, three arrows."), 3: ("L", "And next door, an exhibition about collecting posters.")},
+    "gig-posters": {"open": ("One night.", "One poster."),
+        3: ("L", "Four tries before the final."), 4: ("A", "Same bird, four colours."), 7: ("L", "A whole tour on one poster."), 10: ("A", "And a tall one for your phone.")},
+    "musician-websites": {"open": ("Three players.", "Three voices."),
+        1: ("A", "A saxophonist, so there's a saxophone in the logo."), 2: ("L", "This one is thin, black and white."), 3: ("A", "And this one is warm.")},
+    "apps": {"open": ("How much does everyone get tonight?", "Did we both do what we said we would?"),
+        1: ("A", "Tips, split by the hours you worked."), 3: ("L", "Three screens became one."), 4: ("L", "Pact is for two. One day at a time.")},
+    "posters-in-motion": {"open": ("First we design the poster.", "Then we make it move."), 1: ("L", "Every artist gets their own rhythm.")},
+    "4m": {"open": ("Robotics, thermal imaging, software.", "One film to explain it."), 1: ("A", "The interface tells part of the story.")},
+    "office-lights": {"open": ("We couldn't show the offices yet.", "So we showed the lights."), 1: ("A", "The architecture does the work.")},
+    "peretz-schloss": {"open": ("An opening for an architecture studio.", "Calm, exact, nothing extra."), 1: ("L", "The empty space counts too.")},
+    "adir-capital": {"open": ("Field footage and interfaces.", "One connected story."), 1: ("L", "Cinematic, and you can still follow it.")},
+    "european-vacation": {"open": ("We designed the world first.", "Then the people moved in."), 1: ("L", "Same light, same colours, same perspective.")},
+    "motion-graphics": {"open": ("Five short pieces in one film.", "One of them is a beagle."), 1: ("A", "Breakfast, on a loop."), 5: ("L", "A quiet watch gets a quiet film.")},
+}
+
 ABOUT = [
     "Studio Lavan is a two-person design studio, Lior and Arnon. Lavan, <span class=\"he\" lang=\"he\">לבן</span>, is Hebrew for white: every project starts on a white page, and the colour comes from the work.",
     "We make identities, websites, apps and motion for festivals, venues, cafés and musicians, and we build what we design. One idea, carried to every size it has to live at: a billboard, a balcony screen, a phone.",
@@ -859,10 +887,6 @@ def mail():
     """The studio's address, large, with a button that copies it for anyone whose computer has no mail program set up."""
     return (f'<a class="mail" href="mailto:{EMAIL}" data-umami-event="Contact email">{EMAIL}</a>\n'
             f'    <p><button class="copy u" type="button" data-copy="{EMAIL}">Copy address</button></p>')
-
-
-def marks():
-    return '<div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>\n'
 
 
 def home():
@@ -969,96 +993,156 @@ def contact():
     save(out, head(root, "Contact — Studio Lavan", f"Write to Lior and Arnon at {EMAIL}.", "contact-page") + body)
 
 
-def cap(label, title, paras):
-    ps = "".join(f"<p>{t}</p>" for t in paras)
-    return f'<div class="s-cap"><span class="s-label">{label}</span><strong>{title}</strong>{ps}</div>'
+def person(who):
+    return f'<div class="person" data-person="{"arnon" if who == "A" else "lior"}" aria-hidden="true"></div>'
+
+
+def bubble(who, line):
+    """A speech bubble: real text, with a drawn tail."""
+    tail = '<svg class="tail" viewBox="0 0 40 30" aria-hidden="true"><path d="M40,3 L3,22 L40,24"/></svg>'
+    return f'<p class="bubble by-{"arnon" if who == "A" else "lior"}"><span class="sr-only">{"Arnon" if who == "A" else "Lior"}: </span>{line}{tail}</p>'
+
+
+def talk(who, line):
+    return f'<div class="talk from-{"arnon" if who == "A" else "lior"}">{person(who)}{bubble(who, line)}</div>'
+
+
+def ratio(rel):
+    w, h = size(rel)
+    return w / h
+
+
+def browser(inner, ar):
+    """The drawn browser window from the hero, for websites."""
+    return f'<div class="s-pic s-browser" style="--ar:{ar:.4f}"><span class="b-bar" aria-hidden="true"><i></i><i></i><i></i></span>{inner}</div>'
 
 
 def case(i):
+    """A project page: the homepage's own layout (big name, one large picture, small ones at the sides), then the two of
+    them telling the story between the pictures. What they say is in TALK."""
     p = PROJECTS[i]
     nxt = PROJECTS[(i + 1) % len(PROJECTS)]
     root = "../../"
-    ln = lambda k, html, cls="": f'<span class="ln{cls}" style="--n:{k}"><span>{html}</span></span>'
-    meta = "".join(ln(k + 1, t) for k, t in enumerate(p["meta"]))
-    k = len(p["meta"]) + 1
+    says = TALK[p["slug"]]
+    kind0, _, _, src0, alt0, _, _, paras0 = p["stream"][0]
+
+    # the opening: like the project's place on the homepage
+    ar = ratio(src0)
+    w = min(38 * ar ** 0.5, 62)
+    if kind0 == "film":
+        lead = film(root, "assets/film/" + p["film"], src0, alt0)
+    else:
+        big = scaled(src0, "home", 1600, 3)
+        lead = img(root, big, esc(alt0), lazy=False)
+    sides = ""
+    more = [(s_, a_) for s_, _, a_ in p["reel"][1:]] if kind0 != "film" else []
+    for k in (0, 1):
+        if more[k::2]:
+            sides += '\n    <div class="w-side">' + "".join(
+                f'<div class="w-pic" style="--ar:{ratio(s_):.4f};--w:{14 * ratio(s_) ** 0.5:.1f}">{img(root, thumb(s_), esc(a_))}</div>' for s_, a_ in more[k::2]) + '</div>'
+    links = ""
     if p.get("site"):
-        meta += ln(k, f'<a href="{p["site"][1]}" rel="noopener" data-umami-event="Live website" data-umami-event-project="{p["short"]}">{p["site"][0]}</a>')
-        k += 1
+        links += f'<a href="{p["site"][1]}" rel="noopener" data-umami-event="Live website" data-umami-event-project="{p["short"]}">{p["site"][0]}</a>'
     if p.get("archive"):
-        meta += ln(k, f'<a href="{root}{p["archive"][1]}" data-umami-event="Archived website" data-umami-event-project="{p["short"]}">{p["archive"][0]}</a>')
-        k += 1
-    if p.get("credit"):
-        meta += ln(k, p["credit"], " gap")
+        links += f'<a href="{root}{p["archive"][1]}" data-umami-event="Archived website" data-umami-event-project="{p["short"]}">{p["archive"][0]}</a>'
+    text = "".join(f"<p>{t}</p>" for t in (paras0 or [p["description"]]))
+
+    # small stills that only have a name share one row
+    chapters = []
+    for n, item in enumerate(p["stream"][1:], 1):
+        if item[0] == "img" and item[5] == "Frames" and not item[7]:
+            if chapters and chapters[-1][1][5] == "Frames":
+                chapters[-1][1][3].append((item[3], item[6], item[4]))
+            else:
+                chapters.append((n, ("row", "wide", "", [(item[3], item[6], item[4])], "", "Frames", "", [])))
+        else:
+            chapters.append((n, item))
+
     items = ""
-    for kind, sz, side, src, alt, label, title, paras in p["stream"]:
-        cls = f"s-item s-{sz}" + (" s-right" if side else "") + ("" if items else " is-on is-seen")
-        c = cap(label, title, paras)
-        if kind == "img":
-            items += f'\n    <figure class="{cls}">{c}{img(root, src, alt, lazy=items != "")}</figure>'
-        elif kind == "frame":
-            items += f'\n    <figure class="{cls}">{c}<div class="s-frame">{img(root, src, alt)}</div></figure>'
-        elif kind == "video":
-            items += f'\n    <figure class="{cls}">{c}<div class="s-frame">{video(root, src, alt)}</div></figure>'
-        elif kind == "film":
-            items += f'\n    <figure class="{cls}">{c}{film(root, "assets/film/" + p["film"], src, alt)}</figure>'
-        elif kind == "facts":
-            cells = "".join(f'<li><span class="f-big">{big}</span><span>{what}</span></li>' for big, what in src)
-            items += f'\n    <div class="{cls}">{c}<ul class="s-facts">{cells}</ul></div>'
-        elif kind == "range":
-            cols = 3 if len(src) % 3 == 0 else 2
-            tiles = "".join(f'<figure><div class="r-tile">{img(root, s_, a_)}</div><figcaption>{t_}</figcaption></figure>' for s_, t_, a_ in src)
-            items += f'\n    <div class="{cls}">{c}<div class="s-range" style="--cols:{cols}">{tiles}</div></div>'
+    for n, (kind, sz, side, src, alt, label, title, paras) in chapters:
+        long = " is-long" if len(title) > 56 else ""
+        c = (f'<h2 class="s-title{long}">{title}</h2>' if title else "") + (f'<div class="s-text">{"".join(f"<p>{t}</p>" for t in paras)}</div>' if paras else "")
+        voice = talk(*says[n]) if n in says else ""
+        cls, media = "s-item", ""
+        if kind in ("img", "frame", "video"):
+            pic = src.rsplit(".", 1)[0] + ".jpg" if kind == "video" else src
+            ar = ratio(pic)
+            inner = video(root, src, alt) if kind == "video" else img(root, src, alt)
+            media = browser(inner, ar) if kind == "frame" or label == "Website" else f'<div class="s-pic" style="--ar:{ar:.4f}">{inner}</div>'
+            if voice:
+                cls += " has-voice" + (" is-beside" if ar < 1.25 else " is-atop")
         elif kind == "row":
-            stack = " stack" if all(size(s_)[0] > size(s_)[1] for s_, t_, a_ in src) else ""
-            cells = "".join(f'<figure>{img(root, s_, a_)}' + (f'<figcaption>{t_}</figcaption>' if t_ else "") + '</figure>' for s_, t_, a_ in src)
-            items += f'\n    <div class="{cls}">{c}<div class="s-row{stack}" style="--cols:{len(src)}">{cells}</div></div>'
+            total = sum(ratio(s_) for s_, _, _ in src)
+            cells = "".join(f'<figure style="--ar:{ratio(s_):.4f}">{img(root, s_, a_)}' + (f'<figcaption>{t_}</figcaption>' if t_ else "") + '</figure>' for s_, t_, a_ in src)
+            media = f'<div class="s-row" style="--ar:{total:.4f};--n:{len(src)}">{cells}</div>'
+            if voice:
+                cls += " has-voice is-atop"
+        elif kind == "range":
+            cols = len(src) if len(src) < 5 else 3
+            tiles = "".join(f'<figure><div class="r-tile">{img(root, s_, a_)}</div><figcaption>{t_}</figcaption></figure>' for s_, t_, a_ in src)
+            media = f'<div class="s-range" style="--cols:{cols}">{tiles}</div>'
+            if voice:
+                cls += " has-voice is-floor"
+        elif kind == "facts":
+            media = '<ul class="s-facts">' + "".join(f'<li><span class="f-big">{big}</span><span>{what}</span></li>' for big, what in src) + '</ul>'
         elif kind == "quote":
-            qs = "".join(f'<blockquote><p>&ldquo;{t}&rdquo;</p><footer>{who}</footer></blockquote>' for t, who in src)
-            items += f'\n    <div class="{cls}">{c}<div class="s-quotes">{qs}</div></div>'
+            media = '<div class="s-quotes">' + "".join(f'<blockquote><p>&ldquo;{t}&rdquo;</p><footer>{who}</footer></blockquote>' for t, who in src) + '</div>'
         elif kind == "palette":
+            cls += " s-palette"
             bands = ""
             for name, hexv, ink, share, note in p["palette"]:
                 r, g, b = (int(hexv[k:k + 2], 16) for k in (1, 3, 5))
                 light = " data-light" if (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.85 else ""
                 bands += (f'<button class="band" type="button"{light} style="--c:{hexv};--c-ink:{ink};--share:{share}" data-hex="{hexv}" data-ink="{ink}" '
                           f'data-name="{name}" data-share="{share}" data-note="{note}"><span>{name}</span><span class="hex">{hexv}</span><span>{share}%</span></button>')
-            items += f'\n    <div class="{cls} s-palette">{c}<div class="bands" role="group" aria-label="The palette, in proportion. Choose a colour to copy its code.">{bands}</div></div>'
+            media = f'<div class="bands" role="group" aria-label="The palette, in proportion. Choose a colour to copy its code.">{bands}</div><p class="p-readout" aria-live="polite"></p>'
         elif kind == "type":
             for fam, stack, weight, sample, rtl, glyphs, weights in p["faces"]:
                 d = ' dir="rtl" lang="he"' if rtl else ""
-                items += (f'\n    <div class="{cls} s-typeface">{c}<div class="s-type-card" style="font-family:{stack};font-weight:{weight}">'
-                          f'<p class="sample{" rtl" if rtl else ""}"{d}>{sample}</p><p class="glyphs"{d}>{glyphs}</p>'
-                          f'<p class="about"><span>{fam}</span><span>{weights}</span></p></div></div>')
-    nsrc, npiece, nalt = nxt["reel"][0]
-    nt = thumb(nsrc)
-    ntw, nth = size(nt)
-    items += (f'\n    <div class="s-item s-mid">{cap("Next project", nxt["name"], [nxt["description"]])}'
-              f'<a class="s-next" href="../{nxt["slug"]}/"><img src="{root}{nt}" width="{ntw}" height="{nth}" alt="{esc(nxt["name"])}: {esc(nalt)}" loading="lazy" decoding="async">'
-              f'<span class="n-row"><span>Next: {nxt["name"]}</span><span>{nxt["num"]}</span></span></a></div>')
+                media += (f'<div class="s-type-card" style="font-family:{stack};font-weight:{weight}"><p class="sample{" rtl" if rtl else ""}"{d}>{sample}</p>'
+                          f'<p class="glyphs"{d}>{glyphs}</p><p class="about"><span>{fam}</span><span>{weights}</span></p></div>')
+        fit = f' style="--ar:{ar if kind != "row" else total:.4f}"' if "is-atop" in cls else ""   # so they stand within the picture's width
+        items += f'\n  <section class="{cls}"{fit}>{c}{voice}{media}</section>'
+
+    nsrc, _, nalt = nxt["reel"][0]
+    nbig = scaled(nsrc, "home", 1600, 3)
+    nar = ratio(nbig)
     credits = "".join(f"<div><dt>{role}</dt><dd>{who}</dd></div>" for role, who in p["credits"])
-    first_cap = p["stream"][0]
-    cw, ch = size(p["stream"][0][3])
-    cover_r = ch / cw * {"wide": 1, "mid": 0.8, "narrow": 0.58}[p["stream"][0][1]]   # the cover's height, as a share of the stream's width
+    a, l = says["open"]
     body = f"""{wordmark(root, small=True)}{chrome(root, "")}
 <a class="p-back" href="{root}#{p["slug"]}"><span aria-hidden="true">←</span> Back to home</a>
 <main id="main" class="case-main">
-  <aside class="panel">
-    <h1 class="p-name">{ln(0, p["name"])}</h1>
-    <div class="p-meta">{meta}</div>
-    <div class="p-chapter" aria-live="polite">{cap(first_cap[5], first_cap[6], first_cap[7])[len('<div class="s-cap">'):-len('</div>')]}</div>
-    <span class="p-count" aria-hidden="true"></span>
-  </aside>
-  {marks()}
-  <div class="stream" style="--cover-r:{cover_r:.4f}">{items}
-    <dl class="s-credits" aria-label="Credits">{credits}</dl>
-  </div>
+  <header class="w-item is-on p-open">
+    <h1 class="w-name"><span class="sr-only">{esc(p["name"])}</span><span aria-hidden="true">{esc(p["short"])}</span></h1>
+    <div class="w-lead"><div class="w-pic" style="--ar:{ratio(src0):.4f};--w:{w:.1f}">{lead}</div><span class="w-cap">{esc(p["services"])}</span></div>{sides}
+  </header>
+  <section class="s-item p-intro">
+    <div class="duo">{person("A")}<div class="duo-say">{bubble("A", a)}{bubble("L", l)}</div>{person("L")}</div>
+    <div class="s-text">{text}</div>
+    <p class="p-client">{p["meta"][-1]}</p>{f'<p class="p-links">{links}</p>' if links else ""}
+  </section>{items}
+  <section class="s-item"><h2 class="sr-only">Credits</h2><dl class="s-credits">{credits}</dl></section>
+  <a class="s-item p-next" href="../{nxt["slug"]}/">
+    <span class="p-next-label">Next project</span>
+    <strong class="w-name">{esc(nxt["short"])}</strong>
+    <span class="s-pic" style="--ar:{nar:.4f}">{img(root, nbig, esc(nalt))}</span>
+  </a>
 </main>
+<script src="{root}{asset('js/people.js')}" defer></script>
 </body>
 </html>
 """
     out = SITE / "work" / p["slug"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     save(out, head(root, f"{p['name']} — Studio Lavan", p["description"], "case", p.get("fonts_css", "")) + body)
+
+
+def people():
+    """js/people.js: Arnon and Lior standing and talking, drawn by the hero's own code, so a new hero brings new people."""
+    src = (SITE / "js/hero-animation.js").read_text(encoding="utf-8")
+    kit = src[src.index("const INK"):src.index("function phoneIcon")]
+    js = (SITE / "_build/people.js").read_text(encoding="utf-8").replace("/*KIT*/", kit)
+    save(SITE / "js/people.js", js)
 
 
 def moved(old, new):
@@ -1083,6 +1167,7 @@ home()
 about()
 contact()
 moved("motion-studies", "motion-graphics")
+people()
 for i in range(len(PROJECTS)):
     case(i)
 print("built:", ["index.html", "about/index.html", "contact/index.html"] + [f"work/{p['slug']}/index.html" for p in PROJECTS])

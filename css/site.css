@@ -1,9 +1,9 @@
 /* Studio Lavan — site styles.
    A white screen, a grotesk wordmark, two drawn people, and the work in full colour.
-   Lavan (לבן) is Hebrew for white: everything waits in white until you reach it, then it takes its colour.
-   The frame is a set of printer's crop marks, because the studio's work ends up printed: posters, billboards, signs. */
+   Lavan (לבן) is Hebrew for white: everything waits in white until you reach it, then it takes its colour. */
 
 :root {
+  --pen: #141414;          /* the line of the drawings */
   --paper: #ffffff;
   --ink: #000000;
   --mute: #b4b4b4;
@@ -14,9 +14,6 @@
   --m: clamp(10px, 0.8vw, 14px);
   --col-b: 17.2%;          /* second column */
   --col-c: 75.2%;          /* right block */
-  --mark-w: 7px;           /* crop mark stroke */
-  --mark-len: 34px;        /* crop mark arm */
-  --mark-gap: 14px;        /* space between the picture and its marks */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
 }
@@ -58,7 +55,6 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 .wordmark:hover { text-decoration: none; }
 
 .chrome { position: fixed; top: var(--m); left: var(--col-c); right: var(--m); z-index: 20; display: grid; grid-template-columns: 1fr auto; align-items: start; }
-.case .chrome { color: #fff; mix-blend-mode: difference; }
 .chrome a:not(.is-current) { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.06em) / 0 1px no-repeat; transition: background-size 450ms var(--ease); }
 .chrome a:not(.is-current):hover { text-decoration: none; background-size: 100% 1px; }
 
@@ -82,28 +78,14 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 
 .legal { color: var(--mute); }
 
-/* crop marks: four corners around whatever is in the frame. Drawn white and inverted, so they read as black on
-   white, white on black, and the opposite of any colour they cross. */
-.marks { position: fixed; left: 50%; top: 50%; z-index: 15; width: var(--fw, 200px); height: var(--fh, 200px); pointer-events: none; mix-blend-mode: difference;
-  transform: translate(calc(-50% + var(--fx, 0px)), calc(-50% + var(--fy, 0px)));
-  transition: width 650ms var(--ease), height 650ms var(--ease), transform 650ms var(--ease); }
-.marks i { position: absolute; width: var(--mark-len); height: var(--mark-len); border: 0 solid #fff; }
-.marks i:nth-child(1) { left: calc(-1 * var(--mark-gap)); top: calc(-1 * var(--mark-gap)); border-width: var(--mark-w) 0 0 var(--mark-w); }
-.marks i:nth-child(2) { right: calc(-1 * var(--mark-gap)); top: calc(-1 * var(--mark-gap)); border-width: var(--mark-w) var(--mark-w) 0 0; }
-.marks i:nth-child(3) { left: calc(-1 * var(--mark-gap)); bottom: calc(-1 * var(--mark-gap)); border-width: 0 0 var(--mark-w) var(--mark-w); }
-.marks i:nth-child(4) { right: calc(-1 * var(--mark-gap)); bottom: calc(-1 * var(--mark-gap)); border-width: 0 var(--mark-w) var(--mark-w) 0; }
-.marks i { transition: left 450ms var(--ease), right 450ms var(--ease), top 450ms var(--ease), bottom 450ms var(--ease); }
-.marks.is-intro { transition-duration: 1300ms; transition-timing-function: var(--ease-io); }
-.marks.is-quick { transition-duration: 220ms; }
-
 /* ---------- home ----------
    Two halves. First the people, drawn in black on white, with a screen to themselves. Then the work, in colour. */
-.home, .contact-page { --m: clamp(16px, 1.7vw, 28px); --fs: clamp(14px, 0.8rem + 0.16vw, 16px); --lh: 1.35; --gap: clamp(28px, 2.8vw, 44px); }
+.home, .contact-page, .case { --m: clamp(16px, 1.7vw, 28px); --fs: clamp(14px, 0.8rem + 0.16vw, 16px); --lh: 1.35; --gap: clamp(28px, 2.8vw, 44px); }
 /* the logo and the menu stay at the top on a strip of white, and the page passes under it.
-   (Project pages have no strip: there the menu inverts over the pictures instead.) */
+   On a project page the strip takes the colour you pick from the palette. */
 body.home { --logo: clamp(40px, 3.6vw, 56px); --bar: calc(var(--m) * 1.2 + var(--logo) * 0.88); }
-body.about, body.contact-page { --bar: calc(var(--m) * 2 + 22px); }
-:is(body.home, body.about, body.contact-page)::before { content: ""; position: fixed; z-index: 19; inset: 0 0 auto; height: var(--bar); background: var(--paper); pointer-events: none; }
+body.about, body.contact-page, body.case { --bar: calc(var(--m) * 2 + 22px); }
+:is(body.home, body.about, body.contact-page, body.case)::before { content: ""; position: fixed; z-index: 19; inset: 0 0 auto; height: var(--bar); background: var(--flood, var(--paper)); pointer-events: none; transition: background-color 700ms var(--ease-io); }
 .home .wordmark .name { font-size: var(--logo); }
 .home h1 { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(38px, 4.8vw, 76px); line-height: 1.06; text-wrap: balance; }
 
@@ -162,7 +144,7 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
 .contact .legal { grid-column: 1 / -1; padding-top: var(--gap); text-align: right; color: #6b6b6b; }
 
 @media (max-width: 1000px) {   /* tablets: the menu takes the room it needs */
-  .home .chrome, .contact-page .chrome { left: auto; grid-template-columns: repeat(2, auto); gap: 0 24px; white-space: nowrap; }
+  .home .chrome, .contact-page .chrome, .case .chrome { left: auto; grid-template-columns: repeat(2, auto); gap: 0 24px; white-space: nowrap; }
   .home h1 { font-size: clamp(38px, 5.6vw, 60px); }
 }
 
@@ -177,17 +159,13 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
 .js .ln > span { translate: 0 115%; transition: translate 1000ms var(--ease); transition-delay: calc(var(--n, 0) * 70ms + 250ms); }
 .js .is-ready .ln > span { translate: 0 0; }
 
-/* project page: the stream slides in from the right, the chapter text follows, each picture rises as it arrives */
-.js .case .stream { opacity: 0; translate: 7vw 0; transition: opacity 900ms ease 150ms, translate 1300ms var(--ease) 150ms; }
-.js .case.is-ready .stream, .js.vt .case .stream { opacity: 1; translate: 0 0; }
-.js.vt .case .stream { transition: none; }
+/* project page: each chapter rises as it arrives, then the bubble pops */
 .js .case .s-item { transition: opacity 900ms ease, translate 1100ms var(--ease); }
 .js .case .s-item:not(.is-seen) { opacity: 0; translate: 0 70px; }
-.js .case .p-chapter { opacity: 0; translate: 0 1em; transition: opacity 700ms ease 750ms, translate 1000ms var(--ease) 750ms; }
-.js .case .p-back { opacity: 0; transition: opacity 500ms ease 200ms; }
-.js .case .p-count { opacity: 0; transition: opacity 700ms ease 1000ms; }
-.js .case.is-ready .p-chapter, .js .case.is-ready .p-back, .js .case.is-ready .p-count { opacity: 1; translate: 0 0; }
-.case .marks { --fw: 40px; --fh: 40px; }
+.js .bubble { transition: scale 500ms cubic-bezier(0.34, 1.5, 0.64, 1) 350ms, opacity 200ms ease 350ms; transform-origin: 0 40%; }
+.js .bubble.by-lior { transform-origin: 100% 40%; }
+.js .duo .by-lior { transition-delay: 1050ms; }
+.js .s-item:not(.is-seen) .bubble { scale: 0.5; opacity: 0; }
 
 /* about */
 .js .about .about-copy p, .js .about .about-cols { opacity: 0; translate: 0 32px; transition: opacity 900ms ease, translate 1200ms var(--ease); transition-delay: calc(var(--n, 0) * 110ms + 200ms); }
@@ -196,15 +174,15 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
 /* leaving a page: everything but the wordmark and the chosen picture steps back, then the next page takes over */
 .home .hero, .home .people-text, .w-item, .w-item > *, .w-cap, .contact { transition: opacity 320ms ease; }
 .home.is-leaving :is(.hero, .people-text, .contact), .home.is-leaving .w-item:not(.is-going), .home.is-leaving :is(.w-name, .w-side, .w-cap) { opacity: 0; }
-.case.is-leaving .panel, .js .case.is-ready.is-leaving .p-back, .case.is-leaving .marks, .case.is-leaving .stream > :not(.is-going):not(:has(.is-going)),
+.case.is-leaving .p-back, .case.is-leaving .case-main > :not(.is-going), .p-next.is-going > :not(.s-pic),
 .about.is-leaving .about-page > *, .contact-page.is-leaving .contact { opacity: 0; transition: opacity 300ms ease; }
 
 /* page to page (browsers with cross-document view transitions): the wordmark shrinks or grows into place,
    and the picture you chose travels to where it sits on the next page */
 @view-transition { navigation: auto; }
 .wordmark { view-transition-name: wordmark; }
-.case .stream > .s-item:first-child > img, .case .stream > .s-item:first-child > video.film, .is-going:not(.w-item) img, .is-going .w-lead img { view-transition-name: cover; }
-.case.has-going .stream > .s-item:first-child > img, .case.has-going .stream > .s-item:first-child > video.film { view-transition-name: none; }
+.p-open .w-lead :is(img, video), .is-going .w-lead img, .p-next.is-going img { view-transition-name: cover; }
+.case.has-going .p-open .w-lead :is(img, video) { view-transition-name: none; }
 ::view-transition-group(*) { animation-duration: 1000ms; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); }
 ::view-transition-old(cover), ::view-transition-new(cover) { width: 100%; height: 100%; object-fit: cover; }
 ::view-transition-old(root) { animation: 320ms cubic-bezier(0.4, 0, 1, 1) both lv-out; }
@@ -226,92 +204,105 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
 .about-cols .privacy { margin-top: 1.1em; max-width: 30ch; }
 .about-page .legal { padding: clamp(60px, 8vw, 120px) 0 var(--m); text-align: right; }
 
-/* ---------- case study ---------- */
-.panel { position: fixed; left: 0; top: 0; bottom: 0; width: 50%; z-index: 12; }
-.panel .p-name { position: absolute; left: var(--m); top: 50%; transform: translateY(-50%); max-width: calc(var(--col-b) * 2 - var(--m) - 20px); font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(22px, 2vw, 34px); line-height: 1.1; }
-.panel .p-meta { position: absolute; left: calc(var(--col-b) * 2); top: 50%; transform: translateY(calc(var(--fs) * var(--lh) * -0.5)); width: calc(100% - var(--col-b) * 2 - 70px); }
-.panel .p-meta a { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-.panel .p-meta .ln.gap { margin-top: 1.1em; }
-.panel .p-chapter { position: absolute; left: calc(var(--col-b) * 2); top: calc(50% + 8.5em); width: calc(100% - var(--col-b) * 2 - 70px); max-width: 46ch; }
-.s-label { display: block; color: var(--mute); margin-bottom: 0.6em; }
-.p-chapter strong, .s-cap strong { display: block; font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.15; margin-bottom: 0.4em; text-wrap: balance; }
-.p-readout strong { font: inherit; font-weight: 500; margin-bottom: 0.6em; }
-.p-chapter p + p, .s-cap p + p { margin-top: 0.6em; }
-.p-readout { margin-top: 1.1em; min-height: 2.5em; font-variant-numeric: tabular-nums; }
-.p-back { position: fixed; left: var(--m); top: calc(var(--m) + 34px); z-index: 20; padding: 6px 0; font-size: 16px; font-weight: 500; line-height: 1.2;
-  color: #fff; mix-blend-mode: difference; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+/* ---------- project page ----------
+   It opens like the project's place on the homepage, then goes on in chapters: a handwritten title, a few words,
+   the work in full colour, and Arnon and Lior beside it, talking. */
+.case-main { padding: calc(var(--bar) + clamp(28px, 5vh, 60px)) var(--m) var(--m); }
+.p-back { position: fixed; left: calc(var(--m) + 116px); top: var(--m); z-index: 20; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 .p-back:hover { text-decoration-thickness: 2px; }
-.panel .p-count { position: absolute; left: calc(var(--col-b) * 2); bottom: var(--m); color: var(--mute); font-variant-numeric: tabular-nums; }
+.p-open .w-lead .w-pic::after { content: none; }
+.p-open .w-pic video { position: static; height: auto; opacity: 1; background: #fff; }
+.p-open .w-pic img { background: none; }
+.s-item { margin-top: clamp(96px, 17vh, 190px); }
+.p-intro { margin-top: clamp(40px, 7vh, 72px); }
+.s-title { max-width: 18ch; margin: 0 auto; text-align: center; font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(38px, 4.8vw, 76px); line-height: 1.06; text-wrap: balance; }
+.s-title.is-long { max-width: 28ch; font-size: clamp(28px, 3.1vw, 48px); line-height: 1.14; }
+.s-text { max-width: 36em; margin: 1.3em auto 0; text-align: center; font-size: clamp(16px, 0.9rem + 0.25vw, 19px); line-height: 1.45; text-wrap: pretty; }
+.s-text p + p { margin-top: 0.8em; }
+.p-client, .p-links { margin-top: 1.4em; text-align: center; }
+.p-links { margin-top: 0.4em; }
+.p-links a { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.p-links a + a { margin-left: 1.4em; }
+.s-item > :is(.s-pic, .s-row, .s-range, .s-facts, .s-quotes, .bands, .s-type-card) { margin-top: clamp(32px, 5.5vh, 60px); }
 
-/* the first picture opens centred in the screen, inside the marks */
-.stream { margin-left: 50%; padding: max(72px, calc(50vh - (50vw - 122px) * var(--cover-r, 0.5625) / 2)) 60px 44vh 62px; display: flex; flex-direction: column; gap: 80px; }
-.s-item { position: relative; }
-.s-wide { width: 100%; }
-.s-mid { width: 80%; }
-.s-narrow { width: 58%; }
-.s-right { margin-left: auto; }
-.s-item img { width: 100%; }
-.s-item > img, .s-item > video.film, .s-frame, .s-type-card, .bands, .s-next img, .s-range, .s-row, .s-facts, .s-quotes { transition: filter 600ms ease, opacity 600ms ease; }
-.js .stream .s-item:not(.is-on) > img, .js .stream .s-item:not(.is-on) > video.film, .js .stream .s-item:not(.is-on) .s-frame, .js .stream .s-item:not(.is-on) .s-type-card,
-.js .stream .s-item:not(.is-on) .bands, .js .stream .s-item:not(.is-on) .s-next img,
-.js .stream .s-item:not(.is-on) .s-range, .js .stream .s-item:not(.is-on) .s-row, .js .stream .s-item:not(.is-on) .s-facts, .js .stream .s-item:not(.is-on) .s-quotes { filter: grayscale(1) contrast(0.92) brightness(1.04); opacity: 0.38; }
-.s-frame { background: #000; padding: 8% 6%; }
-.s-cap { margin-bottom: 14px; max-width: 46ch; }
-.js .s-cap { display: none; }
+/* the two of them. Their feet stand on whatever is under them: a drawn floor, or the top of the picture */
+.person { flex: none; width: clamp(112px, 11vw, 168px); }
+.person svg { display: block; width: 100%; aspect-ratio: 250 / 462; }
+html:not(.js) .person { display: none; }
+.bubble { position: relative; width: fit-content; max-width: 16em; padding: 0.7em 1em 0.75em; background: #fff; color: var(--pen); border: 3px solid var(--pen); border-radius: 26px;
+  font-family: var(--hand); font-size: clamp(23px, 2.1vw, 34px); line-height: 1.16; text-align: center; text-wrap: balance; }
+.tail { position: absolute; left: -36px; top: calc(50% - 15px); width: 40px; height: 30px; }
+.tail path { fill: #fff; stroke: var(--pen); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.by-lior .tail { left: auto; right: -36px; scale: -1 1; }
+.duo { display: flex; justify-content: center; gap: clamp(20px, 3vw, 48px); max-width: 1080px; margin: 0 auto; border-bottom: 3px solid currentColor; }
+.duo-say { flex: 1; display: flex; flex-direction: column; gap: clamp(14px, 2.4vh, 26px); padding: 2.2vw 0 28px; }
+.duo-say .by-lior { align-self: flex-end; }
+.p-intro .s-text { margin-top: 2em; }
+.talk { display: flex; gap: clamp(22px, 2.6vw, 42px); align-items: flex-start; }
+.talk.from-lior { flex-direction: row-reverse; }
+.talk .bubble { margin-top: clamp(10px, 1.6vw, 26px); }
+.is-atop > .talk { width: min(100%, 1180px, 78svh * var(--ar, 9)); margin: clamp(28px, 5vh, 54px) auto 0; padding: 0 2%; }
+.s-item.is-atop > :is(.s-pic, .s-row) { margin-top: 0; }
+.is-floor > .talk { max-width: 1180px; margin: clamp(28px, 5vh, 54px) auto 0; border-bottom: 3px solid currentColor; }
+.is-beside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(28px, 4vw, 72px); max-width: 1180px; margin-inline: auto; align-items: center; }
+.is-beside > :is(.s-title, .s-text) { grid-column: 1 / -1; }
+.is-beside > .talk { border-bottom: 3px solid currentColor; margin-top: 40px; }
+.is-beside > .talk.from-lior { order: 2; }
 
-.bands { display: flex; flex-direction: column; }
-.band { display: grid; grid-template-columns: 1fr auto 3.5em; gap: 1.5rem; align-items: end; width: 100%; min-height: calc(var(--share) * 5px + 40px); padding: 10px 12px; background: var(--c); color: var(--c-ink); font-variant-numeric: tabular-nums; transition: min-height 600ms var(--ease); }
+/* the work: always whole and in full colour, as large as fits the window */
+.s-pic { display: block; width: min(100%, 1180px, 78svh * var(--ar)); margin-inline: auto; }
+.s-pic :is(img, video) { display: block; width: 100%; height: auto; }
+.s-browser { border: 3px solid var(--pen); border-radius: 14px; overflow: hidden; background: #fff; }
+.b-bar { display: flex; gap: 8px; padding: 11px 14px; border-bottom: 3px solid var(--pen); }
+.b-bar i { width: 13px; height: 13px; border: 2.5px solid var(--pen); border-radius: 50%; }
+.s-row { display: flex; gap: clamp(12px, 1.6vw, 24px); width: min(100%, 1180px, 78svh * var(--ar)); margin-inline: auto; }
+.s-row figure { flex: var(--ar) 1 0; min-width: 0; }
+.s-row img { width: 100%; }
+.s-range { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 36px clamp(16px, 2.4vw, 36px); max-width: 1180px; margin-inline: auto; }
+.r-tile { aspect-ratio: 4 / 5; display: flex; align-items: flex-end; justify-content: center; }
+.r-tile img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+:is(.s-range, .s-row) figcaption { padding-top: 0.5em; text-align: center; font-family: var(--hand); font-size: clamp(17px, 1.4vw, 22px); line-height: 1.2; }
+
+.s-facts { container-type: inline-size; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; max-width: 900px; margin-inline: auto; text-align: center; }
+.s-facts li { display: flex; flex-direction: column; align-items: center; gap: 0.6em; }
+.s-facts li > span:last-child { max-width: 24ch; }
+.f-big { font-family: var(--hand); font-size: min(96px, 10cqi); line-height: 0.96; white-space: nowrap; }
+.s-quotes { display: flex; flex-direction: column; gap: 64px; max-width: 900px; margin-inline: auto; text-align: center; }
+.s-quotes blockquote { margin: 0; }
+.s-quotes p { font-family: var(--hand); font-size: clamp(25px, 2.6vw, 40px); line-height: 1.2; text-wrap: balance; }
+.s-quotes footer { margin-top: 1em; }
+
+.bands { display: flex; flex-direction: column; max-width: 900px; margin-inline: auto; }
+.band { display: grid; grid-template-columns: 1fr auto 3.5em; gap: 1.5rem; align-items: end; width: 100%; min-height: calc(var(--share) * 5px + 40px); padding: 10px 14px; background: var(--c); color: var(--c-ink); font-variant-numeric: tabular-nums; transition: min-height 600ms var(--ease); }
 .band span:last-child { text-align: right; }
 .band[data-light] { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
-.band:hover, .band:focus-visible { text-decoration: none; min-height: calc(var(--share) * 5px + 76px); }
-.band.is-on { min-height: calc(var(--share) * 5px + 76px); }
-@media (min-width: 761px) { html:has(.stream) { scroll-snap-type: y proximity; } .s-item { scroll-snap-align: center; } }
-
-.s-type-card { background: #f3f3f1; color: #000; padding: clamp(22px, 3vw, 44px); min-height: 24vw; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
-.s-type-card .sample { font-size: clamp(44px, 5.4vw, 92px); line-height: 1.02; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.band:is(:hover, :focus-visible, .is-on) { text-decoration: none; min-height: calc(var(--share) * 5px + 76px); }
+.p-readout { margin-top: 1.2em; min-height: 3em; text-align: center; font-variant-numeric: tabular-nums; }
+.s-type-card { max-width: 900px; margin-inline: auto; background: #fff; color: var(--pen); border: 3px solid var(--pen); border-radius: 26px; padding: clamp(22px, 3vw, 44px); display: flex; flex-direction: column; gap: 2rem; }
+.s-type-card + .s-type-card { margin-top: 24px !important; }
+.s-type-card .sample { font-size: clamp(44px, 6.4vw, 104px); line-height: 1.02; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .s-type-card .sample.rtl { direction: rtl; text-align: right; }
-.s-type-card .glyphs { font-size: clamp(16px, 1.4vw, 22px); line-height: 1.3; overflow-wrap: anywhere; }
+.s-type-card .glyphs { font-size: clamp(16px, 1.6vw, 25px); line-height: 1.3; overflow-wrap: anywhere; }
 .s-type-card .about { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--font); font-size: var(--fs); }
 
-.s-next { display: block; }
-.s-next:hover { text-decoration: none; }
-.s-next .n-row { display: flex; justify-content: space-between; padding-top: 0.6em; }
-/* a silent loop, inside the same black frame as a website */
-.s-item video { display: block; width: 100%; height: auto; background: #000; }
-
-/* facts: big numbers, real ones */
-/* kind words: the client's sentence at statement size, who said it in the house's small type */
-.s-quotes { container-type: inline-size; display: flex; flex-direction: column; gap: 48px; }
-.s-quotes blockquote { margin: 0; }
-.s-quotes p { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: min(34px, 5cqi); line-height: 1.18; padding-left: 0.42em; text-indent: -0.42em; max-width: 26.5ch; text-wrap: pretty; }
-.s-quotes footer { margin-top: 1em; }
-.s-facts { container-type: inline-size; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
-.s-facts li { display: flex; flex-direction: column; gap: 0.55em; }
-.s-facts li > span:last-child { max-width: 26ch; }
-.f-big { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: min(64px, 7.6cqi); line-height: 0.96; white-space: nowrap; font-variant-numeric: tabular-nums; }
-
-/* the range: every piece shown whole, on one grey, like a contact sheet */
-.s-range { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 18px 10px; }
-.r-tile { aspect-ratio: 4 / 5; background: #f3f3f1; display: flex; align-items: center; justify-content: center; padding: 10%; }
-.s-item .r-tile img { width: 100%; height: 100%; object-fit: contain; }
-.s-range figcaption, .s-row figcaption { padding-top: 0.45em; color: var(--mute); }
-
-/* pictures side by side: options, or two moments */
-.s-row { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; align-items: start; }
-
-/* who did what */
-.s-credits { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0.75em 24px; max-width: 76ch; }
+.s-credits { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em 24px; max-width: 900px; margin: 0 auto; }
 .s-credits div { display: contents; }
-.s-credits dt { color: var(--mute); }
+.s-credits dt { text-align: right; }
+.s-credits dt { color: #6b6b6b; }
+[style*="--flood"] .s-credits dt { color: inherit; }
+.p-next { display: block; text-align: center; padding-bottom: 40px; }
+.p-next:hover { text-decoration: none; }
+.p-next .w-name { display: block; padding: 0.1em 0 clamp(20px, 3.6vh, 40px); }
+.p-next .s-pic { width: min(62vw, 60svh * var(--ar)); }
 
 /* ---------- phones ---------- */
 @media (max-width: 760px) {
-  :root { --fs: 13px; --mark-w: 5px; --mark-len: 24px; --mark-gap: 10px; }
+  :root { --fs: 13px; }
   .wordmark .name { font-size: 46px; }
   .chrome { left: auto; grid-template-columns: auto auto; gap: 0 14px; text-align: right; }
   .chrome a.now { top: calc(100% + 5px); right: 0; max-width: 62vw; font-size: 12px; }
   .people { padding-top: 96px; }
-  .home .chrome, .contact-page .chrome { grid-template-columns: auto auto; gap: 0 14px; }
+  .home .chrome, .contact-page .chrome, .case .chrome { grid-template-columns: auto auto; gap: 0 14px; }
   .home h1 { font-size: clamp(38px, 11.4vw, 60px); }
   .w-item { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 22px; }
   .w-item + .w-item { margin-top: 120px; }
@@ -326,27 +317,29 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
   .about-copy { width: auto; }
   .about-cols { grid-template-columns: 1fr; row-gap: 1.5rem; }
 
-  .case .wordmark.small .name { font-size: 20px; }
-  .case .wordmark { color: #fff; mix-blend-mode: difference; view-transition-name: none; }
-  .panel { position: static; width: auto; padding: 104px var(--m) 32px; display: grid; gap: 1rem; }
-  .panel .p-name, .panel .p-meta, .panel .p-chapter, .panel .p-count { position: static; transform: none; width: auto; left: auto; }
-  .panel .p-name { max-width: none; font-size: 32px; }
-  .panel .p-chapter, .panel .p-count { display: none; }
-  .case .marks { display: none; }
-  .stream { margin: 0; padding: 0 var(--m) 80px; gap: 56px; }
-  .s-mid, .s-narrow { width: 100%; }
-  .js .s-cap { display: block; }
-  .js .stream .s-item:not(.is-on) > img, .js .stream .s-item:not(.is-on) > video.film, .js .stream .s-item:not(.is-on) .s-frame, .js .stream .s-item:not(.is-on) .s-type-card,
-  .js .stream .s-item:not(.is-on) .bands, .js .stream .s-item:not(.is-on) .s-next img,
-  .js .stream .s-item:not(.is-on) .s-range, .js .stream .s-item:not(.is-on) .s-row, .js .stream .s-item:not(.is-on) .s-facts, .js .stream .s-item:not(.is-on) .s-quotes { filter: none; opacity: 1; }
-  .s-range { --cols: 2 !important; }
-  .s-row.stack { grid-template-columns: 1fr; gap: 18px; }
-  .s-facts { gap: 28px 16px; }
-  .f-big { font-size: min(48px, 9.4cqi); }
-  .s-quotes { gap: 36px; }
-  .s-quotes p { font-size: min(24px, 6.6cqi); }
-  .s-credits { grid-template-columns: 1fr; gap: 0.2em; }
-  .s-credits dd { margin-bottom: 0.8em; }
+  .p-back { position: absolute; top: calc(var(--bar) + 2px); left: var(--m); }
+  .case-main { padding-top: calc(var(--bar) + 46px); }
+  .p-open .w-name { font-size: 15vw; }
+  .duo { display: grid; grid-template-columns: 104px minmax(0, 1fr) 104px; gap: 12px 0; }   /* on a phone each has a row: Arnon, then Lior under him */
+  .person { width: 104px; }
+  .duo-say { display: contents; }
+  .duo .by-arnon { grid-area: 1 / 2 / 2 / 4; align-self: start; margin: 14px 0 0 30px; }
+  .duo .by-lior { grid-area: 2 / 1 / 3 / 3; align-self: start; justify-self: end; margin: 14px 30px 0 0; }
+  .duo > .person:last-child { grid-area: 2 / 3; }
+  .talk { gap: 30px; }
+  .bubble { font-size: 22px; border-radius: 22px; }
+  .is-beside { grid-template-columns: 1fr; }
+  .is-beside > .talk { order: 0 !important; border: 0; margin-top: 28px; }
+  .s-item.is-beside > .s-pic { margin-top: 0; }
+  .s-row { flex-direction: column; width: 100%; gap: 20px; }
+  .s-row figure { flex: none; }
+  .s-range { --cols: 2 !important; gap: 24px 14px; }
+  .s-facts { gap: 34px 14px; }
+  .f-big { font-size: min(54px, 11cqi); }
+  .s-credits { grid-template-columns: 1fr; gap: 0.2em; text-align: center; }
+  .s-credits dt { text-align: center; }
+  .s-credits dd { margin-bottom: 0.9em; }
+  .p-next .s-pic { width: 100%; }
 }
 
 /* glow test, only with ?glow (switched on in the page head, so it is there from the first frame): the LAVAN letters turn
@@ -366,8 +359,6 @@ html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none;
   -webkit-background-clip: text; background-clip: text; dynamic-range-limit: no-limit;
   animation: glow-breathe 3s cubic-bezier(0.37, 0, 0.63, 1) var(--glow-t, 0s) infinite alternate; }
 @keyframes glow-breathe { from { opacity: 0.1; } to { opacity: 1; } } /* 3s up, 3s down */
-/* on the case pages the wordmark is normally inverted over the pictures; outlined white letters read on anything */
-.glow .case .wordmark { mix-blend-mode: normal; color: var(--ink); }
 /* page to page the wordmark grows or shrinks into place as the new page's own letters, not a cross-fade of two pictures */
 html.glow::view-transition-old(wordmark) { animation: none; opacity: 0; }
 html.glow::view-transition-new(wordmark) { animation: none; }
@@ -377,5 +368,6 @@ html.glow::view-transition-new(wordmark) { animation: none; }
   html:not(.moves) *, html:not(.moves) *::before, html:not(.moves) *::after { transition-duration: 1ms !important; transition-delay: 0ms !important; animation-duration: 1ms !important; }
   .glow .wordmark .name span::after { animation: none !important; } /* the logo's glow holds still, at full */
   .now-bars i { animation: none !important; } /* the bars stand still */
-  .js:not(.moves) .ln > span, .js:not(.moves) .case .s-item:not(.is-seen), .js:not(.moves) .case .stream { translate: none; opacity: 1; }
+  .js:not(.moves) .ln > span, .js:not(.moves) .case .s-item:not(.is-seen) { translate: none; opacity: 1; }
+  .js:not(.moves) .s-item:not(.is-seen) .bubble { scale: none; opacity: 1; }
 }

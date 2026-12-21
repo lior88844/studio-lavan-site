@@ -64,32 +64,6 @@
     }
   }
 
-  const marks = document.querySelector('.marks');
-  const setMarks = (w, h, x = 0, y = 0) => {
-    if (!marks) return;
-    marks.style.setProperty('--fw', `${Math.round(w)}px`);
-    marks.style.setProperty('--fh', `${Math.round(h)}px`);
-    marks.style.setProperty('--fx', `${Math.round(x)}px`);
-    marks.style.setProperty('--fy', `${Math.round(y)}px`);
-  };
-
-  /* text that changes rolls: the old words lift away, the new ones rise in */
-  const roll = (el, apply) => {
-    if (reduce || !el.animate) { apply(); return; }
-    el.getAnimations().forEach((a) => a.cancel());
-    const out = el.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 -0.55em' }], { duration: 170, easing: 'ease-in', fill: 'forwards' });
-    out.onfinish = () => {
-      apply(); out.cancel();
-      el.animate([{ opacity: 0, translate: '0 0.7em' }, { opacity: 1, translate: '0 0' }], { duration: 480, easing: EASE });
-    };
-  };
-  const swapText = (el, text) => {
-    if (!el) return;
-    if ((el.dataset.to ?? el.textContent) === text) return;
-    el.dataset.to = text;
-    roll(el, () => { el.textContent = el.dataset.to; });
-  };
-
   /* the wordmark's letters turn over when pointed at */
   document.querySelectorAll('.wordmark').forEach((w) => w.addEventListener('mouseenter', () => {
     if (reduce || !w.animate || !body.classList.contains('is-ready')) return;
@@ -202,7 +176,7 @@
 
   /* home: only the project you are on is large. It grows when it reaches the middle of the window and goes back to small
      when you leave it; the growing itself is a CSS transition, so scrolling can't make it stutter. Its film, if it has one, plays meanwhile. */
-  const works = [...document.querySelectorAll('.w-item')];
+  const works = [...document.querySelectorAll('a.w-item')];
   if (works.length && !reduce) {
     let on = null, waiting = false;
     const setOn = (el) => {
@@ -231,105 +205,50 @@
     ask();
   }
 
-  /* ---------------- project page: the stream ---------------- */
-  const stream = document.querySelector('.stream');
-  if (stream) {
-    const items = [...stream.querySelectorAll('.s-item')];
-    const chapter = document.querySelector('.p-chapter');
-    const count = document.querySelector('.p-count');
-    const bands = [...stream.querySelectorAll('.band')];
-    let cur = -1, shownCap = 0, ticking = false, marksOn = false;
-    const pad = (n) => String(n).padStart(2, '0');
-    const shape = (el) => el.querySelector('.s-frame, .bands, .s-type-card, .s-next img, .s-range, .s-row, .s-facts, video.film, img') || el;
-
-    const placeMarks = () => {
-      if (!marks || !marksOn || cur < 0 || isPhone()) return;
-      const r = shape(items[cur]).getBoundingClientRect();
-      const tx = parseFloat(getComputedStyle(stream).translate) || 0;   /* aim where the picture lands, not where it is mid-slide */
-      setMarks(r.width, Math.min(r.height, innerHeight * 0.74), r.left - tx + r.width / 2 - innerWidth / 2, 0);
+  /* ---------------- project page ---------------- */
+  const story = document.querySelector('.case-main');
+  if (story) {
+    const seen = (els, opts, fn) => {
+      if (!('IntersectionObserver' in window)) { els.forEach((el) => fn(el, true)); return; }
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => fn(en.target, en.isIntersecting, io)), opts);
+      els.forEach((el) => io.observe(el));
     };
-    const readout = (b) => {
-      const ro = chapter && chapter.querySelector('.p-readout');
-      if (ro && b) ro.innerHTML = `<strong>${b.dataset.name}</strong>${b.dataset.hex} · ${b.dataset.share}% of the system<br>${b.dataset.note}`;
-    };
-    const unflood = () => { body.style.removeProperty('--flood'); body.style.removeProperty('--flood-ink'); bands.forEach((x) => x.classList.remove('is-on')); };
-    const setCur = (i) => {
-      cur = i;
-      const el = items[i];
-      items.forEach((x) => x.classList.toggle('is-on', x === el));
-      /* a film (with sound, played by hand) stops when you scroll past it */
-      items.forEach((x) => { const f = x !== el && x.querySelector('video.film'); if (f && !f.paused) f.pause(); });
-      if (count) count.textContent = `${pad(i + 1)}/${pad(items.length)}`;
-      const cap = el.querySelector('.s-cap');
-      if (chapter && cap && i !== shownCap) {
-        shownCap = i;
-        roll(chapter, () => {
-          const now = items[shownCap];
-          chapter.innerHTML = now.querySelector('.s-cap').innerHTML + (now.classList.contains('s-palette') ? '<p class="p-readout" aria-live="polite"></p>' : '');
-          if (now.classList.contains('s-palette')) readout(bands.find((b) => b.classList.contains('is-on')) || bands[0]);
-        });
-      }
-      if (!el.classList.contains('s-palette')) unflood();
-      placeMarks();
-    };
-    const update = () => {
-      ticking = false;
-      const mid = innerHeight / 2;
-      let best = 0, bd = Infinity;
-      items.forEach((el, i) => {
-        const r = shape(el).getBoundingClientRect();
-        const d = r.top <= mid && r.bottom >= mid ? 0 : Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid));
-        if (d < bd) { bd = d; best = i; }
-      });
-      if (best !== cur) setCur(best);
-    };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    addEventListener('resize', () => { update(); placeMarks(); });
-    update();
-
-    /* each picture rises as it comes into view; the marks re-measure once it has landed */
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-        if (en.isIntersecting) { en.target.classList.add('is-seen'); io.unobserve(en.target); }
-      }), { rootMargin: '0px 0px -6% 0px' });
-      items.forEach((x) => { if (!x.classList.contains('is-seen')) io.observe(x); });
-    } else items.forEach((x) => x.classList.add('is-seen'));
-    items.forEach((x) => x.addEventListener('transitionend', (e) => { if (e.target === x && items[cur] === x) placeMarks(); }));
+    /* each chapter rises as it comes into view */
+    seen([...story.querySelectorAll('.s-item')], { rootMargin: '0px 0px -12% 0px' }, (el, on, io) => { if (on) { el.classList.add('is-seen'); if (io) io.unobserve(el); } });
 
     /* the loops play only while they are on screen; with reduced motion they wait, with controls, until asked */
-    const vids = [...stream.querySelectorAll('video:not(.film)')];   /* films wait for their play button */
-    if (reduce) vids.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
-    else if ('IntersectionObserver' in window) {
-      const vo = new IntersectionObserver((entries) => entries.forEach((en) => {
-        if (en.isIntersecting) en.target.play().catch(() => {}); else en.target.pause();
-      }), { threshold: 0.2 });
-      vids.forEach((v) => vo.observe(v));
-    }
-    stream.addEventListener('transitionend', (e) => { if (e.target === stream) placeMarks(); });
+    const loops = [...story.querySelectorAll('video:not(.film)')];
+    if (reduce) loops.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+    else seen(loops, { threshold: 0.2 }, (v, on) => { if (on) v.play().catch(() => {}); else v.pause(); });
+    /* a film (with sound, played by hand) stops when you scroll past it */
+    seen([...story.querySelectorAll('video.film')], {}, (v, on) => { if (!on && !v.paused && !document.fullscreenElement) v.pause(); });
 
-    /* the marks start as a small square in the middle of the screen and travel to the first picture */
-    if (marks && !reduce) marks.classList.add('is-intro');
-    setTimeout(() => { marksOn = true; placeMarks(); setTimeout(() => marks && marks.classList.remove('is-intro'), 1400); }, reduce ? 0 : 420);
-
-    bands.forEach((b) => {
-      b.addEventListener('mouseenter', () => readout(b));
-      b.addEventListener('focus', () => readout(b));
-      b.addEventListener('click', () => {
-        bands.forEach((x) => x.classList.toggle('is-on', x === b));
-        track('Colour', { project: location.pathname.split('/')[2] || '', colour: b.dataset.name });
-        body.style.setProperty('--flood', b.dataset.hex);
-        body.style.setProperty('--flood-ink', b.dataset.ink);
-        readout(b);
-        setTimeout(placeMarks, 650);
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(b.dataset.hex).then(() => {
-            const hex = b.querySelector('.hex');
-            const before = hex.textContent;
-            hex.textContent = 'Copied';
-            setTimeout(() => { hex.textContent = before; }, 1100);
-          }).catch(() => {});
-        }
+    /* choose a colour: the page takes it and its code is copied. Scroll on and the page is white again */
+    const palette = story.querySelector('.s-palette');
+    if (palette) {
+      const bands = [...palette.querySelectorAll('.band')], ro = palette.querySelector('.p-readout');
+      const readout = (b) => { ro.innerHTML = `${b.dataset.name}: ${b.dataset.hex}, ${b.dataset.share}% of the system<br>${b.dataset.note}`; };
+      const clear = () => { body.style.removeProperty('--flood'); body.style.removeProperty('--flood-ink'); bands.forEach((x) => x.classList.remove('is-on')); };
+      readout(bands[0]);
+      seen([palette], { rootMargin: '-25% 0px' }, (el, on) => { if (!on) clear(); });
+      bands.forEach((b) => {
+        b.addEventListener('mouseenter', () => readout(b));
+        b.addEventListener('focus', () => readout(b));
+        b.addEventListener('click', () => {
+          bands.forEach((x) => x.classList.toggle('is-on', x === b));
+          track('Colour', { project: location.pathname.split('/')[2] || '', colour: b.dataset.name });
+          body.style.setProperty('--flood', b.dataset.hex);
+          body.style.setProperty('--flood-ink', b.dataset.ink);
+          readout(b);
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(b.dataset.hex).then(() => {
+              const hex = b.querySelector('.hex');
+              hex.textContent = 'Copied';
+              setTimeout(() => { hex.textContent = b.dataset.hex; }, 1100);
+            }).catch(() => {});
+          }
+        });
       });
-    });
+    }
   }
 })();
