@@ -4,10 +4,11 @@
 # In the drawings: class ink = black, w = white paper, a = white that takes the second colour.
 GROUND = '<path d="M24 232H336"/>'
 BOXES = {
-    "tel-aviv-jazz": ("#ffdb06", "#7fcf8f", [("tlv/sign-main.jpg", 90, 88, 180, 114, 3, 0, "", "")],
-        GROUND + '<path class="w" d="M160 232Q170 150 162 66H198Q190 150 200 232Z"/><path class="a" d="M70 84Q38 84 44 58 46 34 76 36 84 8 124 14 150-6 188 8 226-4 250 18 290 14 296 42 326 50 312 76 304 92 280 86 230 98 180 90 120 98 70 84Z"/>'
-        '<path d="M96 52Q108 40 122 48M206 34Q222 24 236 34M250 62Q262 54 274 62"/>',
-        '<rect x="90" y="88" width="180" height="114" rx="3"/><path class="ink" d="M334 104Q318 108 318 122 320 136 336 138 324 126 334 104ZM40 120 43 128 51 129 45 134 47 142 40 138 33 142 35 134 29 129 37 128Z"/><path d="M52 232Q50 218 44 212M56 232Q58 216 64 210M300 232Q298 220 292 214"/>'),
+    "tel-aviv-jazz": ("#ffdb06", "#7fcf8f", [("tlv/community-centres.jpg", 74, 26, 212, 119, 4, 0, "film", "")],
+        GROUND + '<path d="M150 8V22M210 8V22"/><rect class="w" x="66" y="18" width="228" height="135" rx="11"/>',
+        '<rect x="74" y="26" width="212" height="119" rx="4"/>'
+        '<path class="a" d="M92 232V208Q92 194 106 194H138Q152 194 152 208V232ZM208 232V208Q208 194 222 194H254Q268 194 268 208V232Z"/><circle class="ink" cx="122" cy="177" r="13"/><path class="w" d="M216 184Q210 166 224 162 238 154 250 164 264 168 258 184 250 192 238 191 224 192 216 184Z"/>'
+        '<path class="w" d="M310 232 306 206H336L332 232Z"/><path class="a" d="M320 206Q302 192 306 172 322 182 321 206 322 178 340 174 342 194 321 206Z"/><path class="ink" d="M40 60 44 70 55 71 47 78 50 89 40 83 30 89 33 78 25 71 36 70Z"/><path d="M322 88V62L340 57V83"/><circle class="ink" cx="317" cy="88" r="5"/><circle class="ink" cx="335" cy="83" r="5"/>'),
     "raanana-jazz": ("#52c8e3", "#f7ce46", [("raanana/billboard-cyrille-aimee.jpg", 88, 34, 184, 138, 2, 0, "", "")],
         GROUND + '<path class="w" d="M122 178H134V232H122ZM226 178H238V232H226Z"/><path d="M134 184 226 230M226 184 134 230"/><path d="M118 26V14M180 26V14M242 26V14"/><path class="a" d="M106 14H130L125 5H111ZM168 14H192L187 5H173ZM230 14H254L249 5H235Z"/><rect class="w" x="80" y="26" width="200" height="154" rx="5"/>',
         '<rect x="88" y="34" width="184" height="138" rx="2"/><path d="M68 180H292"/><path class="a" d="M290 232Q278 214 292 206 294 192 308 196 324 194 322 208 336 216 326 232Z"/>'

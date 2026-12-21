@@ -114,6 +114,7 @@ def esc(s):
 PROJECTS = [
     {
         "slug": "tel-aviv-jazz",
+        "loop": "tel-aviv-jazz.mp4",      # the community centres screen, cut to the drawn scenes: the full one holds artists' press photos
         "num": "01",
         "name": "Tel Aviv-Jaffa Jazz Festival",
         "short": "Tel Aviv Jazz",
@@ -848,7 +849,7 @@ def home():
     for s in HOME_ORDER:
         p, c, c2 = by_slug[s], *BOXES[s][:2]
         works += (f'\n      <li class="rise" id="{s}"><a class="k-item" href="work/{s}/" style="--c:{c};--c2:{c2}">'
-                  f'{box_art(s, "", loop(p.get("film")))}'
+                  f'{box_art(s, "", loop(p.get("loop") or p.get("film")))}'
                   f'<strong class="k-name">{esc(p["short"])}</strong><span class="k-cap">{esc(p["services"])}</span></a></li>')
     become = "".join(f'<button type="button" data-become="{n}" aria-label="{n}" title="{n}"><svg viewBox="-20 -20 40 40" aria-hidden="true">{art}</svg></button>' for n, art in BECOME)
     face = lambda who, w, h: f'<img class="face-{who}" src="assets/img/clock/{who}.svg" width="{w}" height="{h}" alt="">'

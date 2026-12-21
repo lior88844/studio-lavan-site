@@ -118,14 +118,14 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.18e
 .pull-in a:is(:hover, .is-on, [aria-current]) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
 .pull-in a.pull-say { text-decoration: none; }
 .pull-in > .clocks { display: none; }
-.pull-guide { position: absolute; right: clamp(4px, 1vw, 18px); bottom: 24px; display: flex; align-items: flex-start; gap: 20px; }
+.pull-guide { position: absolute; right: clamp(4px, 1vw, 18px); bottom: 4px; display: flex; align-items: flex-start; gap: 20px; }
 .pull-her { flex: none; width: clamp(130px, min(16vw, 27vh), 260px); filter: drop-shadow(2.5px 0 #fff) drop-shadow(-2.5px 0 #fff) drop-shadow(0 2.5px #fff) drop-shadow(0 -2.5px #fff); }
 .pull-menu :is(.pull-her, .pull-dog) svg { display: block; width: 100%; aspect-ratio: 250 / 462; overflow: visible; }
 .pull-menu .pull-dog svg { aspect-ratio: 330 / 272; }
 .js .pull-say { scale: none; opacity: 1; transition: none; max-width: 270px; margin-top: 13vh; font-size: clamp(20px, 1.8vw, 27px); }
 .pull-say .tail { left: auto; right: -36px; scale: -1 1; }
 .pull-say .k-art { width: clamp(150px, 26vh, 210px); margin: 0; }
-.pull-dog { position: absolute; right: 0; bottom: clamp(20px, 6vh, 70px); width: clamp(200px, min(23vw, 38vh), 340px); pointer-events: none; }
+.pull-dog { --w: clamp(200px, min(23vw, 38vh), 340px); position: absolute; right: 0; bottom: calc(4px - var(--w) * 21 / 330); width: var(--w); pointer-events: none; }   /* his paws on the bottom edge of the page: the drawing has 21 of its 330 units under them */
 .is-leaving .pull-in > :not(.pull-close) { opacity: 0; transition: opacity 260ms; }
 
 .legal { color: var(--mute); }
@@ -470,12 +470,12 @@ html:not(.js) .person { display: none; }
   .pull-in li a { padding-right: 24px; }
   .pull-in > .clocks { display: flex; position: absolute; left: 22px; bottom: 20px; flex-direction: column; gap: 12px; font: 13px/1.3 var(--font); --face: 21px; }
   .pull-in .clocks .clock img { filter: drop-shadow(1px 0 #fff) drop-shadow(-1px 0 #fff) drop-shadow(0 1px #fff) drop-shadow(0 -1px #fff); }
-  .pull-guide { right: 2px; bottom: 14px; gap: 0; flex-direction: column; align-items: flex-end; }
+  .pull-guide { right: 2px; bottom: 4px; gap: 0; flex-direction: column; align-items: flex-end; }
   .pull-her { width: 106px; }
   .js .pull-say { font-size: 20px; padding: 0.5em 0.7em; border-radius: 20px; margin: 0 8px 14px 0; }
   .pull-say .k-art { width: 122px; }
   .pull-say .tail { right: 36px; top: calc(100% - 7px); width: 24px; height: 26px; scale: 1; rotate: -78deg; }
-  .pull-dog { width: 138px; bottom: 32px; }
+  .pull-dog { --w: 138px; }
   body:is(.home, .about, .contact-page, .case) { --bar: 60px; }
   .people { padding-top: 96px; }
   .people .hero { width: 100vw; margin: 0 calc(var(--m) * -1); }
