@@ -11,7 +11,7 @@ BOXES = {
     "posters-in-motion": ("#4fc4b4", "#fff06a", [("posters-in-motion/roni-eytan.jpg", 131, 18, 98, 174, 3, 0, "film", "")],
         GROUND + '<path class="w" d="M162 200H198V232H162Z"/><rect class="w" x="122" y="9" width="116" height="192" rx="9"/>',
         '<rect x="131" y="18" width="98" height="174" rx="3"/><path d="M104 62Q90 105 104 148M84 44Q60 105 84 166M256 62Q270 105 256 148M276 44Q300 105 276 166"/><circle class="a" cx="238" cy="194" r="20"/><path class="ink" d="M232 185 248 194 232 203Z"/>'),
-    "raanana-jazz": ("#52c8e3", "#f7ce46", [("raanana/billboard-sax.jpg", 88, 34, 184, 138, 2, 0, "", "")],
+    "raanana-jazz": ("#52c8e3", "#f7ce46", [("raanana/billboard-cyrille-aimee.jpg", 88, 34, 184, 138, 2, 0, "", "")],
         GROUND + '<path class="w" d="M122 178H134V232H122ZM226 178H238V232H226Z"/><path d="M134 184 226 230M226 184 134 230"/><path d="M118 26V14M180 26V14M242 26V14"/><path class="a" d="M106 14H130L125 5H111ZM168 14H192L187 5H173ZM230 14H254L249 5H235Z"/><rect class="w" x="80" y="26" width="200" height="154" rx="5"/>',
         '<rect x="88" y="34" width="184" height="138" rx="2"/><path d="M68 180H292"/><path class="a" d="M290 232Q278 214 292 206 294 192 308 196 324 194 322 208 336 216 326 232Z"/>'
         '<circle class="w" cx="52" cy="176" r="8"/><path class="ink" d="M43 188H61L63 210H41Z"/><path d="M47 210V232M57 210V232M61 190 74 178"/>'),
