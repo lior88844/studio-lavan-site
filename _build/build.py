@@ -845,13 +845,18 @@ SERVICES = [
 # Who we worked with: their own logos in one ink, the line under each, the project it links to (empty: no project page yet), and its height on the page in px.
 CLIENTS = [
     ("tel-aviv-jazz.png", "Tel Aviv-Jaffa Jazz Festival", "tel-aviv-jazz", 116),
+    ("teder.png", "Teder", "karov-iii", 100),
     ("asaro.svg", "Asaro Bakery & Café", "asaro", 72),
     ("plasan.png", "Plasan", "", 52),
+    ("tel-aviv-yafo.png", "Tel Aviv-Yafo Municipality", "tel-aviv-jazz", 104),
     ("raanana-jazz.png", "Raanana Jazz Festival", "raanana-jazz", 100),
     ("amit-friedman.png", "Amit Friedman", "musician-websites", 80),
+    ("raanana-city.png", "Raanana Municipality", "raanana-jazz", 120),
     ("mindwayz.svg", "Mindwayz", "", 46),
+    ("muza.png", "Muza", "", 88),
     ("peretz-schloss.png", "Peretz Schloss", "peretz-schloss", 78),
     ("gil-livni.png", "Gil Livni", "musician-websites", 88),
+    ("raanana-music-center.png", "Raanana Pais Music Center", "raanana-jazz", 84),
     ("alon-near.png", "Alon Near", "musician-websites", 44),
 ]
 
@@ -979,7 +984,7 @@ def home():
   </section>
   <section class="with" aria-labelledby="with-title">
     <h2 class="part-title rise" id="with-title">Who we worked with</h2>
-    <div class="reel"><ul>{clients}</ul></div>
+    <ul>{clients}</ul>
   </section>
   <section class="part" id="work" aria-labelledby="work-title">
     <h2 class="part-title rise" id="work-title">Selected work</h2>

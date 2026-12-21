@@ -196,17 +196,6 @@
         films.forEach((v) => { v.addEventListener('playing', () => v.classList.add('is-playing')); play.observe(v); });
       }
     }
-    /* the clients' logos drift past: enough copies to fill any window. Without movement they stand in rows */
-    const reel = document.querySelector('.with .reel');
-    if (reel && !reduce) {
-      const row = reel.firstElementChild;
-      for (let i = 0; i < 2; i++) {
-        const copy = reel.appendChild(row.cloneNode(true));
-        copy.setAttribute('aria-hidden', 'true');
-        copy.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; });
-      }
-      reel.classList.add('is-moving');
-    }
   }
 
   /* ---------------- project page ---------------- */
