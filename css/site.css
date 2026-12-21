@@ -89,9 +89,9 @@ body.about, body.contact-page, body.case { --bar: calc(var(--m) * 2 + 22px); }
 .home .wordmark .name { font-size: var(--logo); }
 .home h1 { font-family: var(--hand); font-weight: 400; letter-spacing: 0; font-size: clamp(38px, 4.8vw, 76px); line-height: 1.06; text-wrap: balance; }
 
-/* the drawing runs the full width of the window, from edge to edge, right under the menu */
+/* the drawing is as large as it can be with the headline and the line under it still on the first screen */
 .people { padding: var(--bar) var(--m) 0; text-align: center; }
-.people .hero { width: auto; margin: 0 calc(var(--m) * -1); }
+.people .hero { width: min(100%, max(320px, (100svh - var(--bar) - 210px) * 16 / 9)); margin: 0 auto; }
 .people-text { padding-top: clamp(20px, 3.4vh, 36px); }
 .people-text p { max-width: 34em; margin: 1.1em auto 0; text-wrap: balance; }
 /* the drawn scenes: width sets the size, and the shape is held so the page doesn't jump while they load */
