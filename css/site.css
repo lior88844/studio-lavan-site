@@ -100,7 +100,7 @@ body.about, body.contact-page, body.case { --bar: calc(var(--m) * 2 + 22px); }
 .people-text p { max-width: 34em; margin: 1.1em auto 0; text-wrap: balance; }
 /* the drawn scenes: width sets the size, and the shape is held so the page doesn't jump while they load */
 [data-hero-animation] { width: 100%; aspect-ratio: 16 / 9; }
-[data-scene="me-front"] { width: 150px; aspect-ratio: 260 / 220; }
+[data-scene="desk"] { width: 274px; aspect-ratio: 474 / 246; }
 [data-scene="lior-plane"] { width: 200px; aspect-ratio: 350 / 506; }
 html:not(.js) [data-hero-animation], html:not(.js) [data-scene] { display: none; }
 

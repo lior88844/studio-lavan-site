@@ -986,8 +986,8 @@ def about():
     body = f"""{wordmark(root, small=True)}{chrome(root, "about")}
 <main id="main" class="about-page">
   <h1 class="sr-only">About Studio Lavan</h1>
-  <div data-scene="me-front"></div>
-  <script src="{root}{asset('js/me-front.js')}" defer></script>
+  <div data-scene="desk"></div>
+  <script src="{root}{asset('js/desk.js')}" defer></script>
   <div class="about-copy">{copy}</div>
   <div class="about-cols" style="--n:3">
     <h2>What we make</h2>
@@ -1178,6 +1178,21 @@ def people():
     save(SITE / "js/people.js", js)
 
 
+def desk():
+    """js/desk.js: Arnon's typing loop (js/me-front.js) with Lior drawn beside him, so a new loop from Arnon brings her along."""
+    js = (SITE / "js/me-front.js").read_text(encoding="utf-8")
+    for old, new in (
+        ("const PLANE_DUR", (SITE / "_build/desk.js").read_text(encoding="utf-8") + "const PLANE_DUR"),
+        ("draw: t => drawFront(t), still: 0, label: 'A cartoon designer typing on a laptop'",
+         "draw: t => drawDesk(t), still: 0, label: 'Arnon and Lior, drawn as cartoons, typing on their laptops side by side'"),
+        ('[data-scene="me-front"]\')', '[data-scene="desk"]\')'),
+        ("(window.StudioScenes ||= {})['me-front']", "(window.StudioScenes ||= {})['desk']"),
+    ):
+        assert js.count(old) == 1, f"js/me-front.js changed: {old!r}"
+        js = js.replace(old, new)
+    save(SITE / "js/desk.js", js)
+
+
 def moved(old, new):
     """An address that was live before: send its visitors to the new one."""
     out = SITE / "work" / old / "index.html"
@@ -1197,6 +1212,7 @@ def moved(old, new):
 
 
 home()
+desk()
 about()
 contact()
 moved("motion-studies", "motion-graphics")
