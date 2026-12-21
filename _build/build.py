@@ -689,6 +689,8 @@ HOME_ORDER = ["tel-aviv-jazz", "peretz-schloss", "adir-capital", "raanana-jazz",
 
 # The homepage's drawn boxes, one per project, are in _build/boxes.py.
 exec((SITE / "_build/boxes.py").read_text(encoding="utf-8"))
+# The laundry line of clients is in _build/laundry.py.
+exec((SITE / "_build/laundry.py").read_text(encoding="utf-8"))
 exec((SITE / "_build/hero.py").read_text(encoding="utf-8"))      # film_page(): the additions to the homepage film
 
 # What we do: a line about each service in MAKE, the project it links to, and its drawing (black line on white, like the hero).
@@ -845,13 +847,19 @@ def home():
                      f'<span class="do-line">{line}</span><span class="do-go">See {esc(by_slug[slug]["short"])} {arrow}</span>'
                      f'<svg class="do-art" viewBox="0 0 340 244" aria-hidden="true">{art}</svg></a></li>')
 
+    # who we worked with: the washing line (_build/laundry.py)
+    who = {f: (name, slug) for f, name, slug in CLIENTS}
+    assert sorted(f for _, f, _ in WASH if f) == sorted(who), "_build/laundry.py must hang every client once"
     clients = ""
-    for f, name, slug in CLIENTS:
-        src = "assets/img/clients/" + f
+    for kind, f, black in WASH:
+        if not f:
+            clients += f'\n      <li aria-hidden="true">{cloth(kind, black)}</li>'
+            continue
+        (name, slug), src = who[f], "assets/img/clients/" + f
         w, h = {"asaro.svg": (1000, 298), "mindwayz.svg": (1210, 253)}.get(f) or size(src)
-        high = round(min(62, (5200 * h / w) ** 0.5, 122 * h / w))      # every logo covers about the same area, so wide and tall ones look the same size
-        tag, href = ("a", f' href="work/{slug}/"') if slug else ("div", "")
-        clients += (f'<li><{tag} class="client"{href}><img src="{src}" width="{w}" height="{h}" style="--h:{high}px" alt="{esc(name)}" decoding="async"></{tag}></li>')
+        img = f'<img src="{src}" width="{w}" height="{h}" style="STYLE" alt="{esc(name)}" decoding="async" draggable="false">'
+        tag, href = ("a", f' href="work/{slug}/" draggable="false"') if slug else ("div", "")
+        clients += f'\n      <li><{tag} class="client"{href}>{cloth(kind, black, img, w / h)}</{tag}></li>'
 
     # the work in drawn boxes, two and three to a row, like "Why us"
     assert sorted(BOXES) == sorted(by_slug), "_build/boxes.py must draw every project once"
@@ -886,7 +894,8 @@ def home():
   </section>
   <section class="with" aria-labelledby="with-title">
     <h2 class="part-title rise" id="with-title">Who we worked with</h2>
-    <ul>{clients}</ul>
+    <div class="line"><ul>{clients}
+    </ul></div>
   </section>
   <section class="part" id="work" aria-labelledby="work-title">
     <h2 class="part-title rise" id="work-title">Selected work</h2>
