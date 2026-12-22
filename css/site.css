@@ -72,8 +72,8 @@ html:not(.glow) .wordmark .name, .glow .logo { display: none; }
 .chrome a:not(.is-current):hover { text-decoration: none; background-size: 100% 1px; }
 
 /* what we're listening to, from our Spotify, to the left of the menu: moving bars while something plays, the last song when nothing does */
-.chrome a.now { position: absolute; top: 0; right: calc(100% + clamp(24px, 3vw, 48px)); display: flex; align-items: baseline; gap: 0.5em; max-width: min(42ch, 32vw); white-space: nowrap; background: none; }
-.chrome a.now[hidden] { display: none; }
+.about-now { display: inline-flex; align-items: baseline; gap: 0.5em; max-width: 100%; margin-top: clamp(36px, 4vw, 56px); white-space: nowrap; background: none; }
+.about-now[hidden] { display: none; }
 .now-what { flex: none; opacity: 0.55; }
 .now-track { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .now:hover .now-track { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
@@ -363,8 +363,8 @@ a:is(:hover, :focus-visible) > .do-go .arrow { rotate: 45deg; }
 .js .s-item:not(.is-seen) .bubble { scale: 0.5; opacity: 0; }
 
 /* about */
-.js .about .about-copy p, .js .about .about-cols { opacity: 0; translate: 0 32px; transition: opacity 900ms ease, translate 1200ms var(--ease); transition-delay: calc(var(--n, 0) * 110ms + 200ms); }
-.js .about.is-ready .about-copy p, .js .about.is-ready .about-cols { opacity: 1; translate: 0 0; }
+.js .about .about-copy p, .js .about .about-now, .js .about .about-cols { opacity: 0; translate: 0 32px; transition: opacity 900ms ease, translate 1200ms var(--ease); transition-delay: calc(var(--n, 0) * 110ms + 200ms); }
+.js .about.is-ready .about-copy p, .js .about.is-ready .about-now, .js .about.is-ready .about-cols { opacity: 1; translate: 0 0; }
 
 /* leaving a page: everything but the wordmark and the chosen picture steps back, then the next page takes over */
 .home .hero, .home .people-text, .contact { transition: opacity 320ms ease; }
@@ -511,9 +511,8 @@ html:not(.js) .person { display: none; }
   .wordmark .name { font-size: 46px; }
   .chrome { gap: 14px; top: calc(var(--mid) - 12px); }
   .pull-close { padding-top: calc(var(--mid) - 13px); font-size: 26px; }
-  .chrome a.now { top: calc(100% + 40px); right: 0; max-width: 62vw; font-size: 12px; }
   /* one button at the top; the clocks are in the menu */
-  .js .chrome :is(.clocks, a:not(.now)) { display: none; }
+  .js .chrome :is(.clocks, a) { display: none; }
   .chrome .clocks { display: none; }
   .m-btn { font-size: 26px; height: 24px; }
   .pull-in { display: flex; flex-direction: column; align-items: flex-start; padding: 58px 14px 14px 22px; }

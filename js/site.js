@@ -21,8 +21,20 @@
     tick(); setInterval(tick, 15000);
   }
 
-  /* what we're listening to, top right: from our Spotify, through the small connector in _now-playing/.
-     Something playing: "Listening to", with moving bars. Otherwise the last thing played. If the connector
+  /* the tab icon in stop motion: Arnon, then Lior, each nudged between two hand-drawn frames,
+     about four frames a second (browsers slow it to one a second in a tab you're not looking at).
+     Made by _build/favicon.py. With reduced motion, or where a browser ignores SVG icons, Arnon stays still. */
+  const icon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+  if (icon && !reduce) {
+    const frames = ['arnon-1', 'arnon-2', 'lior-1', 'lior-2'].map((f) => new URL(`assets/img/tab/${f}.svg`, new URL('./', icon.href)).href);
+    const reel = [0, 1, 0, 1, 0, 1, 2, 3, 2, 3, 2, 3];
+    frames.forEach((f) => { new Image().src = f; });
+    let k = 0;
+    setInterval(() => { k = (k + 1) % reel.length; icon.href = frames[reel[k]]; }, 260);
+  }
+
+  /* what Lior is listening to, on the About page: from her Spotify, through the small connector in _now-playing/.
+     Something playing: the data-on words, with moving bars. Otherwise the last thing played. If the connector
      can't be reached, the line simply stays hidden. Checked again every 30 seconds while the page is open. */
   const now = document.querySelector('[data-now]');
   if (now && window.fetch) {
@@ -30,7 +42,7 @@
     const track = now.querySelector('.now-track');
     const load = () => fetch(now.dataset.now, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
       if (!d || !d.title) { now.hidden = true; return; }
-      const label = d.playing ? 'Listening to' : 'Last played';
+      const label = d.playing ? (now.dataset.on || 'Listening to') : (now.dataset.off || 'Last played');
       const text = d.artist ? `${d.title} — ${d.artist}` : d.title;
       const changed = !now.hidden && track.textContent !== text;
       what.textContent = label;

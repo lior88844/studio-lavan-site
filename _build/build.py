@@ -19,7 +19,7 @@ SIPS = shutil.which("sips")
 # Visitor counts with Umami (cookie-free, so no consent banner). Paste the Website ID from cloud.umami.is;
 # leave it empty to turn analytics off. Only visits to lavan.studio are counted, never localhost.
 UMAMI_ID = ""
-# What we're listening to, top right: the address of the small Spotify connector (see _now-playing/README.md),
+# What Lior is listening to, on the About page: the address of the small Spotify connector (see _now-playing/README.md),
 # ending in /now. Leave it empty and the line stays hidden. LAVAN_NOW_URL overrides it for a local preview.
 NOW_URL = os.environ.get("LAVAN_NOW_URL", "https://lavan-now.lavan-studio.workers.dev/now")
 YEAR = "2026"
@@ -792,6 +792,16 @@ def pull_menu(root, current, clocks):
 """
 
 
+def now_line(n):
+    """what Lior is listening to, on the About page only: filled in by site.js from her Spotify, hidden until there is something to show"""
+    if not NOW_URL:
+        return ""
+    return (f'\n  <a class="now about-now" style="--n:{n}" data-now="{NOW_URL}" data-on="Lior is listening to" data-off="Lior last played"'
+            f' href="https://open.spotify.com/" target="_blank" rel="noopener" hidden>'
+            f'<span class="now-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
+            f'<span class="now-what">Lior is listening to</span><span class="now-track"></span></a>')
+
+
 def chrome(root, current):
     about = f'<a class="m-nojs" href="{root}about/"{' aria-current="page"' if current == "about" else ""}>About</a>'      # only where the menu can't open
     contact = f'<a class="m-nojs" href="{root}contact/"{' aria-current="page"' if current == "contact" else ""}>Contact</a>'
@@ -799,15 +809,11 @@ def chrome(root, current):
     clocks = '<span class="clocks">' + "".join(
         f'<span class="clock"><img class="face-{who}" src="{root}assets/img/clock/{who}.svg" width="{w}" height="{h}" alt="{who.title()}">{place} <time data-clock="{zone}"></time></span>'
         for who, place, zone, w, h in [("arnon", "TLV", "Asia/Jerusalem", 90, 92), ("lior", "Boston", "America/New_York", 184, 168)]) + "</span>"
-    # filled in by site.js from Spotify; hidden until there is something to show
-    now = (f'\n  <a class="now" data-now="{NOW_URL}" href="https://open.spotify.com/" target="_blank" rel="noopener" hidden>'
-           f'<span class="now-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
-           f'<span class="now-what">Listening to</span><span class="now-track"></span></a>') if NOW_URL else ""
     return f"""<div class="top-bar" aria-hidden="true"></div>
 <nav class="chrome" aria-label="Main">
   {clocks}
   {about}
-  {contact}{now}
+  {contact}
   <button class="m-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 27 24" aria-hidden="true"><path d="M2 7Q8 5 13 7T24 6M2 16Q8 18 13 16T24 17"/><path d="M2 5.5Q7 9.5 13 6.5T25 8M2 17.5Q8 13 14 16.5T24 15"/><path d="M2.5 8Q9 3 14 7.5T24 5M2 15Q7 19.5 12 17T25 18"/></svg>Menu</button>
 </nav>
 {pull_menu(root, current, clocks)}"""
@@ -930,7 +936,7 @@ def about():
   <h1 class="sr-only">About Studio Lavan</h1>
   <div data-scene="desk"></div>
   <script src="{root}{asset('js/desk.js')}" defer></script>
-  <div class="about-copy">{copy}</div>
+  <div class="about-copy">{copy}</div>{now_line(len(ABOUT))}
   <div class="about-cols" style="--n:{len(ABOUT)}">
     <h2>What we make</h2>
     <ul>{make}</ul>
