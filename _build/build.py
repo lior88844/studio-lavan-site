@@ -21,7 +21,7 @@ SIPS = shutil.which("sips")
 UMAMI_ID = ""
 # What we're listening to, top right: the address of the small Spotify connector (see _now-playing/README.md),
 # ending in /now. Leave it empty and the line stays hidden. LAVAN_NOW_URL overrides it for a local preview.
-NOW_URL = os.environ.get("LAVAN_NOW_URL", "")
+NOW_URL = os.environ.get("LAVAN_NOW_URL", "https://lavan-now.lavan-studio.workers.dev/now")
 YEAR = "2026"
 # Schoolbell (a child's felt-tip handwriting) for names and headlines, with Gveret Levin for its Hebrew;
 # Inter Tight for everything small, Heebo for small Hebrew.

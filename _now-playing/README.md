@@ -50,3 +50,10 @@ Set `NOW_URL` in `_build/build.py` to the Worker's address followed by `/now`, r
   `user-read-currently-playing` and `user-read-recently-played`). It can't play, change or see anything else.
 - If Spotify says the account isn't registered for the app, add it under **User Management** in the app's settings.
 - To disconnect: delete the Worker, or remove the app's access at spotify.com/account/apps.
+
+## Keeping it connected
+
+Live at https://lavan-now.lavan-studio.workers.dev (Cloudflare account: Lior's own, Worker `lavan-now`).
+Spotify's sign-in lasts about 180 days. When the line disappears from the site, open
+https://lavan-now.lavan-studio.workers.dev/login and agree again. Chrome may warn that the address
+"looks fake" because it resembles lavan.studio: it is ours, click Ignore.
