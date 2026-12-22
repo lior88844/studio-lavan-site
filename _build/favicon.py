@@ -12,16 +12,20 @@ touch = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -64 128 128" widt
 print(touch)
 
 # The tab icon in stop motion: Arnon and Lior take turns, each in two hand-drawn frames a few degrees apart,
-# like a puppet nudged between shots. site.js flips through them; favicon.svg stays the still one for everyone else.
-def frame(name, viewbox, body, turn, nudge):
-    (ROOT / name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{viewbox}"><g transform="translate({nudge}) rotate({turn})">{body}</g></svg>\n', encoding="utf-8")
+# like a puppet nudged between shots, and a flip between them: the face turns edge-on, the other one turns back.
+# site.js flips through them; favicon.svg stays the still one for everyone else.
+def frame(name, viewbox, body, turn=0, nudge="0 0", squash=1):
+    (ROOT / name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{viewbox}"><g transform="translate({nudge}) rotate({turn}) scale({squash} 1)">{body}</g></svg>\n', encoding="utf-8")
 
 arnon = halo + tidy(small)
 lior_src = (ROOT / "assets/img/clock/lior.svg").read_text(encoding="utf-8")
 lior_inner = re.search(r'<svg[^>]*>(.*)</svg>', lior_src, re.S).group(1)
 hair = re.search(r'<g clip-path="url\(#c\)">(<path [^>]*/>)', lior_inner).group(1)
 lior_halo = '<g clip-path="url(#c)">' + re.sub(r'(fill|stroke)="#141414"', r'\1="#fff"', hair).replace('stroke-width="3"', 'stroke-width="18"') + '</g>'   # shows on dark tabs
-lior = lior_inner.replace("</clipPath>", "</clipPath>" + lior_halo, 1)
-for k, (turn, nudge) in enumerate([(-3, "0 0"), (4, "1 -1")]):
-    frame(f"assets/img/tab/arnon-{k + 1}.svg", "-48 -48 96 96", arnon, turn, nudge)
-    frame(f"assets/img/tab/lior-{k + 1}.svg", "-100 -92 192 192", tidy(lior), -turn, nudge.replace("1 ", "2 "))
+lior = tidy(lior_inner.replace("</clipPath>", "</clipPath>" + lior_halo, 1))
+A, L = "-48 -48 96 96", "-64 -60 126 126"           # Lior cropped close, so her face is as big as Arnon's; the curls run off the edge
+for k, (turn, nudge) in enumerate([(-4, "0 0"), (5, "1.5 -1.5")]):
+    frame(f"assets/img/tab/arnon-{k + 1}.svg", A, arnon, turn, nudge)
+    frame(f"assets/img/tab/lior-{k + 1}.svg", L, lior, -turn, nudge)
+frame("assets/img/tab/arnon-turn.svg", A, arnon, 8, "0 0", 0.35)
+frame("assets/img/tab/lior-turn.svg", L, lior, -8, "0 0", 0.35)

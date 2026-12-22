@@ -21,13 +21,13 @@
     tick(); setInterval(tick, 15000);
   }
 
-  /* the tab icon in stop motion: Arnon, then Lior, each nudged between two hand-drawn frames,
+  /* the tab icon in stop motion: Arnon, then Lior, each nudged between two hand-drawn frames, turning edge-on to swap,
      about four frames a second (browsers slow it to one a second in a tab you're not looking at).
      Made by _build/favicon.py. With reduced motion, or where a browser ignores SVG icons, Arnon stays still. */
   const icon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
   if (icon && !reduce) {
-    const frames = ['arnon-1', 'arnon-2', 'lior-1', 'lior-2'].map((f) => new URL(`assets/img/tab/${f}.svg`, new URL('./', icon.href)).href);
-    const reel = [0, 1, 0, 1, 0, 1, 2, 3, 2, 3, 2, 3];
+    const frames = ['arnon-1', 'arnon-2', 'arnon-turn', 'lior-turn', 'lior-1', 'lior-2'].map((f) => new URL(`assets/img/tab/${f}.svg`, new URL('./', icon.href)).href);
+    const reel = [0, 1, 0, 1, 0, 1, 2, 3, 4, 5, 4, 5, 4, 5, 3, 2];      // Arnon, flip, Lior, flip back
     frames.forEach((f) => { new Image().src = f; });
     let k = 0;
     setInterval(() => { k = (k + 1) % reel.length; icon.href = frames[reel[k]]; }, 260);
