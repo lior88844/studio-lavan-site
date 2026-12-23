@@ -35,16 +35,17 @@ PLAY = r"""  /* a visitor's turn: the phone scene, with their own list of swipes
   };
   const step = dt => {
     play.t += dt; play.spent += dt;
-    const l = play.list, end = lastOf(l), r = l.find(s => s[1] === 'rocket');
+    const l = play.list, end = lastOf(l), r = end[1] === 'rocket' ? end : null;
     if (r && play.t >= r[0]) play.rocket = r[0];
-    if (r && play.t > r[0] + 1.9) play.list = end === r ? [[r[0] + 2.6, 'ball']] : [end];          // he flew off: the next one comes out of the phone
+    if (r && play.t > r[0] + 1.9) play.list = [[r[0] + 2.6, 'ball']];                              // he flew off: the next one comes out of the phone
     if (!r && play.rocket < 9999 && play.t >= play.list[0][0]) play.rocket = 9999;
-    if (play.list.length > 4) play.list = play.list.slice(1);
-    if (play.spent < 10 || play.list.some(s => s[1] === 'rocket')) return;                       // a rocket finishes its flight
+    if (play.list.length > 4 && play.t > play.list[1][0] + 0.5) play.list = play.list.slice(1);
+    if (play.spent < 10 || lastOf(play.list)[1] === 'rocket') return;                       // a rocket finishes its flight
     const now = lastOf(play.list);
     if (now[1] !== 'ball') play.list.push([Math.max(play.t + 0.15, now[0] + 1), 'ball']);                                // time is up: he bounces back into the film
     else if (play.t > now[0] + 1.55 && (play.t - now[0] - 1.55) % 0.56 < 0.09) { play = null; at = PAGE_AT; last = -1; }
   };
+  const LEAD = 0.08;                                              // a press starts this far into the change, so the very first picture already shows the new shape
   const become = name => {
     const joins = !play;
     if (!play) {
@@ -58,9 +59,10 @@ PLAY = r"""  /* a visitor's turn: the phone scene, with their own list of swipes
     if (!name) { const all = ['dog', 'bird', 'rocket', 'cursor', 'ball']; name = all[(all.indexOf(before ? before[1] : '') + 1) % all.length]; }
     if (joins && before && before[1] === name) return;                                            // the film was just showing it: he stays
     if (before && before[1] === name) name = 'stand';                                             // the same one again: back to himself
-    play.list.push([Math.max(play.t + 0.3, before ? before[0] + (before[1] === 'rocket' ? 2.2 : 0.4) : 0), name]);
+    if (play.rocket < 9999) { if (play.t > play.rocket + 1) play.list = []; play.rocket = 9999; }  // pressed during the flight: he turns in the air, or comes out of the phone if he is gone
+    play.list.push([Math.max(0.01, play.t - LEAD), name]);
     if (calm.matches && !asked) { play.list = [[0.1, name]]; play.t = 1; draw(0); tell(0); play = null; return; }
-    last = -1; update();
+    draw(last = Math.floor(at * FPS) % frames); tell(last); update();                             // now, not at the film's next picture
   };
   const tell = n => {                                             // the moment the film is in, for the headline
     const [scene, local] = seqAt(n / FPS);

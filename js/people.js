@@ -450,7 +450,7 @@ document.querySelectorAll('[data-person]').forEach(el => {
   el.replaceChildren(svg);
   let at = 0, prev = 0, last = -1, raf = 0, seen = false;
   const draw = n => {
-    const t = n / 12, k = ramp(t, first, first + 0.35) * (1 - ramp(t, first + 3.2, first + 3.7)), mood = k > 0.3 ? (me ? 'proud' : 'laugh') : 'neutral';
+    const t = n / 12, w = el.closest('.card') ? t % 5.5 : t, k = ramp(w, first, first + 0.35) * (1 - ramp(w, first + 3.2, first + 3.7)), mood = k > 0.3 ? (me ? 'proud' : 'laugh') : 'neutral';
     svg.innerHTML = `<filter id="${id}" filterUnits="userSpaceOnUse" x="-125" y="-40" width="250" height="462"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${Math.floor(n / 3) % 5 + 1}"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#${id})">${me ? arnon(t, k, mood) : lior(t, k, mood)}</g>`;
   };
   const tick = now => {

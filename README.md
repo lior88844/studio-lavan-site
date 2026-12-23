@@ -19,7 +19,9 @@ Then open http://localhost:4173.
 | --- | --- |
 | All the words, projects, process steps, colours and fonts | `_build/build.py`, in the `CONTENT` section |
 | Layout, type and motion | `css/site.css` |
-| Page transitions, the project you are on growing, scrolling by dragging, Escape to go home, the project stream and colour flood | `js/site.js` |
+| Page transitions, the project you are on growing, scrolling by dragging, Escape to go home, the project stream | `js/site.js` |
+| The film player: drawn buttons, skipping, Arnon's face on the line | `js/player.js`, and "the film player" in `css/site.css` |
+| The letter on the Contact page (emailed to us by web3forms.com once `LETTER_KEY` is set in `_build/build.py`; until then it opens the visitor's own email) | `js/contact.js`; its words are in `contact()` in `_build/build.py` |
 | The order of the work on the homepage | `HOME_ORDER` in `_build/build.py` |
 | The homepage film's order, the headline that follows it, and the "Make Arnon a…" buttons | `_build/hero.py`, and `HOME_ENDS` and `BECOME` in `_build/build.py`. The build makes `js/hero.js` from Arnon's `js/hero-animation.js`; if a new film no longer fits, the build stops and says where |
 | The drawn boxes of the work: colours, pictures and drawings | `_build/boxes.py` |

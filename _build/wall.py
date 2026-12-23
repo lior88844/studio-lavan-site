@@ -26,12 +26,23 @@ FRAMES = {
 def heads():
     """Both faces at the same size, forehead to chin (see .face-arnon in css/site.css)."""
     f = 74
-    hw, hh, lw, lh = f * 90 / 89.1, f * 92 / 89.1, f * 184 / 120, f * 168 / 120
+    hw, hh, k = f * 90 / 89.1, f * 92 / 89.1, f / 120
     return (f'<image href="assets/img/clock/arnon.svg" x="{588 - hw / 2:.1f}" y="{104 - hh / 2:.1f}" width="{hw:.1f}" height="{hh:.1f}"/>',
-            f'<image href="assets/img/clock/lior.svg" x="{812 - lw / 2:.1f}" y="{104 - f * 5 / 120 - lh / 2:.1f}" width="{lw:.1f}" height="{lh:.1f}"/>')
+            her("hair", k), her("locks", k), her("head", k))
 
 
-HIS, HER = heads()
+def her(part, k):
+    """Lior's head from the clock drawing, which cuts her hair at the chin. Here it is whole: behind her, and two locks over her shoulders."""
+    svg = (SITE / "assets/img/clock/lior.svg").read_text(encoding="utf-8")
+    hair, head = svg.split('<g clip-path="url(#c)">')[1].rsplit("</svg>", 1)[0].split("</g>", 1)
+    at = f'transform="translate({812 + 4 * k:.1f} {104 - 5 * k - k:.1f}) scale({k:.4f})" stroke="none"'
+    if part == "locks":
+        return ('<clipPath id="locks"><path d="M-110 30H-31Q-20 60-27 92-31 116-24 140H-110ZM110 30H31Q20 60 27 92 31 116 24 140H110Z"/></clipPath>'
+                f'<g {at}><g clip-path="url(#locks)">{hair}</g></g>')
+    return f'<g {at}>{hair if part == "hair" else head}</g>'
+
+
+HIS, HAIR, LOCKS, HER = heads()
 ROOM = ('<svg class="room" viewBox="0 0 1400 336" aria-hidden="true">'
         '<path d="M20 322H1380"/>'
         # a lamp and a plant
@@ -49,11 +60,11 @@ ROOM = ('<svg class="room" viewBox="0 0 1400 336" aria-hidden="true">'
         '<path class="w" d="M541 176Q528 200 548 219 558 226 566 220 566 212 556 208 548 198 552 180"/><path class="w" d="M635 176Q648 200 628 219 618 226 610 220 610 212 620 208 628 198 624 180"/>'
         '<path class="k" d="M562 150Q536 158 537 186L556 190ZM614 150Q640 158 639 186L620 190Z"/><circle class="w" cx="608" cy="172" r="4" stroke="none"/>' + HIS + '</g>'
         # Lior: her buttoned dress, bare legs that swing
-        '<g><g class="swing"><path class="w" d="M786 232 789 298H802L804 232Z"/><path class="w" d="M789 297Q772 298 769 312H803V297Z"/></g>'
+        '<g>' + HAIR + '<g class="swing"><path class="w" d="M786 232 789 298H802L804 232Z"/><path class="w" d="M789 297Q772 298 769 312H803V297Z"/></g>'
         '<g class="swing two"><path class="w" d="M820 232 822 298H835L838 232Z"/><path class="w" d="M821 297V312H855Q852 298 835 297Z"/></g>'
         '<path class="w" d="M786 156Q812 146 838 156L846 206Q866 220 866 243 812 253 758 243 758 220 778 206Z"/><path d="M778 206Q812 212 846 206"/><path stroke-dasharray="5 7" d="M760 234Q812 244 864 234"/>'
         '<path d="M797 152 812 172 827 152"/><rect x="822" y="180" width="14" height="14" rx="1"/><g class="k" stroke="none"><circle cx="812" cy="184" r="2.4"/><circle cx="812" cy="198" r="2.4"/><circle cx="812" cy="226" r="2.4"/></g>'
-        '<path class="w" d="M786 156Q764 172 768 200 772 222 796 226 804 226 804 219 802 213 794 213 780 210 780 196L784 182"/><path class="w" d="M838 156Q860 172 856 200 852 222 828 226 820 226 820 219 822 213 830 213 844 210 844 196L840 182"/>' + HER + '</g></svg>')
+        '<path class="w" d="M786 156Q764 172 768 200 772 222 796 226 804 226 804 219 802 213 794 213 780 210 780 196L784 182"/><path class="w" d="M838 156Q860 172 856 200 852 222 828 226 820 226 820 219 822 213 830 213 844 210 844 196L840 182"/>' + LOCKS + HER + '</g></svg>')
 
 
 def frame(f, name, slug):

@@ -14,10 +14,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schoolbell&family=Gveret+Levin&family=Inter+Tight:wght@400;500&family=Heebo:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=502118fe">
+<link rel="stylesheet" href="../css/site.css?v=aa7c5e29">
 <script>(function(d){d.classList.add('js');var o=false,m=!matchMedia('(prefers-reduced-motion: reduce)').matches;try{var w=new URLSearchParams(location.search).get('motion');if(w!==null)sessionStorage.setItem('lavan-motion',w==='off'?'off':'on');var k=sessionStorage.getItem('lavan-motion');o=k==='off';m=!o&&(m||k==='on')}catch(e){}if(m)d.classList.add('moves');if(!o)d.classList.add('drawn');var q=new URLSearchParams(location.search).get('glow'),g=q!==null&&q!=='off'?String(Date.now()):null;try{var s=sessionStorage;if(q==='off')s.removeItem('lavan-glow');else if(g&&!s.getItem('lavan-glow'))s.setItem('lavan-glow',g);g=s.getItem('lavan-glow')}catch(e){}if(g){d.classList.add('glow');d.style.setProperty('--glow-t',-((Date.now()-g)%6000)/1000+'s')}addEventListener('pagereveal',function(e){if(e.viewTransition)d.classList.add('vt')})})(document.documentElement)</script>
-<script src="../js/site.js?v=3efd1bf5" defer></script>
-<script src="../js/menu.js?v=e5155e19" defer></script>
+<script src="../js/site.js?v=078f7aeb" defer></script>
+<script src="../js/menu.js?v=26ac937a" defer></script>
 </head>
 <body class="contact-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +33,7 @@
   <div class="pull-panel"><div class="pull-in">
     <button class="pull-close" type="button">Close</button>
     <a class="pull-big" data-to="work" href="../#work">Work</a>
-    <ul><li><a data-to="tel-aviv-jazz" href="../work/tel-aviv-jazz/">Tel Aviv Jazz</a></li><li><a data-to="peretz-schloss" href="../work/peretz-schloss/">Peretz Schloss</a></li><li><a data-to="adir-capital" href="../work/adir-capital/">Adir Capital</a></li><li><a data-to="raanana-jazz" href="../work/raanana-jazz/">Raanana Jazz</a></li><li><a data-to="motion-design" href="../work/motion-design/">Motion Design</a></li><li><a data-to="asaro" href="../work/asaro/">Asaro</a></li><li><a data-to="gig-posters" href="../work/gig-posters/">Gig Posters</a></li><li><a data-to="4m" href="../work/4m/">4M</a></li><li><a data-to="musician-websites" href="../work/musician-websites/">Websites for Musicians</a></li></ul>
+    <ul><li><a data-to="tel-aviv-jazz" href="../work/tel-aviv-jazz/">Tel Aviv Jazz</a></li><li><a data-to="peretz-schloss" href="../work/peretz-schloss/">Peretz Schloss</a></li><li><a data-to="petting" href="../work/petting/">Petting</a></li><li><a data-to="adir-capital" href="../work/adir-capital/">Mindwayz: Film Edit</a></li><li><a data-to="raanana-jazz" href="../work/raanana-jazz/">Raanana Jazz</a></li><li><a data-to="motion-design" href="../work/motion-design/">Motion Design</a></li><li><a data-to="asaro" href="../work/asaro/">Asaro</a></li><li><a data-to="gig-posters" href="../work/gig-posters/">Gig Posters</a></li><li><a data-to="4m" href="../work/4m/">Mindwayz: AI Film</a></li><li><a data-to="musician-websites" href="../work/musician-websites/">Websites for Musicians</a></li></ul>
     <a class="pull-big" data-to="about" href="../about/">About</a>
     <a class="pull-big" data-to="contact" href="../contact/" aria-current="page">Contact</a>
     <span class="clocks"><span class="clock"><img class="face-arnon" src="../assets/img/clock/arnon.svg" width="90" height="92" alt="Arnon">TLV <time data-clock="Asia/Jerusalem"></time></span><span class="clock"><img class="face-lior" src="../assets/img/clock/lior.svg" width="184" height="168" alt="Lior">Boston <time data-clock="America/New_York"></time></span></span>
@@ -42,15 +42,54 @@
   <div class="pull-dog" aria-hidden="true"></div>
 </nav>
 
-<main id="main" class="contact">
-  <h1 class="sr-only">Contact Studio Lavan</h1>
-  <div data-scene="lior-plane"></div>
-  <script src="../js/lior-plane.js?v=05a11cff" defer></script>
-  <div class="contact-text">
-    <p>We stay small on purpose. The people who draw the work are the people you talk to.</p>
-    <a class="mail" href="mailto:hello@lavan.studio" data-umami-event="Contact email">hello@lavan.studio</a>
+<main id="main" class="c-page">
+  <div class="c-top">
+    <div class="c-side">
+      <h1>Write us a letter.</h1>
+      <p>You talk directly to the people who make your work. Nobody in between.</p>
+      <div data-scene="lior-plane"></div>
+    </div>
+    <form class="letter" data-to="hello@lavan.studio" data-key="635ecffc-7d7b-4e50-ac73-4cc4a0cac326" autocomplete="on">
+      <p>Hi Lior and Arnon,</p>
+      <p>I’m <span class="l-gap"><input name="name" type="text" aria-label="Your name" placeholder="your name" maxlength="80" required pattern=".*[^ ].*" title="Your name" autocomplete="name"></span> from <span class="l-gap"><input name="company" type="text" aria-label="Your company or project" placeholder="company or project" maxlength="80" autocomplete="organization">.</span></p>
+      <p>My email is <span class="l-gap"><input name="email" type="email" aria-label="Your email" placeholder="you@email.com" maxlength="80" required pattern="[^@ ]+@[^@ ]+[.][^@ ]+" title="An email we can write back to" autocomplete="email" inputmode="email">.</span></p>
+      <p>We need <select name="what" aria-label="What you need"><option value="">pick one</option><option>a website</option><option>a film</option><option>AI visuals</option><option>motion design</option><option>an app or interface</option><option>something, we’re not sure what yet</option></select> for <span class="l-gap"><input name="why" type="text" aria-label="What it is for" placeholder="what it’s for" maxlength="80">,</span> by <span class="l-gap"><input name="when" type="text" aria-label="When you need it" placeholder="when" maxlength="80">.</span></p>
+      <p class="l-ps"><label for="ps">P.S.</label> <textarea id="ps" name="ps" rows="1" maxlength="1200" placeholder="anything else"></textarea></p>
+      <div class="l-send"><button class="big-button" type="submit" data-umami-event="Contact letter">Send</button><span>Only your name and email are a must.</span></div>
+      <input name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+      <p class="l-after" role="status"><span></span> <button class="l-copy" type="button" hidden>Copy the letter</button></p>
+      <svg class="l-plane" viewBox="0 0 60 40" aria-hidden="true"><path d="M3 18 57 4 34 36 25 24ZM57 4 25 24 24 35 31 30"/></svg>
+    </form>
+  </div>
+  <h2 class="c-title">What happens next</h2>
+  <ol class="c-next"><li><span class="c-num"><span class="sr-only">1</span><svg class="one" viewBox="0 0 44 72" aria-hidden="true"><path d="M8 19Q17 14 23.500 4.500 22.500 34 23 66M7 67Q22 65 38 66.500"/></svg></span><strong>You write.</strong> A few lines are enough.</li><li><span class="c-num">2</span><strong>We both read it.</strong> One of us replies within 2 days.</li><li><span class="c-num">3</span><strong>We talk.</strong> You meet the two people who will do the work.</li></ol>
+  <div class="c-find">
+    <a class="mail" href="mailto:hello@lavan.studio" data-umami-event="Contact email">hello@lavan.studio<svg viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10.0 54 7.8 115 12.4 177 7.0 223 8.1 273 6.5 313 8.3 356 9.3 402 12.9 455 9.1 525 7.2 576 8.3 639 13.5 678 6.9 745 10.9 814 9.1 881 11.2 943 8.8 997 11.1"/><path d="M2 7.4 71 11.9 142 7.1 193 11.4 240 11.5 282 13.2 354 12.5 394 10.0 463 7.8 513 7.5 560 10.2 627 10.1 693 6.9 749 12.9 822 10.1 882 11.4 947 8.0 997 8.5"/><path d="M2 8.6 40 6.5 96 11.9 155 8.9 207 7.6 262 9.5 302 8.1 367 9.4 421 9.6 483 9.4 540 10.6 604 8.5 653 7.1 716 7.0 761 7.2 809 10.2 848 9.0 898 12.2 946 10.0 997 11.2"/></svg></a>
+    <ul class="cards">
+      <li class="card">
+        <div class="card-face">
+          <h2>Arnon</h2>
+          <p><a href="mailto:hello@lavan.studio"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 11 21.500 3 14.500 20.500 10.500 13.500ZM21.500 3 10.500 13.500"/></svg>hello@lavan.studio</a></p>
+          <p><a href="https://www.instagram.com/lavan__studio/" target="_blank" rel="noopener"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7V7.100"/></svg>@lavan__studio</a></p>
+          <p><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7V12L15.500 14"/></svg>Tel Aviv, <time data-clock="Asia/Jerusalem"></time></p>
+          <div class="person" data-person="arnon" aria-hidden="true"></div>
+        </div>
+      </li>
+      <li class="card">
+        <div class="card-face">
+          <h2>Lior</h2>
+          <p><a href="mailto:hello@lavan.studio"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 11 21.500 3 14.500 20.500 10.500 13.500ZM21.500 3 10.500 13.500"/></svg>hello@lavan.studio</a></p>
+          <p><a href="https://www.instagram.com/lavan__studio/" target="_blank" rel="noopener"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7V7.100"/></svg>@lavan__studio</a></p>
+          <p><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7V12L15.500 14"/></svg>Boston, <time data-clock="America/New_York"></time></p>
+          <div class="person" data-person="lior" aria-hidden="true"></div>
+        </div>
+      </li>
+    </ul>
   </div>
   <p class="legal">© 2026 Studio Lavan</p>
 </main>
+<script src="../js/lior-plane.js?v=05a11cff" defer></script>
+<script src="../js/people.js?v=d8a175d0" defer></script>
+<script src="../js/contact.js?v=1404ec11" defer></script>
 </body>
 </html>

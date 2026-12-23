@@ -34,6 +34,14 @@ BOXES = {
     "adir-capital": ("#6fd3c0", "#ff9a78", [("adir-capital/poster.jpg", 74, 34, 212, 119, 0, 0, "film", "")],
         GROUND + '<rect class="w" x="66" y="26" width="228" height="135"/><path d="M180 160V206M180 188 144 232M180 188 216 232"/>',
         '<path d="M66 26V161H294V26"/><rect class="ink" x="56" y="14" width="248" height="13" rx="6"/><path d="M168 161H192"/><g transform="translate(-6 0)"><rect class="a" x="262" y="190" width="72" height="42" rx="3"/><path class="w" d="M260 184 328 162 332 174 264 190Z"/><path class="ink" d="M274 179 286 175 291 182 279 186ZM298 171 310 167 315 175 303 179Z"/><path d="M272 206H324M272 218H306"/></g>'),
+    "petting": ("#f59a3c", "#ffe08a", [("petting/pug.jpg", 48, 22, 104, 185, 9, 0, "film", "")],
+        GROUND + '<rect class="w" x="39" y="12" width="122" height="205" rx="18"/>',
+        '<rect x="48" y="22" width="104" height="185" rx="9"/>'
+        # two hands' worth of food for one bowl, and the dog who had both
+        '<path class="a" d="M196 232 206 198H312L322 232Z"/><path class="ink" d="M206 198Q214 180 230 186 240 172 256 180 272 170 284 184 304 180 312 198Z"/>'
+        '<g transform="translate(259 217)"><ellipse class="ink" cx="0" cy="4" rx="6" ry="4.6"/><circle class="ink" cx="-7.500" cy="-2" r="2.4"/><circle class="ink" cx="-2.600" cy="-6" r="2.4"/><circle class="ink" cx="2.600" cy="-6" r="2.4"/><circle class="ink" cx="7.500" cy="-2" r="2.4"/></g>'
+        '<g transform="rotate(-24 222 92)"><rect class="w" x="200" y="62" width="44" height="60" rx="4"/><path class="a" d="M200 78H244V104H200Z"/></g><g transform="rotate(24 298 92)"><rect class="w" x="276" y="62" width="44" height="60" rx="4"/><path class="a" d="M276 78H320V104H276Z"/></g>'
+        '<path stroke-dasharray="2 9" d="M240 130 250 164M280 130 270 164"/>'),
     "peretz-schloss": ("#f7c4d4", "#ff9a78", [("peretz-schloss/box-houses.jpg", 94, 110, 172, 99, 0, 0, "film", "")],      # its film is cut so the name, misspelled in it, stays out
         GROUND + '<path class="w" d="M228 66V28H250V84Z"/><path class="w" d="M82 98H278V232H82Z"/><path class="w" d="M292 172H334V232H292Z"/><path class="a" d="M284 174 313 146 342 174Z"/>',
         '<rect x="94" y="110" width="172" height="99"/><path class="a" d="M58 98 180 16 302 98Z"/><circle class="w" cx="180" cy="64" r="13"/><path d="M180 51V77M167 64H193M303 232V196H323V232M82 220H278"/><path class="a" d="M42 206Q20 204 25 180 29 160 42 152 55 160 59 180 64 204 42 206Z"/><path d="M42 232V186"/>'),
@@ -51,13 +59,13 @@ WHYS = [
         '<path class="w" d="M212 34H300Q314 34 314 48V70Q314 84 300 84H296L304 98 280 84H212Q198 84 198 70V48Q198 34 212 34Z"/><text x="256" y="69">Hello?</text>'),
     ("1 idea, every size", "The Tel Aviv festival looks like itself on a billboard, a balcony screen and a phone.",
         [("video/tlv-balcony-screen.jpg", 20, 24, 320, 23, 0, 0, "", ""), ("img/tlv/key-art.jpg", 28, 82, 188, 106, 2, 0, "", ""), ("img/tlv/main-poster.jpg", 262, 98, 68, 118, 7, 0, "", "")],
-        '<path d="M6 232H354M12 8H348M30 8V20M75 8V20M120 8V20M165 8V20M210 8V20M255 8V20M300 8V20M330 8V20"/><path d="M62 192V232M182 192V232M62 232 182 196M182 232 62 196"/><rect class="w" x="21" y="75" width="202" height="120" rx="6"/><rect class="w" x="254" y="88" width="84" height="144" rx="14"/>',
-        '<rect x="20" y="24" width="320" height="23"/><rect x="28" y="82" width="188" height="106" rx="2"/><rect x="262" y="98" width="68" height="118" rx="7"/><path d="M288 224H304"/>'),
+        '<path d="M6 232H354M12 8H348"/><path class="hang" d="M30 8V20M75 8V20M120 8V20M165 8V20M210 8V20M255 8V20M300 8V20M330 8V20"/><path d="M62 192V232M182 192V232M62 232 182 196M182 232 62 196"/><rect class="w" x="21" y="75" width="202" height="120" rx="6"/><rect class="w" x="254" y="88" width="84" height="144" rx="14"/>',
+        '<rect class="hang" x="20" y="24" width="320" height="23"/><rect x="28" y="82" width="188" height="106" rx="2"/><rect x="262" y="98" width="68" height="118" rx="7"/><path d="M288 224H304"/>'),
     ("0 surprises", "We build what we design, so what you approve is what goes live.", [],
         '',
         '<g stroke-dasharray="7 7"><rect x="8" y="34" width="146" height="184" rx="10"/></g><path d="M9 58Q80 56 153 59M24 74 138 73 139 130 23 131ZM24 74 139 130M138 73 23 131M24 148Q60 146 104 149M25 162Q80 160 136 163M24 182Q50 180 76 182 78 192 76 200 50 202 25 200 22 190 24 182Z"/>'
         '<path d="M168 116H190M168 130H190"/>'
         '<rect class="w" x="206" y="34" width="146" height="184" rx="10"/><path class="ink" d="M206 58V44Q206 34 216 34H342Q352 34 352 44V58Z"/><g fill="#fff" stroke="none"><circle cx="219" cy="46" r="3.4"/><circle cx="230" cy="46" r="3.4"/><circle cx="241" cy="46" r="3.4"/></g>'
-        '<rect x="222" y="73" width="115" height="58"/><path class="ink" d="M223 130 252 98 272 118 294 88 336 130Z"/><circle class="ink" cx="244" cy="88" r="5"/><path stroke-width="6" d="M224 149H300"/><path d="M223 163H335"/><rect class="ink" x="222" y="181" width="54" height="20" rx="10"/>'
-        '<circle class="w tick" cx="338" cy="212" r="19"/><path class="tick" d="M329 212 336 220 348 204"/>'),
+        '<rect x="222" y="73" width="115" height="58"/><path class="ink hills" d="M223 130 252 98 272 118 294 88 336 130Z"/><circle class="ink sun" cx="244" cy="88" r="5"/><path class="ln1" pathLength="1" stroke-width="6" d="M224 149H300"/><path class="ln2" pathLength="1" d="M223 163H335"/><rect class="ink btn" x="222" y="181" width="54" height="20" rx="10"/>'
+        '<circle class="w" cx="338" cy="212" r="19"/><path class="tick" pathLength="1" d="M329 212 336 220 348 204"/>'),
 ]

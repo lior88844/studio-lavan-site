@@ -67,14 +67,26 @@ def video(root, rel, label):
     """A silent loop: muted, inline, with a poster frame of the same name. site.js plays it only while it is in view."""
     poster = rel.rsplit(".", 1)[0] + ".jpg"
     w, h = size(poster)
+    length = probe(rel)[0]
     return (f'<video src="{root}{rel}" poster="{root}{poster}" width="{w}" height="{h}" muted loop playsinline autoplay preload="metadata" '
-            f'aria-label="{esc(label)}"></video>')
+            f'aria-label="{esc(label)}"' + (f' data-len="{length}"' if length else "") + '></video>')
+
+
+@lru_cache(maxsize=None)
+def probe(rel):
+    """A film's length in seconds and whether it has sound; without ffprobe the player finds the length by itself."""
+    if not shutil.which("ffprobe"):
+        return None, True
+    out = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type", "-of", "json", str(SITE / rel)], capture_output=True, text=True).stdout)
+    return round(float(out["format"]["duration"]), 1), any(s["codec_type"] == "audio" for s in out["streams"])
 
 
 def film(root, rel, poster, label):
-    """A whole film, with sound: controls, nothing loads until it is played. site.js pauses it when you scroll past."""
+    """A whole film: nothing loads until it is played. js/player.js draws its buttons; site.js pauses it when you scroll past."""
     w, h = size(poster)
-    return (f'<video class="film" controls playsinline preload="none" poster="{root}{poster}" width="{w}" height="{h}" aria-label="{esc(label)}">'
+    length, sound = probe(rel)
+    data = (f' data-len="{length}"' if length else "") + ("" if sound else " data-silent")
+    return (f'<video class="film" controls playsinline preload="none" poster="{root}{poster}" width="{w}" height="{h}" aria-label="{esc(label)}"{data}>'
             f'<source src="{root}{rel}" type="video/mp4"></video>')
 
 
@@ -157,7 +169,7 @@ PROJECTS = [
             ("frame", "wide", "", "assets/img/tlv/website.jpg", "The festival website homepage with the key art and the programme menu.",
              "Website", "tlvjazzfest26.com", ["A mobile-first schedule site, where visitors star the shows they want to catch."]),
             ("palette", "wide", "", "", "", "Colour", "Dekel's brown is the ground, never black. Yellow is kept for dates: if it is yellow, it tells you when.",
-             ["Choose a colour and the page takes it. Its code is copied for you."]),
+             []),
             ("type", "wide", "", "", "", "Type", "Rubik, for Hebrew and Latin",
              ["Used across the website, social and signage. Also in the system: Blender, in Bold, Black and Light, for poster headlines. The logotype is Dekel Hevroni's hand lettering, not a font."]),
             ("img", "wide", "", "assets/img/tlv/process-balcony-storyboard.jpg", "The storyboard sent for approval: four long, thin frames of the balcony animation, each with its timing.",
@@ -245,7 +257,7 @@ PROJECTS = [
              "On stage", "The screen behind the band",
              ["In the halls, the lettering sat on the screen behind the musicians. Photo: Sagi."]),
             ("palette", "wide", "", "", "", "Colour", "Terracotta is the field. The brand has no black: every dark is a brown, and all text is set in it.",
-             ["Choose a colour and the page takes it. Its code is copied for you."]),
+             []),
             ("type", "wide", "", "", "", "Type", "Rubik, for Hebrew",
              ["Also in the system: Xenon Ruckus, a brush face, for Latin text and dates; Praxial Brush for the countdown numbers only; and Dekel Hevroni's hand lettering for the logo."]),
             ("row", "wide", "", [
@@ -323,7 +335,7 @@ PROJECTS = [
              ], "", "Print", "Things to wear and to pin up",
              ["A wheat-A mark for staff and regulars, printed in white, black and tan. And a flyer for the counter, with a page to order sufganiyot from."]),
             ("palette", "wide", "", "", "", "Colour", "Kraft covers about three quarters of everything. Black is for words and buttons; cream only appears on black.",
-             ["Choose a colour and the page takes it. Its code is copied for you."]),
+             []),
             ("type", "wide", "", "", "", "Type", "Cormorant Garamond and Jost",
              ["Cormorant Garamond Bold for display, the logo's own typeface. Jost in Light, Regular and Medium for text and labels."]),
             ("img", "mid", "right", "assets/img/asaro/cappuccino.jpg", "A cappuccino with latte art on kraft paper printed with the Asaro name.",
@@ -332,12 +344,11 @@ PROJECTS = [
             ("img", "mid", "", "assets/img/asaro/flour-bw.jpg", "A black-and-white photograph of a hand sprinkling flour over a bowl.",
              "Decision", "Choosing the photographs",
              ["We went through the café's photo library and kept the best twenty-four, then let the strongest of them set the pace of the page."]),
-            ("img", "wide", "", "assets/img/asaro/bakers.jpg", "Two bakers at work at a steel counter in the Asaro kitchen.",
-             "The café", "In the kitchen", ["The café's own photograph, used large."]),
-            ("img", "mid", "right", "assets/img/asaro/sufganiyot-rack.jpg", "Rows of filled and glazed doughnuts on a cooling rack.",
-             "The café", "Sufganiyot", ["The week before Hanukkah."]),
-            ("img", "wide", "", "assets/img/asaro/hero-flour.jpg", "A baker's hands dusting flour over rounds of dough on a wooden bench.",
-             "The café", "Flour on the bench", ["The café's own photograph."]),
+            ("row", "wide", "", [
+                ("assets/img/asaro/bakers.jpg", "In the kitchen", "Two bakers at work at a steel counter in the Asaro kitchen."),
+                ("assets/img/asaro/sufganiyot-rack.jpg", "Sufganiyot", "Rows of filled and glazed doughnuts on a cooling rack."),
+                ("assets/img/asaro/hero-flour.jpg", "Flour on the bench", "A baker's hands dusting flour over rounds of dough on a wooden bench."),
+             ], "", "The café", "The café", ["Their own photographs, used large. The sufganiyot are for the week before Hanukkah."]),
         ],
         "palette": [
             ("Kraft", "#C39769", "#111111", 56, "The one background, the colour of the café's paper."),
@@ -493,30 +504,32 @@ PROJECTS = [
     {
         "slug": "4m",
         "num": "08",
-        "name": "4M",
-        "short": "4M",
+        "name": "Mindwayz: AI Film",      # the client is Mindwayz; 4M is their client, named only inside
+        "short": "Mindwayz: AI Film",
         "category": "Capability Demonstration",
-        "services": "Motion design, Video editing",
-        "meta": ["Capability Demonstration", "Motion design, UI animation, video editing", "Live-fire range clearance"],
+        "services": "AI film, Motion design, UI animation, Video editing",
+        "meta": ["Capability Demonstration", "AI film, motion design, UI animation, video editing", "Land-mine clearance"],
         "film": "4m.mp4",
-        "description": "A capability demonstration for live-fire range clearance, showing how field robotics, thermal imaging, and mission software support a coordinated operation.",
+        "description": "A film about clearing land mines, showing how field robotics, thermal imaging, and mission software support a coordinated operation. Every shot was generated with AI, and almost all of the interface was made in After Effects.",
         "reel": [
             ("assets/img/4m/poster.jpg", "Field robotics", "A robotic vehicle sweeping a field with a row of detector arms."),
         ],
         "stream": [
-            ("film", "wide", "", "assets/img/4m/poster.jpg", "4M, the full film.",
-             "The film", "A capability demonstration for live-fire range clearance, showing how field robotics, thermal imaging, and mission software support a coordinated operation.", []),
+            ("film", "wide", "", "assets/img/4m/poster.jpg", "The capability demonstration, in full.",
+             "The film", "A film about clearing land mines, showing how field robotics, thermal imaging, and mission software support a coordinated operation.", []),
             ("img", "wide", "", "assets/img/4m/autonomo.jpg", "Mission software dividing a map into red, yellow and green sectors.",
              "Approach", "The interface as part of the story",
-             ["Use the interface as part of the narrative, making the technology readable while the operation remains active and grounded."]),
+             ["Use the interface as part of the narrative, making the technology readable while the operation remains active and grounded.", "The shots were generated with AI. Almost all of the interface was then made in After Effects."]),
             ("img", "mid", "right", "assets/img/4m/thermal-drone.jpg", "A drone over a field, with a thermal heat map laid over the ground.",
              "Frames", "Thermal imaging", []),
             ("img", "wide", "", "assets/img/4m/morocco.jpg", "An aerial view of a desert canyon, with the caption Morocco.",
              "Frames", "The scale of the problem", []),
         ],
         "credits": [
-            ("Motion design, UI animation and video editing", "Studio Lavan"),
-            ("Client", "4M"),
+            ("AI film, motion design, UI animation and video editing", "Studio Lavan"),
+            ("Client", "Mindwayz"),
+            ("Their client", "4M"),
+            ("Note", "All the footage in this film was generated with AI."),
         ],
     },
     {
@@ -526,8 +539,12 @@ PROJECTS = [
         "short": "Peretz Schloss",
         "category": "Motion Identity",
         "services": "Motion identity, Logo animation",
-        "meta": ["Motion Identity", "Motion identity, logo animation, art direction", "Opening identity for an architecture studio"],
+        "meta": ["Motion Identity", "Motion identity, logo animation, art direction", "An opening identity and an office teaser for an architecture studio"],
         "film": "peretz-schloss.mp4",
+        "films": [
+            ("assets/img/peretz-schloss/poster.jpg", "peretz-schloss.mp4", "Opening identity", "The logo, drawn line by line.", "The Peretz Schloss opening identity, the full animation."),
+            ("assets/img/office-lights/poster.jpg", "office-lights.mp4", "Office Lights", "A teaser for their new office.", "Office Lights, the full teaser."),
+        ],
         "description": "A minimalist opening identity for an architecture studio, designed to reflect its precise visual language and restrained approach to form.",
         "reel": [
             ("assets/img/peretz-schloss/poster.jpg", "Opening identity", "A white line drawing of an office building on black, under the studio's wordmark."),
@@ -535,35 +552,40 @@ PROJECTS = [
         "stream": [
             ("film", "narrow", "", "assets/img/peretz-schloss/poster.jpg", "The Peretz Schloss opening identity, the full animation.",
              "The film", "A minimalist opening identity for an architecture studio, designed to reflect its precise visual language and restrained approach to form.", []),
-            ("img", "narrow", "right", "assets/img/peretz-schloss/wordmark.jpg", "The square mark opening up, with the wordmark sliding between its lines.",
-             "Approach", "Architectural, calm and exact",
+            ("row", "wide", "", [
+                ("assets/img/peretz-schloss/wordmark.jpg", "The wordmark", "The square mark opening up, with the wordmark sliding between its lines."),
+                ("assets/img/peretz-schloss/mark.jpg", "The mark", "The studio's square mark, drawn in white lines on black."),
+                ("assets/img/peretz-schloss/houses.jpg", "Houses", "A white house shape turning on black, with the word Houses."),
+             ], "", "Approach", "Architectural, calm and exact",
              ["Use proportion, negative space, and measured timing to create an introduction that feels architectural, calm, and exact."]),
-            ("img", "narrow", "", "assets/img/peretz-schloss/mark.jpg", "The studio's square mark, drawn in white lines on black.",
-             "Frames", "The mark", []),
-            ("img", "narrow", "right", "assets/img/peretz-schloss/houses.jpg", "A white house shape turning on black, with the word Houses.",
-             "Frames", "Houses", []),
+            ("row", "wide", "", [
+                ("assets/img/office-lights/first-lights.jpg", "First lights", "A few squares of the light grid glowing in the empty office."),
+                ("assets/img/office-lights/spelling.jpg", "Spelling", "The light grid with a column of lit squares forming a letter."),
+                ("assets/img/office-lights/soon.jpg", "Soon", "The light grid with most of its squares lit to form letters."),
+             ], "", "Office Lights", "Office Lights", ["The wall is a grid, so we used it to write. Each light was made separately in After Effects, and together they spell “Coming soon”."]),
         ],
         "credits": [
             ("Motion identity, logo animation and art direction", "Studio Lavan"),
+            ("Office Lights, animation", "Studio Lavan"),
             ("Client", "Peretz Schloss"),
         ],
     },
     {
         "slug": "adir-capital",
         "num": "11",
-        "name": "Adir Capital",
-        "short": "Adir Capital",
+        "name": "Mindwayz: Film Edit",      # the client is Mindwayz; Adir Capital is their client, named only inside
+        "short": "Mindwayz: Film Edit",
         "category": "Capability Film",
         "services": "Video editing",
-        "meta": ["Capability Film", "Video editing", "For Adir Capital"],
+        "meta": ["Capability Film", "Video editing", "For Mindwayz"],
         "film": "adir-capital.mp4",
-        "description": "A capability film for Adir Capital, combining operational footage and interface imagery to present a connected defence-technology ecosystem.",
+        "description": "A capability film for Mindwayz, combining operational footage and interface imagery to present a connected defence-technology ecosystem.",
         "reel": [
             ("assets/img/adir-capital/poster.jpg", "The film", "A thermal-style view of a field camp and a vehicle, with interface rings."),
         ],
         "stream": [
-            ("film", "wide", "", "assets/img/adir-capital/poster.jpg", "Adir Capital, the full film.",
-             "The film", "A capability film for Adir Capital, combining operational footage and interface imagery to present a connected defence-technology ecosystem.", []),
+            ("film", "wide", "", "assets/img/adir-capital/poster.jpg", "The capability film, in full.",
+             "The film", "A capability film for Mindwayz, combining operational footage and interface imagery to present a connected defence-technology ecosystem.", []),
             ("img", "wide", "", "assets/img/adir-capital/forest.jpg", "A small structure in a field at the edge of a forest, birds rising behind it.",
              "Approach", "Cinematic, and still clear",
              ["Create a cinematic progression without losing technical clarity, allowing scale, systems, and field use to build one credible story."]),
@@ -574,7 +596,8 @@ PROJECTS = [
         ],
         "credits": [
             ("Video editing", "Studio Lavan"),
-            ("Client", "Adir Capital"),
+            ("Client", "Mindwayz"),
+            ("Their client", "Adir Capital"),
         ],
     },
     {
@@ -584,15 +607,20 @@ PROJECTS = [
         "short": "Motion Design",
         "category": "Motion Design",
         "services": "Motion design, Animation, Editing",
-        "meta": ["Motion Design", "Motion design, animation, editing, generative AI", "Four films: short pieces, concert posters, a teaser and an AI study"],
+        "meta": ["Motion Design", "Motion design, animation, editing, generative AI", "Three films: short pieces, concert posters and an AI study"],
         "film": "motion-graphics.mp4",
-        "description": "Our motion work in one place: five short pieces, concert posters set in motion, a teaser for an architecture studio's new offices, and an AI study of a European summer.",
+        "films": [
+            ("assets/img/motion-graphics/poster.jpg", "motion-graphics.mp4", "Five short pieces", "Cereal, a bagel, a shape, a promo and a watch.", "Motion Graphics, five short pieces in one film."),
+            ("assets/img/posters-in-motion/poster.jpg", "posters-in-motion.mp4", "Posters in Motion", "Concert posters, set in motion.", "Posters in Motion, the full film."),
+            ("assets/img/european-vacation/poster.jpg", "european-vacation.mp4", "European Vacation", "An AI study of a playful summer.", "European Vacation, the full film."),
+        ],
+        "description": "Our motion work in one place: five short pieces, concert posters set in motion, and an AI study of a European summer.",
         "reel": [
             ("assets/img/motion-graphics/poster.jpg", "Five short pieces", "A hand-drawn milk carton pouring into an overflowing bowl of cereal."),
         ],
         "stream": [
             ("film", "narrow", "", "assets/img/motion-graphics/poster.jpg", "Motion Graphics, five short pieces in one film.",
-             "The film", "Five short motion pieces in one film.", ["Five short pieces in one film: Cereal & Milk, a bagel, Shape / Circle, a promo and a classic Casio watch. Below it, three more films."]),
+             "The film", "Five short motion pieces in one film.", ["Five short pieces in one film: Cereal & Milk, a bagel, Shape / Circle, a promo and a classic Casio watch. Below it, two more films."]),
             ("row", "wide", "", [
                 ("assets/img/motion-graphics/cereal.jpg", "Cereal & Milk", "Milk overflowing a bowl of cereal and running off the edge of a pink table."),
                 ("assets/img/motion-graphics/beagle.jpg", "Bagel", "A beagle curled up like a bagel, with a leaf of lettuce on top, on pink."),
@@ -601,32 +629,84 @@ PROJECTS = [
                 ("assets/img/motion-graphics/casio.jpg", "Casio", "A silver Casio digital watch under the Casio logo, on pale grey."),
              ], "", "Short pieces", "What makes the perfect bagel? A beagle.",
              ["Start with something ordinary, then bend physics and timing until it becomes strange and satisfying."]),
-            ("film", "narrow", "", "assets/img/posters-in-motion/poster.jpg", "Posters in Motion, the full film.",
-             "Posters in Motion", "Posters in Motion", ["Concert posters for musicians and live performances, designed and then set in motion. Every artist gets a rhythm of their own."], "posters-in-motion.mp4"),
             ("row", "wide", "", [
                 ("assets/img/posters-in-motion/roni-eytan.jpg", "Roni Eytan", "A black poster reading Roni Eytan, June Tour, with a list of tour dates in teal."),
                 ("assets/img/posters-in-motion/alon-near-trio.jpg", "Alon Near Trio", "A black poster with a bass player in shadow and Alon Near Trio in yellow letters."),
                 ("assets/img/posters-in-motion/alon-near-quartet.jpg", "Alon Near’s Quartet", "A grey poster for Alon Near's Quartet: the line-up in script and a double bass player below."),
-             ], "", "Frames", "", []),
-            ("film", "narrow", "", "assets/img/office-lights/poster.jpg", "Office Lights, the full teaser.",
-             "Office Lights", "Office Lights", ["A teaser ahead of the reveal of an architecture studio’s new offices. The lights come on one by one, so the space is hinted at and never fully shown."], "office-lights.mp4"),
-            ("row", "wide", "", [
-                ("assets/img/office-lights/first-lights.jpg", "First lights", "A few squares of the light grid glowing in the empty office."),
-                ("assets/img/office-lights/spelling.jpg", "Spelling", "The light grid with a column of lit squares forming a letter."),
-                ("assets/img/office-lights/soon.jpg", "Soon", "The light grid with most of its squares lit to form letters."),
-             ], "", "Frames", "", []),
-            ("film", "narrow", "", "assets/img/european-vacation/poster.jpg", "European Vacation, the full film.",
-             "European Vacation", "European Vacation", ["An independent AI study of a playful European summer. The world was designed first; the characters were then generated to match its colour, light and perspective."], "european-vacation.mp4"),
+             ], "", "Posters in Motion", "Posters in Motion", ["Concert posters for musicians and live performances, designed and then set in motion. Every artist gets a rhythm of their own."]),
             ("row", "wide", "", [
                 ("assets/img/european-vacation/street.jpg", "The street", "An illustrated street of pink and yellow houses leading down to the sea."),
                 ("assets/img/european-vacation/airplane.jpg", "Getting there", "An illustrated plane flying between clouds on a turquoise sky."),
-             ], "", "Frames", "", []),
+             ], "", "European Vacation", "European Vacation", ["An independent AI study of a playful European summer. The world was designed first; the characters were then generated to match its colour, light and perspective."]),
         ],
         "credits": [
             ("Motion design, animation, editing and art direction", "Studio Lavan"),
             ("Posters in Motion, for", "Ayrie, Roni Eytan, Alon Near"),
-            ("Office Lights, for", "An architecture studio"),
             ("Note", "European Vacation is an independent study. The Casio piece is not affiliated with or commissioned by Casio."),
+        ],
+    },
+    {
+        "slug": "petting",
+        "num": "12",
+        "name": "Petting",
+        "short": "Petting",
+        "category": "AI Films",
+        "services": "Script, Characters, AI film, Editing",
+        "meta": ["AI Films", "Script, characters, storyboard, AI film, editing", "Client: Petting"],
+        "film": "petting-who-took-him-out.mp4",
+        "films": [
+            ("assets/img/petting/poster-who.jpg", "petting-who-took-him-out.mp4", "Who Took Him Out?", "Two people, one dog, and nobody is sure.", "Who Took Him Out?, the full film, in Hebrew."),
+            ("assets/img/petting/poster.jpg", "petting-interrogation.mp4", "The Interrogation", "A pug was fed twice. Two detectives ask by whom.", "The Interrogation, the full film, in Hebrew."),
+            ("assets/img/petting/he-knows.jpg", "petting-he-already-knows.mp4", "He Already Knows", "The dog knows. “Soon, you will too.”", "He Already Knows, the full film, in Hebrew."),
+        ],
+        "loop": "petting.mp4",      # the police room only, without the captions
+        "description": "A series of three short films for the launch of Petting, a new app for looking after your animals together. They wanted to open with fun teasers, each hinting at something the app solves.",
+        "reel": [
+            ("assets/img/petting/poster.jpg", "The Interrogation", "A German Shepherd and a beagle dressed as detectives, across the table from a pug."),
+        ],
+        "stream": [
+            ("film", "narrow", "", "assets/img/petting/poster-who.jpg", "Who Took Him Out?, the full film, in Hebrew.",
+             "The films", "Three teasers", []),
+            ("row", "wide", "", [
+                ("assets/img/petting/cast-man-1.jpg", "Him, option one", "A character sheet: a man in an olive shirt with a black shoulder bag, from the front, the back and close up."),
+                ("assets/img/petting/cast-man-2.jpg", "Him, the one we chose", "A character sheet of a second man in the same olive shirt."),
+                ("assets/img/petting/cast-man-3.jpg", "Him, option three", "A character sheet of a third man in the same olive shirt."),
+                ("assets/img/petting/cast-woman-1.jpg", "Her, option one", "Two portraits of a woman with dark curly hair in a navy sweatshirt."),
+                ("assets/img/petting/cast-woman-2.jpg", "Her, the one we chose", "A character sheet: a woman in a navy sweatshirt and jeans with a small red bag, from three sides and close up."),
+                ("assets/img/petting/cast-dog.jpg", "The dog", "A character sheet of a golden retriever, standing, sitting and close up."),
+             ], "", "Casting", "Casting", ["<b>Who Took Him Out?</b> Every character got a sheet first: front, back and close up, so they stay the same person in every shot."]),
+            ("row", "wide", "", [
+                ("assets/img/petting/board-1.jpg", "The rush", "A busy kitchen: she ties her shoe, he looks for his keys, the dog waits behind them."),
+                ("assets/img/petting/board-2.jpg", "The question", "She turns to him across the kitchen counter."),
+                ("assets/img/petting/board-3.jpg", "The realization", "He looks back at her, not so sure."),
+                ("assets/img/petting/board-4.jpg", "The dog", "The golden retriever sitting in front of the closed front door."),
+             ], "", "Storyboard", "Storyboard", ["Four frames, made before anything moved."]),
+            ("row", "wide", "", [
+                ("assets/img/petting/kitchen-1.jpg", "First try", "The first version of the opening frame, in a tidy hallway."),
+                ("assets/img/petting/kitchen-2.jpg", "A messier kitchen", "The same moment in a full kitchen, with breakfast, papers and shopping on the counter."),
+                ("assets/img/petting/kitchen-3.jpg", "And no bag for him", "The same kitchen, now without the man's shoulder bag."),
+             ], "", "Decision", "The same frame, three times", ["We made the kitchen messier, and took away the man's bag."]),
+            ("video", "mid", "", "assets/video/petting/still-to-film.mp4", "On the left the storyboard frame, on the right the same frame as a moving shot.",
+             "From still to film", "From still to film", ["The storyboard frame on the left, the finished shot on the right."]),
+            ("row", "wide", "", [
+                ("assets/img/petting/room.jpg", "The room", "A dark police room: a pug alone on one side of the table, two dog detectives on the other."),
+                ("assets/img/petting/evidence.jpg", "The evidence", "A paw in a shirt sleeve on two photographs: a woman feeding the pug, and a man feeding the same pug."),
+                ("assets/img/petting/pug.jpg", "The suspect", "The pug close up under the lamp, looking down."),
+             ], "", "Film two", "The Interrogation", ["“Who fed you this morning?”", "“Both of them are sure it was them.”", "“You ate twice, right?”"]),
+            ("row", "wide", "", [
+                ("assets/img/petting/cast-knows-a.jpg", "Option one", "A sandy dog with two upright ears, looking into the camera."),
+                ("assets/img/petting/cast-knows-b.jpg", "The one we chose", "A dog with a dark muzzle, one ear up and one folded, looking into the camera."),
+                ("assets/img/petting/cast-knows-c.jpg", "Option three", "A pale dog with two folded ears, looking into the camera."),
+             ], "", "Film three", "He Already Knows", ["One dog, one look, almost no movement. So the face had to be right."]),
+        ],
+        "palette": [],
+        "fonts_css": "",
+        "faces": [],
+        "credits": [
+            ("Script, characters, storyboard, AI film and editing", "Studio Lavan"),
+            ("Client", "Petting"),
+            ("Music in Who Took Him Out?", 'Sneaky Snitch by Kevin MacLeod (<a class="u" href="https://incompetech.com" rel="noopener">incompetech.com</a>), <a class="u" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>'),
+            ("Note", "The people and animals in these films were made with AI."),
         ],
     },
 ]
@@ -634,6 +714,9 @@ PROJECTS = [
 # What the two of them say on each project page. "open": Arnon's line, then Lior's, under the first picture.
 # The numbers are chapters (positions in "stream"): who speaks there, and the line. Keep them short, as you would say them.
 TALK = {
+    "petting": {"open": ("Who fed the dog?", "Everyone. That's the problem."),
+        1: ("A", "Three men tried out. The dog got it right away."), 3: ("L", "Too tidy. Nobody lives like that."),
+        5: ("A", "He ate twice. He'd do it again."), 6: ("L", "One ear up, one ear down. Hired.")},
     "tel-aviv-jazz": {"open": ("Dekel drew one poster.", "Our part was everything after it."),
         2: ("L", "We didn't crop it. We rebuilt it for every format."), 4: ("A", "Fourteen times wider than it is tall."),
         9: ("L", "Five backdrops. Pick one."), 11: ("A", "Six stages, so a lot of arrows.")},
@@ -641,38 +724,65 @@ TALK = {
         3: ("L", "Screens, flags, a website, signs. One family."), 4: ("A", "That's our screen, behind the band."),
         7: ("L", "Three days, three colours."), 9: ("A", "You met it on the road first.")},
     "asaro": {"open": ("They already had the photos and the words.", "So we gave them a calm page."),
-        3: ("L", "One to wear, one to pin up."), 6: ("A", "The background is the colour of their paper."), 9: ("A", "I'm only here for the sufganiyot.")},
+        3: ("L", "One to wear, one to pin up."), 6: ("A", "The background is the colour of their paper."), 8: ("A", "I'm only here for the sufganiyot.")},
     "gig-posters": {"open": ("One night.", "One poster."),
         3: ("L", "Four tries before the final."), 4: ("A", "Same bird, four colours."), 7: ("L", "A whole tour on one poster."), 10: ("A", "And a tall one for your phone.")},
     "musician-websites": {"open": ("Three players.", "Three voices."),
         1: ("A", "A saxophonist, so there's a saxophone in the logo."), 2: ("L", "This one is thin, black and white."), 3: ("A", "And this one is warm.")},
-    "4m": {"open": ("Robotics, thermal imaging, software.", "One film to explain it."), 1: ("A", "The interface tells part of the story.")},
-    "peretz-schloss": {"open": ("An opening for an architecture studio.", "Calm, exact, nothing extra."), 1: ("L", "The empty space counts too.")},
+    "4m": {"open": ("Robotics, thermal imaging, software.", "One film to explain it."), 1: ("A", "The field is AI. Most of the screens are After Effects.")},
+    "peretz-schloss": {"open": ("An opening for an architecture studio.", "Calm, exact, nothing extra."), 1: ("L", "The empty space counts too."),
+        2: ("A", "Every light in that wall, I switched on myself.")},
     "adir-capital": {"open": ("Field footage and interfaces.", "One connected story."), 1: ("L", "Cinematic, and you can still follow it.")},
     "motion-design": {"open": ("Things that hold still make me nervous.", "So we made them move."),
-        2: ("L", "First we design the poster. Then we make it move."), 4: ("A", "We couldn't show the offices yet. So we showed the lights."),
-        6: ("L", "We designed the world first. Then the people moved in.")},
+        2: ("L", "First we design the poster. Then we make it move."), 3: ("L", "We designed the world first. Then the people moved in.")},
 }
 
 # the About page: their own story, in Lior's words
+# The About page: the opening, a box for each of the two, what they do together, and the name as a closing line. The boxes say what each one does, never which projects: those are shared.
 ABOUT = [
-    "We’re Lior and Arnon. We met at university, studying psychology, and ended up designing.",
-    "It’s less of a jump than it sounds. Both start with the same question: what makes people look, feel and choose?",
-    "Arnon makes things move: motion design and AI visuals. Lior makes things easy to use: websites and UX/UI.",
-    "Together we work with companies, organizations and events, from jazz festivals to musicians.",
-    "Lavan, <span class=\"he\" lang=\"he\">לבן</span>, is Hebrew for white. Every project starts on a white page.",
+    "We’re Lior and Arnon. We met studying psychology, and one question led us to design.",
+    "What makes people look, feel and choose? We started out studying the answers. Now we draw them.",
 ]
+ABOUT_TWO = [      # who, their line, one more
+    ("arnon", "Makes things move.", "Motion design and AI visuals. From the first storyboard frame to the final cut."),
+    ("lior", "Makes things easy to use.", "Websites and UX/UI. From the first sketch to a site that’s live, in English and in Hebrew."),
+]
+ABOUT_TOGETHER = "Together we work with companies, organizations and events, from jazz festivals and bakeries to robots and apps."
+ABOUT_CITIES = "Two desks, two time zones, one studio."
+ABOUT_HOW = [      # how we work: title, line, drawing (200 x 130, black line)
+    ("We talk.", "You tell the two of us what it’s for. Nobody in between.",
+     '<path d="M22 14Q60 8 104 14 116 16 115 34 116 56 104 60 78 64 54 61L34 78 38 60Q18 60 15 40 14 18 22 14Z"/><path d="M36 30H94M36 44H74"/><path class="ink" d="M100 74Q140 68 176 74 188 78 187 92 188 108 176 111L170 111 176 126 154 112Q126 114 100 111 90 108 90 92 90 78 100 74Z"/>'),
+    ("We sketch.", "A layout or a storyboard, before anything gets built or moves.",
+     '<path d="M40 12 138 9 141 120 42 122Z"/><path d="M56 28 92 27 92 54 57 55ZM104 30H126M104 42H122M57 72Q74 62 90 74T126 72M57 92Q80 84 100 94"/><g class="face"><path d="M116 96 166 34 182 47 132 109 112 114Z"/><path d="M158 44 174 57M116 96 132 109"/></g>'),
+    ("We make it.", "Designed, animated and built by the two of us. What you approve is what goes live.",
+     '<path d="M24 14 174 12 176 116 25 118ZM24 34H175"/><g class="ink"><circle cx="37" cy="24" r="2.500"/><circle cx="48" cy="24" r="2.500"/><circle cx="59" cy="24" r="2.500"/><path d="M84 54 122 75 85 97Z"/></g><path d="M44 106H156"/><circle class="face" cx="96" cy="106" r="5"/>'),
+    ("We fit it everywhere.", "A billboard, a balcony screen, a phone. One idea in every size.",
+     '<path d="M12 14 112 12 113 68 13 70ZM36 70V122M90 69V122"/><path d="M124 50 166 49 167 78 125 79ZM136 88H156M146 79V88"/><rect x="172" y="88" width="20" height="36" rx="4"/><g class="ink"><circle cx="62" cy="41" r="15"/><circle cx="146" cy="64" r="7"/><circle cx="182" cy="105" r="4"/></g>'),
+]
+ABOUT_NAME = ("Lavan, <span class=\"he\" lang=\"he\">לבן</span>, is Hebrew for white.", "Every project starts on a white page.")
 WHAT_TEXT = "We make websites, interfaces, AI visuals and motion for festivals, venues, cafés and musicians, and we build what we design. One idea, carried to every size it has to live at: a billboard, a balcony screen, a phone."      # the homepage, under What we do
-CONTACT_TEXT = "We stay small on purpose. The people who draw the work are the people you talk to."
+CONTACT_TEXT = "You talk directly to the people who make your work. Nobody in between."
+# The Contact page: the letter's choices, what happens after it, and where to find the two of them.
+# The letter is emailed to us by web3forms.com, as this site has no server. Get the free access key there with the studio's address and paste it here;
+# it is made to be public. While it is empty the letter opens in the visitor's own email instead.
+LETTER_KEY = "635ecffc-7d7b-4e50-ac73-4cc4a0cac326"
+LETTER_WHAT = ["a website", "a film", "AI visuals", "motion design", "an app or interface", "something, we’re not sure what yet"]
+NEXT = [
+    ("You write.", "A few lines are enough."),
+    ("We both read it.", "One of us replies within 2 days."),
+    ("We talk.", "You meet the two people who will do the work."),
+]
+CITIES = [("arnon", "Tel Aviv", "Asia/Jerusalem"), ("lior", "Boston", "America/New_York")]
+INSTAGRAM = "lavan__studio"
 MAKE = ["Web design & development", "AI visual creative", "UX & UI", "Motion design & video editing"]
 
 
 # The homepage: the people on a white page, then the work.
-HOME_WHITE = "Every project starts on a white page."
+HOME_START, HOME_SAYS = "We design", "We design websites, interfaces and films."      # what is seen, and the whole of it for screen readers
 # the end of that sentence follows the film (js/hero.js says which moment it is in): scenes first, then what Arnon becomes
 HOME_ENDS = {
-    "start": "on a white page.", "responsive": "on a white page.", "timeline": "with a good cut.", "wireframe": "with a sketch.", "construction": "with UX/UI.",
-    "dog": "with a dog.", "bird": "with a bird.", "rocket": "with a rocket.", "cursor": "with a click.", "ball": "with a bounce.", "me": "with Arnon.",
+    "start": "websites.", "responsive": "screens.", "timeline": "films.", "wireframe": "interfaces.", "construction": "websites.",
+    "dog": "dogs.", "bird": "birds.", "rocket": "rockets.", "cursor": "clicks.", "ball": "bounces.", "me": "Arnon.",
 }
 # what a visitor can turn him into: the same little icons as on Lior's phone in the film
 BECOME = [
@@ -682,9 +792,9 @@ BECOME = [
     ("cursor", '<path class="ink" d="M8,-13 L8,9 L2,4 L-2,12 L-6,10 L-2,2 L-9,2 Z"/>'),
     ("ball", '<circle cx="0" cy="0" r="12"/><path d="M-12,0 L12,0 M-7,-9 Q0,0 -7,9 M7,-9 Q0,0 7,9"/>'),
 ]
-HOME_INTRO = "We’re Lior and Arnon. We design and build websites, AI visuals and motion."
+HOME_INTRO = "We’re Lior and Arnon. We build what we design: websites, AI visuals and motion."
 # The work, in order. Each project's first picture stands in the middle under its name; its others stand small at its sides.
-HOME_ORDER = ["tel-aviv-jazz", "peretz-schloss", "adir-capital", "raanana-jazz",
+HOME_ORDER = ["tel-aviv-jazz", "peretz-schloss", "petting", "adir-capital", "raanana-jazz",
               "motion-design", "asaro", "gig-posters", "4m", "musician-websites"]
 
 # The homepage's drawn boxes, one per project, are in _build/boxes.py.
@@ -722,9 +832,9 @@ CLIENTS = [
     ("asaro.svg", "Asaro Bakery & Café", "asaro"),
     ("plasan.png", "Plasan", ""),
     ("raanana-jazz.png", "Raanana Jazz Festival", "raanana-jazz"),
-    ("mindwayz.svg", "Mindwayz", ""),
+    ("mindwayz.svg", "Mindwayz", "adir-capital"),
     ("muza.png", "Muza", ""),
-    ("petting.png", "Petting", ""),
+    ("petting.png", "Petting", "petting"),
     ("a-la-rampa.png", "A la Rampa", ""),
     ("peretz-schloss.png", "Peretz Schloss", "peretz-schloss"),
     ("raanana-music-center.png", "Raanana Pais Music Center", "raanana-jazz"),
@@ -802,7 +912,9 @@ def now_line(n):
             f'<span class="now-what">Lior is listening to</span><span class="now-track"></span></a>')
 
 
-def chrome(root, current):
+def chrome(root, current, back=""):
+    """The top bar. back: on a project page, where the hand-drawn Back beside Menu leads."""
+    back = back and (f'<a class="p-back" href="{back}" aria-label="Back to home"><svg viewBox="0 0 27 24" aria-hidden="true"><path d="M25 12.5Q14 11 3 12.5M11 4.5Q7.500 9.500 2.500 12.500 7.500 14.500 11.500 20"/></svg>Back</a>\n  ')
     about = f'<a class="m-nojs" href="{root}about/"{' aria-current="page"' if current == "about" else ""}>About</a>'      # only where the menu can't open
     contact = f'<a class="m-nojs" href="{root}contact/"{' aria-current="page"' if current == "contact" else ""}>Contact</a>'
     # the two of them, and what time it is where each one is
@@ -814,14 +926,17 @@ def chrome(root, current):
   {clocks}
   {about}
   {contact}
-  <button class="m-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 27 24" aria-hidden="true"><path d="M2 7Q8 5 13 7T24 6M2 16Q8 18 13 16T24 17"/><path d="M2 5.5Q7 9.5 13 6.5T25 8M2 17.5Q8 13 14 16.5T24 15"/><path d="M2.5 8Q9 3 14 7.5T24 5M2 15Q7 19.5 12 17T25 18"/></svg>Menu</button>
+  {back}<button class="m-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 27 24" aria-hidden="true"><path d="M2 7Q8 5 13 7T24 6M2 16Q8 18 13 16T24 17"/><path d="M2 5.5Q7 9.5 13 6.5T25 8M2 17.5Q8 13 14 16.5T24 15"/><path d="M2.5 8Q9 3 14 7.5T24 5M2 15Q7 19.5 12 17T25 18"/></svg>Menu</button>
 </nav>
 {pull_menu(root, current, clocks)}"""
 
 
+MAIL_LINE = '<svg viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10.0 54 7.8 115 12.4 177 7.0 223 8.1 273 6.5 313 8.3 356 9.3 402 12.9 455 9.1 525 7.2 576 8.3 639 13.5 678 6.9 745 10.9 814 9.1 881 11.2 943 8.8 997 11.1"/><path d="M2 7.4 71 11.9 142 7.1 193 11.4 240 11.5 282 13.2 354 12.5 394 10.0 463 7.8 513 7.5 560 10.2 627 10.1 693 6.9 749 12.9 822 10.1 882 11.4 947 8.0 997 8.5"/><path d="M2 8.6 40 6.5 96 11.9 155 8.9 207 7.6 262 9.5 302 8.1 367 9.4 421 9.6 483 9.4 540 10.6 604 8.5 653 7.1 716 7.0 761 7.2 809 10.2 848 9.0 898 12.2 946 10.0 997 11.2"/></svg>'
+
+
 def mail():
-    """The studio's address, large."""
-    return f'<a class="mail" href="mailto:{EMAIL}" data-umami-event="Contact email">{EMAIL}</a>'
+    """The studio's address, large, on a line drawn three times so it wobbles like the people do."""
+    return f'<a class="mail" href="mailto:{EMAIL}" data-umami-event="Contact email">{EMAIL}{MAIL_LINE}</a>'
 
 
 def box_art(s, root, film=""):
@@ -839,6 +954,21 @@ def drawing(pics, back, front, root, film=""):
         shots += (f'<span class="k-pic{" is-loose" if turn else ""}" style="{place}"><img src="{root}{src}" width="{sw}" height="{sh}" alt="" loading="lazy" decoding="async">'
                   f'{film if plays else ""}</span>')
     return f'<span class="k-art" aria-hidden="true"><svg viewBox="0 0 360 240">{back}</svg>{shots}<svg viewBox="0 0 360 240">{front}</svg></span>'
+
+
+def clear_one(title):
+    """The handwriting's own 1 is a bare stroke and reads as an I: a title that starts with 1 gets one drawn with a flag and a foot."""
+    if not title.startswith("1 "):
+        return title
+    return ('<span class="sr-only">1</span><svg class="one" viewBox="0 0 44 72" aria-hidden="true"><path d="M8 19Q17 14 23.500 4.500 22.500 34 23 66M7 67Q22 65 38 66.500"/></svg>' + title[1:])
+
+
+# What clients wrote to us, translated from the Hebrew. Real messages, lightly edited: keep the meaning.
+KIND = [
+    ("Amazing work. The commitment and availability are not something we take for granted.", "Bar Grinberg", "Co-Founder & CEO, Mindwayz"),
+    ("I finished the presentation successfully. The film came out amazing on a 4 by 8 metre screen! You got loud applause from the crowd!!", "Yaron Roded", "VP, Armored Vehicle Programs, Plasan"),
+    ("It went great! Thank you so much for the help and the quick response.", "Or Ben Shabat", "Founder & CEO, Digital Combat Academy"),
+]
 
 
 def home():
@@ -869,7 +999,8 @@ def home():
         works += (f'\n      <li class="rise" id="{s}"><a class="k-item" href="work/{s}/" style="--c:{c};--c2:{c2}">'
                   f'{box_art(s, "", loop(p.get("loop") or p.get("film")))}'
                   f'<strong class="k-name">{esc(p["short"])}</strong><span class="k-cap">{esc(p["services"])}</span></a></li>')
-    whys = "".join(f'\n      <li class="rise">{drawing(pics, back, front, "")}<strong>{esc(title)}</strong><span>{esc(line)}</span></li>' for title, line, pics, back, front in WHYS)
+    kind = "".join(f'\n      <li class="rise"><figure><blockquote>{line}<svg class="k-tail" viewBox="0 0 34 32" aria-hidden="true"><path d="M5,1.5 L8,29 L29,1.5"/></svg></blockquote><figcaption><strong>{who}</strong><span>{esc(role)}</span></figcaption></figure></li>' for line, who, role in KIND)
+    whys = "".join(f'\n      <li class="rise">{drawing(pics, back, front, "")}<strong>{clear_one(esc(title))}</strong><span>{esc(line)}</span></li>' for title, line, pics, back, front in WHYS)
     become = "".join(f'<button type="button" data-become="{n}" aria-label="{n}" title="{n}"><svg viewBox="-20 -20 40 40" aria-hidden="true">{art}</svg></button>' for n, art in BECOME)
     face = lambda who, w, h: f'<img class="face-{who}" src="assets/img/clock/{who}.svg" width="{w}" height="{h}" alt="">'
     body = f"""{wordmark(root)}{chrome(root, "home")}
@@ -881,7 +1012,7 @@ def home():
     </div>
     <script src="{asset('js/hero.js')}" defer></script>
     <div class="people-text">
-      <h1 data-ends='{json.dumps(HOME_ENDS)}'><span class="sr-only">{HOME_WHITE}</span><span aria-hidden="true"><span class="h-start">Every project starts</span> <span class="h-end">{HOME_ENDS['start']}</span></span></h1>
+      <h1 data-ends='{json.dumps(HOME_ENDS)}'><span class="sr-only">{HOME_SAYS}</span><span aria-hidden="true"><span class="h-start">{HOME_START}</span> <span class="h-end">{HOME_ENDS['start']}</span></span></h1>
       <p>{HOME_INTRO}</p>
       <a class="big-button" href="#work-title" data-umami-event="See the work">See the work</a>
     </div>
@@ -892,14 +1023,19 @@ def home():
     <ol class="dos">{services}
     </ol>
   </section>
+  <section class="part" id="work" aria-labelledby="work-title">
+    <h2 class="part-title rise" id="work-title">Selected work</h2>
+    <ul class="works">{works}
+    </ul>
+  </section>
   <section class="with" aria-labelledby="with-title">
     <h2 class="part-title rise" id="with-title">Who we worked with</h2>
     <div class="wall rise"><ul style="--high:{WALL_HIGH};--phigh:{WALL_HIGH_PHONE}">{clients}
     </ul>{ROOM}</div>
   </section>
-  <section class="part" id="work" aria-labelledby="work-title">
-    <h2 class="part-title rise" id="work-title">Selected work</h2>
-    <ul class="works">{works}
+  <section class="part" aria-labelledby="kind-title">
+    <h2 class="part-title rise" id="kind-title">What clients say</h2>
+    <ul class="kind">{kind}
     </ul>
   </section>
   <section class="part" aria-labelledby="why-title">
@@ -927,22 +1063,30 @@ def home():
 
 def about():
     root = "../"
-    copy = "".join(f'<p style="--n:{k}">{t}</p>' for k, t in enumerate(ABOUT))
+    two = "".join(f'<li class="a-one"><div class="person" data-person="{who}" aria-hidden="true"></div><div><h2>{who.title()}</h2><p class="a-line">{line}</p><p>{more}</p></div></li>' for who, line, more in ABOUT_TWO)
+    spots = [f'<div class="a-city"><h2>{city}</h2><time data-clock="{zone}"></time><p>{who.title()}</p></div>' for who, city, zone in CITIES]
+    flight = ('<svg class="a-flight" viewBox="0 0 300 120" aria-hidden="true"><path class="dash" d="M8 96Q90 10 160 52T292 40"/>'
+              '<g class="fly"><path d="M-22 -4 20 -14 4 14 -4 2ZM20 -14 -4 2 -4 11 1 7"/></g></svg>')
+    how = "".join(f'<li><svg viewBox="0 0 200 130" aria-hidden="true">{art}</svg><strong>{title}</strong><span>{line}</span></li>' for title, line, art in ABOUT_HOW)
     make = "".join(f"<li>{esc(m)}</li>" for m in MAKE)
     privacy = ('<p class="mute privacy">This site counts visits without cookies and stores nothing that identifies you.</p>'
                if UMAMI_ID else "")
     body = f"""{wordmark(root, small=True)}{chrome(root, "about")}
 <main id="main" class="about-page">
-  <h1 class="sr-only">About Studio Lavan</h1>
-  <div data-scene="desk"></div>
-  <script src="{root}{asset('js/desk.js')}" defer></script>
-  <div class="about-copy">{copy}</div>{now_line(len(ABOUT))}
-  <div class="about-cols" style="--n:{len(ABOUT)}">
-    <h2>What we make</h2>
-    <ul>{make}</ul>
-    <p><a class="u" href="{root}contact/">Contact</a></p>
-    {privacy}
+  <div class="a-open">
+    <div data-scene="desk"></div>
+    <h1>{ABOUT[0].replace(". ", ".<br>", 1)}</h1>
+    <p>{ABOUT[1]}</p>
   </div>
+  <script src="{root}{asset('js/desk.js')}" defer></script>
+  <script src="{root}{asset('js/people.js')}" defer></script>
+  <ul class="a-two">{two}</ul>
+  <div class="a-together"><p>{ABOUT_TOGETHER}</p><ul>{make}</ul></div>
+  <div class="a-cities">{spots[0]}{flight}{spots[1]}<p class="a-line">{ABOUT_CITIES}</p></div>
+  <h2 class="c-title">How we work</h2>
+  <ol class="a-how">{how}</ol>
+  <div class="a-name"><p>{ABOUT_NAME[0]}</p><p>{ABOUT_NAME[1]}</p><a class="big-button" href="{root}contact/">Say hi</a></div>
+  {now_line(0)}{privacy}
   <p class="legal">© {YEAR} Studio Lavan</p>
 </main>
 </body>
@@ -955,17 +1099,56 @@ def about():
 
 def contact():
     root = "../"
+    what = '<option value="">pick one</option>' + "".join(f"<option>{esc(w)}</option>" for w in LETTER_WHAT)
+    steps = "".join(f'<li><span class="c-num">{clear_one(f"{k} ").strip()}</span><strong>{a}</strong> {b}</li>' for k, (a, b) in enumerate(NEXT, 1))
+    # their business cards, live: the side with the two of them, waving
+    icon = lambda d: f'<svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
+    cards = "".join(f'''
+      <li class="card">
+        <div class="card-face">
+          <h2>{who.title()}</h2>
+          <p><a href="mailto:{EMAIL}">{icon('<path d="M2.500 11 21.500 3 14.500 20.500 10.500 13.500ZM21.500 3 10.500 13.500"/>')}{EMAIL}</a></p>
+          <p><a href="https://www.instagram.com/{INSTAGRAM}/" target="_blank" rel="noopener">{icon('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7V7.100"/>')}@{INSTAGRAM}</a></p>
+          <p>{icon('<circle cx="12" cy="12" r="9"/><path d="M12 7V12L15.500 14"/>')}{city}, <time data-clock="{zone}"></time></p>
+          <div class="person" data-person="{who}" aria-hidden="true"></div>
+        </div>
+      </li>''' for who, city, zone in CITIES)
+
+    def blank(name, label, hint, more="", end="", kind="text"):
+        return f'<span class="l-gap"><input name="{name}" type="{kind}" aria-label="{label}" placeholder="{hint}" maxlength="80"{more}>{end}</span>'
+
     body = f"""{wordmark(root, small=True)}{chrome(root, "contact")}
-<main id="main" class="contact">
-  <h1 class="sr-only">Contact Studio Lavan</h1>
-  <div data-scene="lior-plane"></div>
-  <script src="{root}{asset('js/lior-plane.js')}" defer></script>
-  <div class="contact-text">
-    <p>{CONTACT_TEXT}</p>
+<main id="main" class="c-page">
+  <div class="c-top">
+    <div class="c-side">
+      <h1>Write us a letter.</h1>
+      <p>{CONTACT_TEXT}</p>
+      <div data-scene="lior-plane"></div>
+    </div>
+    <form class="letter" data-to="{EMAIL}" data-key="{LETTER_KEY}" autocomplete="on">
+      <p>Hi Lior and Arnon,</p>
+      <p>I’m {blank("name", "Your name", "your name", ' required pattern=".*[^ ].*" title="Your name" autocomplete="name"')} from {blank("company", "Your company or project", "company or project", ' autocomplete="organization"', ".")}</p>
+      <p>My email is {blank("email", "Your email", "you@email.com", ' required pattern="[^@ ]+@[^@ ]+[.][^@ ]+" title="An email we can write back to" autocomplete="email" inputmode="email"', ".", "email")}</p>
+      <p>We need <select name="what" aria-label="What you need">{what}</select> for {blank("why", "What it is for", "what it’s for", end=",")} by {blank("when", "When you need it", "when", end=".")}</p>
+      <p class="l-ps"><label for="ps">P.S.</label> <textarea id="ps" name="ps" rows="1" maxlength="1200" placeholder="anything else"></textarea></p>
+      <div class="l-send"><button class="big-button" type="submit" data-umami-event="Contact letter">Send</button><span>Only your name and email are a must.</span></div>
+      <input name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+      <p class="l-after" role="status"><span></span> <button class="l-copy" type="button" hidden>Copy the letter</button></p>
+      <svg class="l-plane" viewBox="0 0 60 40" aria-hidden="true"><path d="M3 18 57 4 34 36 25 24ZM57 4 25 24 24 35 31 30"/></svg>
+    </form>
+  </div>
+  <h2 class="c-title">What happens next</h2>
+  <ol class="c-next">{steps}</ol>
+  <div class="c-find">
     {mail()}
+    <ul class="cards">{cards}
+    </ul>
   </div>
   <p class="legal">© {YEAR} Studio Lavan</p>
 </main>
+<script src="{root}{asset('js/lior-plane.js')}" defer></script>
+<script src="{root}{asset('js/people.js')}" defer></script>
+<script src="{root}{asset('js/contact.js')}" defer></script>
 </body>
 </html>
 """
@@ -999,8 +1182,9 @@ def browser(inner, ar):
 
 
 def case(i):
-    """A project page: the homepage's own layout (big name, one large picture, small ones at the sides), then the two of
-    them telling the story between the pictures. What they say is in TALK."""
+    """A project page, then the two of them telling the story between the pictures. What they say is in TALK.
+    A film opens under the project's big name; several films stand side by side beside it. A picture opens on the left with the name and the text on its right, and the
+    project's other pictures in one even row beneath; one or two of them fit under the text instead."""
     p = PROJECTS[i]
     root = "../../"
     says = TALK[p["slug"]]
@@ -1014,18 +1198,17 @@ def case(i):
     else:
         big = scaled(src0, "home", 1600, 3)
         lead = img(root, big, esc(alt0), lazy=False)
-    sides = ""
-    more = [(s_, a_) for s_, _, a_ in p["reel"][1:]] if kind0 != "film" else []
-    for k in (0, 1):
-        if more[k::2]:
-            sides += '\n    <div class="w-side">' + "".join(
-                f'<div class="w-pic" style="--ar:{ratio(s_):.4f};--w:{14 * ratio(s_) ** 0.5:.1f}">{img(root, thumb(s_), esc(a_))}</div>' for s_, a_ in more[k::2]) + '</div>'
+    split = kind0 != "film"
+    more = p["reel"][1:] if split else []
+    others = "".join(f'<figure style="--ar:{ratio(s_):.4f}">{img(root, scaled(s_, "row", 900, 3), esc(a_))}</figure>' for s_, _, a_ in more)
+    others = others and f'<div class="p-more" style="--ar:{sum(ratio(s_) for s_, _, _ in more):.4f};--n:{len(more)}">{others}</div>'
     links = ""
     if p.get("site"):
         links += f'<a href="{p["site"][1]}" rel="noopener" data-umami-event="Live website" data-umami-event-project="{p["short"]}">{p["site"][0]}</a>'
     if p.get("archive"):
         links += f'<a href="{root}{p["archive"][1]}" data-umami-event="Archived website" data-umami-event-project="{p["short"]}">{p["archive"][0]}</a>'
-    text = "".join(f"<p>{t}</p>" for t in (paras0 or [p["description"]]))
+    films = p.get("films", [])
+    text = "".join(f"<p>{t}</p>" for t in ([p["description"]] if films else paras0 or [p["description"]]))
 
     # small stills that only have a name share one row
     chapters = []
@@ -1038,74 +1221,115 @@ def case(i):
         else:
             chapters.append((n, item))
 
-    items = ""
-    for n, (kind, sz, side, src, alt, label, title, paras, *more_film) in chapters:
+    # A chapter is one low band: the words (and whoever is talking) on the left, the work on the right.
+    # Two neighbours that are not too wide share a band.
+    def shape(item):
+        kind, src = item[0], item[3]
+        if kind in ("row", "range"):
+            return sum(ratio(s_) for s_, _, _ in src)
+        return ratio(src.rsplit(".", 1)[0] + ".jpg" if kind == "video" else src) if src and isinstance(src, str) else 1
+
+    def small(n, item):
+        return item[0] in ("img", "frame", "video", "row", "palette", "type") and shape(item) < 2.2
+
+    bands_, k = [], 0
+    while k < len(chapters):
+        if k + 1 < len(chapters) and small(*chapters[k]) and small(*chapters[k + 1]):
+            bands_.append(chapters[k:k + 2])
+            k += 2
+        else:
+            bands_.append(chapters[k:k + 1])
+            k += 1
+
+    def cells(src):
+        total = sum(ratio(s_) for s_, _, _ in src)
+        figs = "".join(f'<figure style="--ar:{ratio(s_):.4f}">{img(root, s_, a_)}' + (f'<figcaption>{t_}</figcaption>' if t_ else "") + '</figure>' for s_, t_, a_ in src)
+        return f'<div class="s-row" style="--ar:{total:.4f};--n:{len(src)}">{figs}</div>'
+
+    def chapter(n, item, under=False):      # under: two side by side, so what they say goes under the pictures and the titles line up
+        kind, _, _, src, alt, label, title, paras = item[:8]
         long = " is-long" if len(title) > 56 else ""
-        c = (f'<h2 class="s-title{long}">{title}</h2>' if title else "") + (f'<div class="s-text">{"".join(f"<p>{t}</p>" for t in paras)}</div>' if paras else "")
-        voice = talk(*says[n]) if n in says else ""
-        cls, media = "s-item", ""
+        words = (f'<h2 class="s-title{long}">{title}</h2>' if title else "") + (f'<div class="s-text">{"".join(f"<p>{t}</p>" for t in paras)}</div>' if paras else "")
+        said = talk(*says[n]) if n in says else ""
+        media = ""
         if kind in ("img", "frame", "video"):
-            pic = src.rsplit(".", 1)[0] + ".jpg" if kind == "video" else src
-            ar = ratio(pic)
+            ar = shape(item)
             inner = video(root, src, alt) if kind == "video" else img(root, src, alt)
             media = browser(inner, ar) if kind == "frame" or label == "Website" else f'<div class="s-pic" style="--ar:{ar:.4f}">{inner}</div>'
-            if voice:
-                cls += " has-voice" + (" is-beside" if ar < 1.25 else " is-atop")
-        elif kind == "film":
-            ar = ratio(src)
-            media = f'<div class="s-pic" style="--ar:{ar:.4f}">{film(root, "assets/film/" + more_film[0], src, alt)}</div>'
-            if voice:
-                cls += " has-voice is-beside"
-        elif kind == "row":
-            total = sum(ratio(s_) for s_, _, _ in src)
-            cells = "".join(f'<figure style="--ar:{ratio(s_):.4f}">{img(root, s_, a_)}' + (f'<figcaption>{t_}</figcaption>' if t_ else "") + '</figure>' for s_, t_, a_ in src)
-            media = f'<div class="s-row{" is-tall" if total / len(src) < 0.6 else ""}" style="--ar:{total:.4f};--n:{len(src)}">{cells}</div>'
-            if voice:
-                cls += " has-voice is-atop"
-        elif kind == "range":
-            cols = len(src) if len(src) < 5 else 3
-            tiles = "".join(f'<figure><div class="r-tile">{img(root, s_, a_)}</div><figcaption>{t_}</figcaption></figure>' for s_, t_, a_ in src)
-            media = f'<div class="s-range" style="--cols:{cols}">{tiles}</div>'
-            if voice:
-                cls += " has-voice is-floor"
+        elif kind in ("row", "range"):
+            # one row, or two when the pictures would come out too small
+            if shape(item) > 5 and len(src) > 3:
+                half = min(range(1, len(src)), key=lambda c: abs(sum(ratio(x[0]) for x in src[:c]) - shape(item) / 2))
+                media = cells(src[:half]) + cells(src[half:])
+            else:
+                media = cells(src)
         elif kind == "facts":
             media = '<ul class="s-facts">' + "".join(f'<li><span class="f-big">{big}</span><span>{what}</span></li>' for big, what in src) + '</ul>'
         elif kind == "quote":
             media = '<div class="s-quotes">' + "".join(f'<blockquote><p>&ldquo;{t}&rdquo;</p><footer>{who}</footer></blockquote>' for t, who in src) + '</div>'
         elif kind == "palette":
-            cls += " s-palette"
             bands = ""
             for name, hexv, ink, share, note in p["palette"]:
                 r, g, b = (int(hexv[k:k + 2], 16) for k in (1, 3, 5))
                 light = " data-light" if (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.85 else ""
-                bands += (f'<button class="band" type="button"{light} style="--c:{hexv};--c-ink:{ink};--share:{share}" data-hex="{hexv}" data-ink="{ink}" '
-                          f'data-name="{name}" data-share="{share}" data-note="{note}"><span>{name}</span><span class="hex">{hexv}</span><span>{share}%</span></button>')
-            media = f'<div class="bands" role="group" aria-label="The palette, in proportion. Choose a colour to copy its code.">{bands}</div><p class="p-readout" aria-live="polite"></p>'
+                bands += (f'<li class="band"{light} style="--c:{hexv};--c-ink:{ink};--share:{share}"><span>{name}<small>{note}</small></span><span>{hexv}</span><span>{share}%</span></li>')
+            media = f'<ul class="bands" aria-label="The palette, in proportion.">{bands}</ul>'
         elif kind == "type":
             for fam, stack, weight, sample, rtl, glyphs, weights in p["faces"]:
                 d = ' dir="rtl" lang="he"' if rtl else ""
                 media += (f'<div class="s-type-card" style="font-family:{stack};font-weight:{weight}"><p class="sample{" rtl" if rtl else ""}"{d}>{sample}</p>'
                           f'<p class="glyphs"{d}>{glyphs}</p><p class="about"><span>{fam}</span><span>{weights}</span></p></div>')
-        fit = f' style="--ar:{ar if kind != "row" else total:.4f}"' if "is-atop" in cls else ""   # so they stand within the picture's width
-        items += f'\n  <section class="{cls}"{fit}>{c}{voice}{media}</section>'
+        return f'<div class="s-words">{words}{"" if under else said}</div><div class="s-media">{media}{said if under else ""}</div>'
+
+    items = ""
+    for band in bands_:
+        if len(band) == 2:
+            items += '\n  <section class="s-item is-pair">' + "".join(f'<div class="s-half">{chapter(*c, under=True)}</div>' for c in band) + '</section>'
+        else:
+            items += f'\n  <section class="s-item is-band">{chapter(*band[0])}</section>'
 
     credits = "".join(f"<div><dt>{role}</dt><dd>{who}</dd></div>" for role, who in p["credits"])
     a, l = says["open"]
-    body = f"""{wordmark(root, small=True)}{chrome(root, p["slug"])}
-<a class="p-back" href="{root}#{p["slug"]}"><span aria-hidden="true">←</span> Back to home</a>
-<main id="main" class="case-main">
-  <header class="w-item is-on p-open">
-    <h1 class="w-name"><span class="sr-only">{esc(p["name"])}</span><span aria-hidden="true">{esc(p["short"])}</span></h1>
-    <div class="w-lead"><div class="w-pic" style="--ar:{ratio(src0):.4f};--w:{w:.1f}">{lead}</div><span class="w-cap">{esc(p["services"])}</span></div>{sides}
+    name = f'<h1 class="w-name"><span class="sr-only">{esc(p["name"])}</span><span aria-hidden="true">{esc(p["short"])}</span></h1>'
+    cap = f'<span class="w-cap">{esc(p["services"])}</span>'
+    about_it = f'<div class="s-text">{text}</div>\n    <p class="p-client">{p["meta"][-1]}</p>' + (f'<p class="p-links">{links}</p>' if links else "")
+    duo = f'<div class="duo">{person("A")}<div class="duo-say">{bubble("A", a)}{bubble("L", l)}</div>{person("L")}</div>'
+    pic = f'<div class="w-pic" style="--ar:{ratio(src0):.4f};--w:{w:.1f}">{lead}</div>'
+    beside = len(more) < 3      # few enough to stand under the text
+    if films:      # several films: what the project is, then all of them side by side
+        cards = "".join(f'<li{" class=\"is-first\"" if not m else ""} style="--ar:{ratio(po):.4f}">{film(root, "assets/film/" + mp4, po, al)}<h2>{ti}</h2><p>{li}</p></li>'
+                        for m, (po, mp4, ti, li, al) in enumerate(films))
+        opening = f"""  <header class="w-item is-on p-open p-films">
+    <div class="p-side">{name}{cap}
+    {about_it}</div>
+    <ol class="p-reel" style="--n:{len(films)}">{cards}</ol>
   </header>
   <section class="s-item p-intro">
-    <div class="duo">{person("A")}<div class="duo-say">{bubble("A", a)}{bubble("L", l)}</div>{person("L")}</div>
-    <div class="s-text">{text}</div>
-    <p class="p-client">{p["meta"][-1]}</p>{f'<p class="p-links">{links}</p>' if links else ""}
+    {duo}"""
+    elif split:
+        opening = f"""  <header class="w-item is-on p-open p-split">
+    <div class="w-lead">{pic}</div>
+    <div class="p-side">{name}{cap}
+    {about_it}{others if beside else ""}</div>
+  </header>{"" if beside else others}
+  <section class="s-item p-intro">
+    {duo}"""
+    else:
+        opening = f"""  <header class="w-item is-on p-open">
+    {name}
+    <div class="w-lead">{pic}{cap}</div>
+    {about_it}
+  </header>
+  <section class="s-item p-intro">
+    {duo}"""
+    player = f'\n<script src="{root}{asset("js/player.js")}" data-face="{root}assets/img/clock/arnon.svg"></script>' if "<video" in items + opening else ""
+    body = f"""{wordmark(root, small=True)}{chrome(root, p["slug"], root + "#" + p["slug"])}
+<main id="main" class="case-main">
+{opening}
   </section>{items}
   <section class="s-item"><h2 class="sr-only">Credits</h2><dl class="s-credits">{credits}</dl></section>
 </main>
-<script src="{root}{asset('js/people.js')}" defer></script>
+<script src="{root}{asset('js/people.js')}" defer></script>{player}
 </body>
 </html>
 """
@@ -1170,8 +1394,9 @@ home()
 desk()
 about()
 contact()
-for old in ("motion-studies", "motion-graphics", "posters-in-motion", "office-lights", "european-vacation"):
+for old in ("motion-studies", "motion-graphics", "posters-in-motion", "european-vacation"):
     moved(old, "motion-design")
+moved("office-lights", "peretz-schloss")
 moved("apps", "")      # taken down: to the homepage
 people()
 for i in range(len(PROJECTS)):

@@ -99,7 +99,7 @@
   addEventListener('pointerdown', (e) => {
     stopGlide();
     drag = null;
-    if (e.pointerType !== 'mouse' || e.button !== 0 || e.clientX >= doc.clientWidth || e.target.closest('video[controls], input, textarea, select')) return;
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.clientX >= doc.clientWidth || e.target.closest('video[controls], .pl-bar, input, textarea, select')) return;
     drag = { id: e.pointerId, y0: e.clientY, from: scrollY, on: false, y: e.clientY, t: e.timeStamp, v: 0 };
   });
   addEventListener('pointermove', (e) => {
@@ -192,7 +192,12 @@
       left.style.setProperty('--left', Math.min(1, e.detail / 10).toFixed(3));
       if (secs.textContent !== n) secs.textContent = n;
     });
-    picks.forEach((b) => b.addEventListener('click', () => hero.heroAnimation && hero.heroAnimation.become(b.dataset.become)));
+    picks.forEach((b) => {   /* a mouse changes him on the way down; touch and the keyboard on the click, so a scrolling finger changes nothing */
+      let done = false;
+      const go = () => hero.heroAnimation && hero.heroAnimation.become(b.dataset.become);
+      b.addEventListener('pointerdown', (e) => { done = e.pointerType === 'mouse' && e.button === 0; if (done) go(); });
+      b.addEventListener('click', (e) => { if (!done || !e.detail) go(); done = false; });
+    });
     hero.addEventListener('click', () => hero.heroAnimation && hero.heroAnimation.become());   /* a tap on the drawing: the next one */
     document.querySelector('.big-button').addEventListener('click', (e) => {   /* glide down to the work */
       const to = document.getElementById('work-title');
@@ -221,40 +226,11 @@
     /* each chapter rises as it comes into view */
     seen([...story.querySelectorAll('.s-item')], { rootMargin: '0px 0px -12% 0px' }, (el, on, io) => { if (on) { el.classList.add('is-seen'); if (io) io.unobserve(el); } });
 
-    /* the loops play only while they are on screen; with reduced motion they have controls too, to stop them */
+    /* the loops play only while they are on screen, unless someone stopped them (js/player.js gives them buttons) */
     const loops = [...story.querySelectorAll('video:not(.film)')];
-    if (reduce) loops.forEach((v) => { v.controls = true; });
     if (!drawn) loops.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
-    else seen(loops, { threshold: 0.2 }, (v, on) => { if (on) v.play().catch(() => {}); else v.pause(); });
+    else seen(loops, { threshold: 0.2 }, (v, on) => { if (!on) v.pause(); else if (!('held' in v.dataset)) v.play().catch(() => {}); });
     /* a film (with sound, played by hand) stops when you scroll past it */
     seen([...story.querySelectorAll('video.film')], {}, (v, on) => { if (!on && !v.paused && !document.fullscreenElement) v.pause(); });
-
-    /* choose a colour: the page takes it and its code is copied. Scroll on and the page is white again */
-    const palette = story.querySelector('.s-palette');
-    if (palette) {
-      const bands = [...palette.querySelectorAll('.band')], ro = palette.querySelector('.p-readout');
-      const readout = (b) => { ro.innerHTML = `${b.dataset.name}: ${b.dataset.hex}, ${b.dataset.share}% of the system<br>${b.dataset.note}`; };
-      const clear = () => { body.style.removeProperty('--flood'); body.style.removeProperty('--flood-ink'); bands.forEach((x) => x.classList.remove('is-on')); };
-      readout(bands[0]);
-      seen([palette], { rootMargin: '-25% 0px' }, (el, on) => { if (!on) clear(); });
-      bands.forEach((b) => {
-        b.addEventListener('mouseenter', () => readout(b));
-        b.addEventListener('focus', () => readout(b));
-        b.addEventListener('click', () => {
-          bands.forEach((x) => x.classList.toggle('is-on', x === b));
-          track('Colour', { project: location.pathname.split('/')[2] || '', colour: b.dataset.name });
-          body.style.setProperty('--flood', b.dataset.hex);
-          body.style.setProperty('--flood-ink', b.dataset.ink);
-          readout(b);
-          if (navigator.clipboard) {
-            navigator.clipboard.writeText(b.dataset.hex).then(() => {
-              const hex = b.querySelector('.hex');
-              hex.textContent = 'Copied';
-              setTimeout(() => { hex.textContent = b.dataset.hex; }, 1100);
-            }).catch(() => {});
-          }
-        });
-      });
-    }
   }
 })();

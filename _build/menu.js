@@ -77,17 +77,18 @@ function play(toX, xAt, xMs, toAway, aAt, aMs) {
   });
 }
 
-/* closing: Lior calls, he lets go and runs in to her, and the menu closes behind him */
+/* closing: Lior calls, he lets go and runs in to her, and only when he is gone the menu closes */
+const GONE = 720, SHUT = 1270;      // ms: he is out of sight, then the panel has closed. The opening the other way round; he has the whole menu to cross, so he gets longer
 function come(fast) {
   cancelAnimationFrame(raf);
   return new Promise(done => {
     const t0 = performance.now(), x0 = x, from = -x + away * (him.offsetWidth + 20), to = him.offsetWidth + 30; let prev = t0, free = false, runs = false;
     const step = now => {
       const t = (now - t0) / fast, dt = Math.min(40, now - prev) / 1000, was = x; prev = now;
-      if (!free && t > 420) { free = true; menu.classList.add('is-free'); dogFig.k = dogFig.to = 0; dogFig.redraw(); v -= 900; }      // the edge swings back when he opens his mouth
-      if (!runs && t > 600) { runs = true; dogFig.walk = 1; dogFig.run = true; }
-      const r = Math.min(1, Math.max(0, (t - 600) / 900)), u = Math.min(1, Math.max(0, (t - 1080) / 560));
-      own = from + (to - from) * r ** 1.5; x = x0 * (1 - inOut(u));
+      if (!free && t > 30) { free = true; menu.classList.add('is-free'); dogFig.k = dogFig.to = 0; dogFig.redraw(); v -= 900; }      // the edge swings back when he opens his mouth
+      if (!runs && t > 50) { runs = true; dogFig.walk = 1; dogFig.run = true; }
+      const r = Math.min(1, Math.max(0, (t - 50) / (GONE - 50))), u = Math.min(1, Math.max(0, (t - GONE) / (SHUT - GONE)));
+      own = from + (to - from) * r ** 1.25; x = x0 * (1 - inOut(u));
       v += ((x - was) * 200 - lag * 150 - v * 15) * dt; lag += v * dt;
       place();
       if (u === 1) { done(); return; }
@@ -99,8 +100,8 @@ function come(fast) {
 
 /* ---------- what Lior says ---------- */
 const bubble = menu.querySelector('.pull-say'), says = bubble.firstElementChild, links = [...menu.querySelectorAll('a[data-to]')], projects = links.filter(a => ART[a.dataset.to]);
-const LINES = { work: 'All nine of them.', about: 'That’s us.', contact: 'Say hi.' };
-const QUICK = 0.7;
+const LINES = { work: 'The fun part.', about: 'That’s us.', contact: 'Say hi.' };
+const QUICK = 0.85;      // once it has been seen
 let hush = 0, tour = 0;
 function say(a, line = 'Pick one.') {
   const art = a && ART[a.dataset.to];
@@ -131,7 +132,7 @@ async function toggle(to, keys, fast) {
     const fast = times++ ? 0.72 : 1, bar = innerWidth - doc.clientWidth;      // he is quicker once you have seen it
     own = null; menu.classList.remove('is-calling', 'is-free');
     moved = page();
-    menu.classList.add('is-open'); doc.classList.add('is-pulled'); document.body.style.paddingRight = bar ? bar + 'px' : '';
+    menu.classList.add('is-open'); doc.classList.add('is-pulled'); document.body.style.paddingRight = bar ? bar + 'px' : ''; doc.style.setProperty('--sb', bar + 'px');
     moved.forEach(e => { e.inert = true; });
     menu.style.setProperty('--open', width() + 'px');
     hy = holdY();
@@ -144,14 +145,14 @@ async function toggle(to, keys, fast) {
     if (still) { x = width(); away = 0; place(); } else await play(width(), 290 * fast, 620 * fast, 0, 0, 270 * fast);
   } else {
     menu.classList.remove('is-in');
-    if (still) { x = 0; away = 1; place(); } else { menu.classList.add('is-calling'); say(null, 'Arnon, come!'); await come(fast || (calls++ ? 0.8 : 1)); }
+    if (still) { x = 0; away = 1; place(); } else { menu.classList.add('is-calling'); say(null, 'Arnon, come!'); await come(fast || (calls++ ? QUICK : 1)); }
     if (open) return;
     reset(); if (keys) btn.focus({ preventScroll: true });
   }
 }
 function reset() {
   cancelAnimationFrame(raf); stopTour(); open = false; own = null; x = lag = v = 0; away = 1; place(); btn.setAttribute('aria-expanded', 'false');
-  menu.classList.remove('is-open', 'is-in', 'is-calling', 'is-free'); doc.classList.remove('is-pulled'); document.body.style.paddingRight = '';
+  menu.classList.remove('is-open', 'is-in', 'is-calling', 'is-free'); doc.classList.remove('is-pulled'); document.body.style.paddingRight = ''; doc.style.removeProperty('--sb');
   moved.forEach(e => { e.inert = false; });
   if (dogFig) { dogFig.live(false); liorFig.live(false); }
 }
@@ -170,7 +171,7 @@ addEventListener('click', e => {
     const next = document.createElement('link'); next.rel = 'prefetch'; next.href = url.pathname; document.head.append(next);
     const link = links.find(l => l.href === a.href) || a;      // her bubble loses its link while she calls
     toggle(false, false, QUICK);
-    setTimeout(() => link.click(), 1640 * QUICK - 330);      // the menu is no longer "open", so site.js takes this click and leaves as the menu shuts
+    setTimeout(() => link.click(), SHUT * QUICK - 330);      // the menu is no longer "open", so site.js takes this click and leaves as the menu shuts
     return;
   }
   e.preventDefault(); e.stopPropagation();
